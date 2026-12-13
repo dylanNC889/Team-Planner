@@ -472,14 +472,27 @@ FAN_STATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fe18_fan_s
 def fan_stats(units):
     """Fill wiki-less Fortune's Weave units from a fan guide (tools/fe18_fan_stats.json).
     Only units the wiki has no stats for; the page marks them as fan-guide numbers."""
-    fan = json.load(open(FAN_STATS, encoding="utf-8"))["units"]
+    data = json.load(open(FAN_STATS, encoding="utf-8"))
+    fan, only, mods = data["units"], data.get("growthOnly", {}), data.get("classGrowths", {})
     for u in units:
-        f = fan.get(u["page"])
-        if not f or not u.get("nostats"):
+        if not u.get("nostats"):
             continue
-        u.update(cls=f["cls"], lv=f["lv"], base=dict(f["base"]), grow=dict(f["growth"]), fan=True)
-        u["join"] = u["join"] or f.get("join", "")
-        u.pop("nostats")
+        f = fan.get(u["page"])
+        if f:
+            u.update(cls=f["cls"], lv=f["lv"], base=dict(f["base"]), grow=dict(f["growth"]),
+                     fan="Stats from the fortunesweave.co.uk fan guide; the wiki has none yet")
+            u["join"] = u["join"] or f.get("join", "")
+            u.pop("nostats")
+            continue
+        g = only.get(u["page"])
+        if g:
+            # KeenGamer's personal growths plus the class modifier, like the wiki's numbers
+            m = mods[g["cls"]]["mods"]
+            grow = {k: (v + m[k] if m.get(k) is not None else None) for k, v in g["personal"].items()}
+            u.update(cls=g["cls"], lv=g["lv"], grow=grow,
+                     fan="Growth rates from KeenGamer plus the class's modifier; class and level from "
+                         "fortunesweave.co.uk. No base stats anywhere yet")
+            u["join"] = u["join"] or g.get("join", "")
 
 
 # ---- weapons for Heroes, Shadows and Tokyo Mirage Sessions ---------------------
@@ -1062,7 +1075,7 @@ def build():
             if u.get("nostats"):
                 rec["nostats"] = True
             if u.get("fan"):
-                rec["fan"] = True
+                rec["fan"] = u["fan"]
             if is_extra(u["join"]) and not u.get("nostats"):
                 rec["extra"] = True
             rt = route_of[u["name"]]

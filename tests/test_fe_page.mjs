@@ -262,6 +262,12 @@ w = makePage({ hash: "#fe18/catania" });
 ok("fe18 link loads", await until(() => $(w, "#game").value === "fe18" && $$(w, ".slot:not(.empty)").length === 1));
 tab(w, "stats");
 ok("fe18: fan stats marked", $(w, "#panel abbr.fan") && /fan guide/.test($(w, "#summary").textContent));
+w = makePage({ hash: "#fe18/mikaela" });
+ok("fe18 growth-only link loads", await until(() => $(w, "#game").value === "fe18" && $$(w, ".slot:not(.empty)").length === 1));
+$$(w, ".slot-main")[0].click();
+ok("fe18: editor shows KeenGamer growths, no base row", /Growth %/.test($(w, "#editor").textContent) &&
+  /KeenGamer/.test($(w, "#editor").textContent) && !/\bBase\b/.test($(w, "#editor table")?.textContent || ""));
+$$(w, "#editor [data-act=close]")[0].click();
 
 // ---- Binding Blade's two splits ---------------------------------------------------------
 w = makePage({ hash: "#fe6/bartre+juno" });

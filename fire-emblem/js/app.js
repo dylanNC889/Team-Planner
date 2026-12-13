@@ -199,7 +199,7 @@ function renderAnalysis() {
     const us = team.map(unitOf);
     const statRow = (u, vals) => vals.map(v => `<td>${v ?? "—"}</td>`).join("");
     summary.innerHTML = `<span class="note">Base stats when each unit joins${g.strmag ? " (Str covers magic in this game)" : ""}; growth rates in %.</span>` +
-      (us.some(u => u.fan) ? `<span class="note">* Stats from the fortunesweave.co.uk fan guide; the wiki has none yet.</span>` : "");
+      (us.some(u => u.fan) ? `<span class="note">* Numbers from fan guides; the wiki has none yet (hover * for the source).</span>` : "");
     const baseTable = g.stats.length ? `<table class="grid-table stats"><thead><tr><th></th>${g.stats.map(s => `<th scope="col">${esc(s)}</th>`).join("")}<th scope="col">Total</th></tr></thead><tbody>
       ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}${fanMark(u)}${u.lv != null ? ` <small>Lv ${u.lv}</small>` : ""}</th>${statRow(u, u.b)}<td class="count">${u.nostats ? "—" : total(u.b.filter((_, i) => g.stats[i] !== "Mov"))}</td></tr>`).join("")}
       <tr class="avg"><th class="rowhead" scope="row">Team average</th>${st.base.map(v => `<td>${v ?? "—"}</td>`).join("")}<td></td></tr></tbody></table>` : "";
@@ -285,10 +285,10 @@ function drawEditor() {
       <button type="button" class="btn close" data-act="close">Close</button></div>
     <div class="dlg-body">
       ${u.join ? `<section><h3>Joins</h3><p class="tight">${esc(u.join)}${u.routes ? ` <span class="muted">(${esc(u.routes.map(r => g.routes[r].name).join(", "))})</span>` : ""}</p></section>` : ""}
-      ${u.nostats ? `<p class="muted">The wiki has no stats for ${esc(u.name)} in ${esc(g.name)} yet.</p>` : `<section><h3>Stats</h3>
-        ${u.fan ? `<p class="muted tight">Stats from the fortunesweave.co.uk fan guide; the wiki has none yet.</p>` : ""}
+      ${u.nostats && !u.g.some(v => v != null) ? `<p class="muted">The wiki has no stats for ${esc(u.name)} in ${esc(g.name)} yet.</p>` : `<section><h3>Stats</h3>
+        ${u.fan ? `<p class="muted tight">${esc(u.fan)}.</p>` : ""}
         <table class="grid-table stats mini"><thead><tr><th></th>${g.stats.map(s => `<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>
-        <tr><th class="rowhead" scope="row">Base</th>${u.b.map(v => `<td>${v ?? "—"}</td>`).join("")}</tr>
+        ${u.nostats ? "" : `<tr><th class="rowhead" scope="row">Base</th>${u.b.map(v => `<td>${v ?? "—"}</td>`).join("")}</tr>`}
         ${g.growths.length ? `<tr><th class="rowhead" scope="row">Growth %</th>${g.stats.map(s => { const i = g.growths.indexOf(s); return `<td>${i >= 0 ? (u.g[i] ?? "—") : ""}</td>`; }).join("")}</tr>` : ""}
         </tbody></table></section>`}
       <section><h3>Weapons</h3><p class="tight">${weaponLine(u) || "—"}${u.o ? `<br><span class="muted">${Object.entries(u.o).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</span>` : ""}</p></section>
@@ -314,7 +314,7 @@ function drawEditor() {
 }
 
 // "*" after a name whose stats come from the Fortune's Weave fan guide.
-const fanMark = u => u.fan ? `<abbr class="fan" title="Stats from the fortunesweave.co.uk fan guide; the wiki has none yet">*</abbr>` : "";
+const fanMark = u => u.fan ? `<abbr class="fan" title="${esc(u.fan)}">*</abbr>` : "";
 
 function drawItems() {
   const g = state.game;

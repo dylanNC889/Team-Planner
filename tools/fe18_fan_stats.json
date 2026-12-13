@@ -354,5 +354,375 @@
    "join": "Scout: Cai's path: support 3, Renown 8, Negotiate; Dietrich's path: support 3, Renown 7, Negotiate; Theodora's path: support 1, Renown 4, Negotiate; Leda's path: support 2, Renown 5, Negotiate (fee can be negotiated down to 10G)"
   }
  },
- "joinSource": "https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them"
+ "joinSource": "https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them",
+ "growthOnly": {
+  "Aswan": {
+   "cls": "Sniper",
+   "lv": 50,
+   "personal": {
+    "HP": 40,
+    "Str": 35,
+    "Mag": 10,
+    "Dex": 50,
+    "Spd": 40,
+    "Lck": 30,
+    "Def": 30,
+    "Res": 15,
+    "Cha": 20
+   },
+   "join": ""
+  },
+  "Benditz": {
+   "cls": "Charioteer",
+   "lv": 20,
+   "personal": {
+    "HP": 50,
+    "Str": 35,
+    "Mag": 20,
+    "Dex": 50,
+    "Spd": 35,
+    "Lck": 30,
+    "Def": 35,
+    "Res": 25,
+    "Cha": 35
+   },
+   "join": "Scout: Cai's path: support 3, Renown 9; Dietrich's path: support 2, Renown 7; Theodora's path: support 1, Renown 8; Leda's path: support 3, Renown 7. Begins to appear in Dagsion around 4/11"
+  },
+  "Creek": {
+   "cls": "Bardinger",
+   "lv": 40,
+   "personal": {
+    "HP": 45,
+    "Str": 50,
+    "Mag": 15,
+    "Dex": 50,
+    "Spd": 60,
+    "Lck": 30,
+    "Def": 35,
+    "Res": 20,
+    "Cha": 35
+   },
+   "join": ""
+  },
+  "Inyoni": {
+   "cls": "Archer",
+   "lv": 23,
+   "personal": {
+    "HP": 40,
+    "Str": 50,
+    "Mag": 20,
+    "Dex": 40,
+    "Spd": 35,
+    "Lck": 40,
+    "Def": 40,
+    "Res": 30,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, 6000G; Dietrich's path: support 3, Renown 8, 6000G; Theodora's path: support 1, Renown 9, 4000G; Leda's path: support 1, Renown 7, 3000G. Begins to appear in Dagsion around 7/10"
+  },
+  "Io": {
+   "cls": "Light Cavalry",
+   "lv": 20,
+   "personal": {
+    "HP": 45,
+    "Str": 40,
+    "Mag": 25,
+    "Dex": 45,
+    "Spd": 35,
+    "Lck": 35,
+    "Def": 40,
+    "Res": 25,
+    "Cha": 35
+   },
+   "join": "Scout: Cai's path: support 3, Renown 10, 4000G; Dietrich's path: support 2, Renown 3, 800G; Theodora's path: support 3, Renown 10, 4000G; Leda's path: support 1, Renown 6, 1500G"
+  },
+  "Kiroc": {
+   "cls": "Hunter",
+   "lv": 12,
+   "personal": {
+    "HP": 55,
+    "Str": 40,
+    "Mag": 15,
+    "Dex": 50,
+    "Spd": 55,
+    "Lck": 30,
+    "Def": 30,
+    "Res": 15,
+    "Cha": 25
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, 8x Pure Water; Dietrich's path: support 1, Renown 4, 3x Pure Water; Theodora's path: support 3, Renown 10, 8x Pure Water; Leda's path: support 1, Renown 4, 3x Pure Water. Begins to appear in Dagsion around 5/4"
+  },
+  "Lilian": {
+   "cls": "Hunter",
+   "lv": 5,
+   "personal": {
+    "HP": 35,
+    "Str": 35,
+    "Mag": 30,
+    "Dex": 55,
+    "Spd": 40,
+    "Lck": 50,
+    "Def": 30,
+    "Res": 35,
+    "Cha": 25
+   },
+   "join": "Scout: Cai's path: support 2, Renown 8, 5000G; Dietrich's path: support 2, Renown 8, 5000G; Theodora's path: Automatic; Leda's path: support 2, Renown 7, 5000G"
+  },
+  "Ludia": {
+   "cls": "Noble",
+   "lv": 4,
+   "personal": {
+    "HP": 40,
+    "Str": 35,
+    "Mag": 20,
+    "Dex": 45,
+    "Spd": 55,
+    "Lck": 30,
+    "Def": 30,
+    "Res": 20,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 3, Renown 9, Quest; Dietrich's path: support 3, Renown 9, Quest; Theodora's path: support 3, Renown 7, Quest; Leda's path: support 3, Renown 7, Quest"
+  },
+  "Lysander": {
+   "cls": "Ornius Rider",
+   "lv": 5,
+   "personal": {
+    "HP": 45,
+    "Str": 40,
+    "Mag": 25,
+    "Dex": 35,
+    "Spd": 50,
+    "Lck": 30,
+    "Def": 40,
+    "Res": 25,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, 5x Iron Spear; Dietrich's path: support 3, Renown 6, 5x Iron Spear; Theodora's path: Automatic; Leda's path: support 3, Renown 7, 5x Iron Spear"
+  },
+  "Mikaela": {
+   "cls": "Gladiator",
+   "lv": 5,
+   "personal": {
+    "HP": 50,
+    "Str": 45,
+    "Mag": 30,
+    "Dex": 35,
+    "Spd": 40,
+    "Lck": 30,
+    "Def": 40,
+    "Res": 25,
+    "Cha": 40
+   },
+   "join": "Scout: Cai's path: support 3, Renown 5, 3000G; Dietrich's path: Automatic; Theodora's path: support 3, Renown 8, 3000G; Leda's path: support 3, Renown 6, 3000G"
+  },
+  "Nathan": {
+   "cls": "Bardinger",
+   "lv": 40,
+   "personal": {
+    "HP": 55,
+    "Str": 60,
+    "Mag": 15,
+    "Dex": 60,
+    "Spd": 25,
+    "Lck": 25,
+    "Def": 45,
+    "Res": 15,
+    "Cha": 30
+   },
+   "join": ""
+  },
+  "Peppe": {
+   "cls": "Noble",
+   "lv": 4,
+   "personal": {
+    "HP": 30,
+    "Str": 30,
+    "Mag": 25,
+    "Dex": 45,
+    "Spd": 60,
+    "Lck": 45,
+    "Def": 30,
+    "Res": 30,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 1, Renown 9, Clear Bertrand's Paralogue; Dietrich's path: support 3, Renown 8, Clear Bertrand's Paralogue; Theodora's path: support 2, Renown 7, Clear Bertrand's Paralogue; Leda's path: N/A"
+  },
+  "Tahonia": {
+   "cls": "Battlemaster",
+   "lv": 50,
+   "personal": {
+    "HP": 65,
+    "Str": 50,
+    "Mag": 5,
+    "Dex": 40,
+    "Spd": 20,
+    "Lck": 20,
+    "Def": 45,
+    "Res": 35,
+    "Cha": 40
+   },
+   "join": ""
+  },
+  "Tobias": {
+   "cls": "Noble",
+   "lv": 1,
+   "personal": {
+    "HP": 55,
+    "Str": 60,
+    "Mag": 15,
+    "Dex": 30,
+    "Spd": 25,
+    "Lck": 40,
+    "Def": 45,
+    "Res": 20,
+    "Cha": 35
+   },
+   "join": "Scout: Theodora's path only: Automatic"
+  }
+ },
+ "classGrowths": {
+  "Archer": {
+   "mods": {
+    "HP": 10,
+    "Str": 0,
+    "Mag": 0,
+    "Dex": 15,
+    "Spd": 10,
+    "Lck": 5,
+    "Def": 5,
+    "Res": 0,
+    "Cha": 5
+   },
+   "source": "wiki class page"
+  },
+  "Bardinger": {
+   "mods": {
+    "HP": 10,
+    "Str": 10,
+    "Mag": -5,
+    "Dex": null,
+    "Spd": null,
+    "Lck": 5,
+    "Def": 5,
+    "Res": 10,
+    "Cha": 10
+   },
+   "source": "wiki class page; Dex and Spd modifiers aren't documented anywhere, so those growths are left blank"
+  },
+  "Battlemaster": {
+   "mods": {
+    "HP": 15,
+    "Str": 25,
+    "Mag": -5,
+    "Dex": -5,
+    "Spd": 5,
+    "Lck": -5,
+    "Def": 10,
+    "Res": -5,
+    "Cha": 5
+   },
+   "source": "wiki class page"
+  },
+  "Charioteer": {
+   "mods": {
+    "HP": 10,
+    "Str": 5,
+    "Mag": -5,
+    "Dex": 15,
+    "Spd": -5,
+    "Lck": 5,
+    "Def": 10,
+    "Res": 0,
+    "Cha": 10
+   },
+   "source": "wiki class page"
+  },
+  "Gladiator": {
+   "mods": {
+    "HP": 10,
+    "Str": 10,
+    "Mag": 0,
+    "Dex": 0,
+    "Spd": 0,
+    "Lck": 0,
+    "Def": 0,
+    "Res": 0,
+    "Cha": 0
+   },
+   "source": "wiki class page"
+  },
+  "Hunter": {
+   "mods": {
+    "HP": 10,
+    "Str": 0,
+    "Mag": 0,
+    "Dex": 10,
+    "Spd": 10,
+    "Lck": 0,
+    "Def": 0,
+    "Res": 0,
+    "Cha": 0
+   },
+   "source": "wiki class page"
+  },
+  "Light Cavalry": {
+   "mods": {
+    "HP": 10,
+    "Str": 5,
+    "Mag": -5,
+    "Dex": 0,
+    "Spd": 5,
+    "Lck": 5,
+    "Def": 5,
+    "Res": 0,
+    "Cha": 10
+   },
+   "source": "wiki class page"
+  },
+  "Noble": {
+   "mods": {
+    "HP": 0,
+    "Str": 0,
+    "Mag": 0,
+    "Dex": 0,
+    "Spd": 0,
+    "Lck": 0,
+    "Def": 0,
+    "Res": 0,
+    "Cha": 0
+   },
+   "source": "wiki class page"
+  },
+  "Ornius Rider": {
+   "mods": {
+    "HP": 10,
+    "Str": 0,
+    "Mag": 0,
+    "Dex": 0,
+    "Spd": 10,
+    "Lck": 5,
+    "Def": 0,
+    "Res": 5,
+    "Cha": 0
+   },
+   "source": "wiki class page (HP, Spd, Res) and Nydine's wiki growths minus KeenGamer's (the rest)"
+  },
+  "Sniper": {
+   "mods": {
+    "HP": 10,
+    "Str": 5,
+    "Mag": 0,
+    "Dex": 20,
+    "Spd": 10,
+    "Lck": 5,
+    "Def": 5,
+    "Res": 5,
+    "Cha": 5
+   },
+   "source": "wiki class page"
+  }
+ },
+ "growthSource": "https://www.keengamer.com/articles/guides/fire-emblem-fortunes-weave-growth-rates-for-all-characters-and-classes/",
+ "growthNote": "growthOnly: KeenGamer's personal growths (the user asked for KeenGamer on 2026-12-13) plus the starting class's growth modifier, to match the wiki's convention; class and level from fortunesweave.co.uk; no base stats. Checked: KeenGamer + wiki class modifiers reproduce the wiki's growths for 23 of 32 units (Ovate's wiki page looks wrong; six others differ by 5-15 in one or two stats)."
 }

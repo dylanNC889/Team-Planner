@@ -64,9 +64,9 @@ python3 -I -B tools/build_fe.py   # pages are cached in .cache/fe/; delete it to
 - Supports come from the game's own part of the ==Supports== section, or from "<name>/Supports" subpages (Awakening, Fates, Three Houses).
 
 - Weapons for the spin-offs: Heroes from each hero's own weapons and the wiki's "WeaponDataCell FEH" on each weapon page (personal weapons only for their owners; bows, daggers, breaths and beasts fit any colour); Shadows from its weapon list (rarity, HP and Atk bonus); Tokyo Mirage Sessions from `Module:Carnage/Data` and each character's Carnage page.
-- Fortune's Weave: 13 Commoner characters the wiki has no stats for yet come from the fortunesweave.co.uk fan guide (`tools/fe18_fan_stats.json`), marked * on the page. Only Commoners, because the guide leaves out class modifiers. A unit drops out of that file's use as soon as the wiki has its stats.
+- Fortune's Weave: 13 Commoner characters the wiki has no stats for yet come from the fortunesweave.co.uk fan guide (`tools/fe18_fan_stats.json`), marked * on the page. Only Commoners, because the guide leaves out class modifiers. The 14 other scouted characters get growth rates only: KeenGamer's personal growths plus the starting class's modifier from the wiki's class pages, to match the wiki's numbers (checked: this reproduces the wiki's growths for 23 of 32 characters). Bardinger's Dex and Spd modifiers aren't documented, so Creek's and Nathan's are blank. A unit drops out of that file's use as soon as the wiki has its stats.
 
-Known gaps: Fortune's Weave has stats for 49 of its 66 characters (the other 14 scouted characters need class modifiers the fan guide leaves out, and Aurora, Jurah and Smyrnos have none anywhere); Archanea Saga borrows Mystery of the Emblem's weapons and unit types, as nothing documents its own; promotions, class changes and skills aren't modelled.
+Known gaps: Fortune's Weave has base stats for 49 of its 66 characters and growth rates for 63 (Aurora, Jurah and Smyrnos have none anywhere); Archanea Saga borrows Mystery of the Emblem's weapons and unit types, as nothing documents its own; promotions, class changes and skills aren't modelled.
 
 ## Publishing
 
@@ -78,6 +78,6 @@ The site is served by GitHub Pages from `main` (root). With no git on the home s
 
 ## Credits
 
-Fire Emblem data and portraits: the [Fire Emblem Wiki](https://fireemblemwiki.org/) (GFDL 1.3). Extra Fortune's Weave stats: the [fortunesweave.co.uk](https://fortunesweave.co.uk/guide/growth-check) fan guide, with scouting conditions from [RPG Site](https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them). Fire Emblem is a trademark of Nintendo and Intelligent Systems.
+Fire Emblem data and portraits: the [Fire Emblem Wiki](https://fireemblemwiki.org/) (GFDL 1.3). Extra Fortune's Weave stats: the [fortunesweave.co.uk](https://fortunesweave.co.uk/guide/growth-check) fan guide and [KeenGamer](https://www.keengamer.com/articles/guides/fire-emblem-fortunes-weave-growth-rates-for-all-characters-and-classes/) (growth rates), with scouting conditions from [RPG Site](https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them). Fire Emblem is a trademark of Nintendo and Intelligent Systems.
 
 Pokémon page inspired by richi3f's [Pokémon Team Planner](https://github.com/richi3f/pokemon-team-planner); this is a separate implementation. The version-exclusive lists are adapted from that project under the MIT licence (`tools/LICENSE-richi3f.txt`). Unofficial fan tool: Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak.

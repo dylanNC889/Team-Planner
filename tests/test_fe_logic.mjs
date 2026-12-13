@@ -236,8 +236,15 @@ ok("tms: Horseslayer Carnages count against mounted units",
 const fe18 = load("fe18"), catania = unit(fe18, "Catania");
 ok("fe18: fan-guide stats for Commoners", catania.fan && !catania.nostats && catania.b[0] === 26 && catania.cls === "Commoner");
 ok("fe18: wiki units are not marked fan", !unit(fe18, "Tialla").fan);
-ok("fe18: only Commoners from the fan guide", [...fe18.units.values()].filter(u => u.fan).every(u => u.cls === "Commoner"));
+ok("fe18: base stats from the fan guide only for Commoners", [...fe18.units.values()].filter(u => u.fan && !u.nostats).every(u => u.cls === "Commoner") &&
+  [...fe18.units.values()].filter(u => u.fan && !u.nostats).length === 13);
 ok("fe18: 49 or more with stats", [...fe18.units.values()].filter(u => !u.nostats).length >= 49);
+const mikaela = unit(fe18, "Mikaela"), creek = unit(fe18, "Creek");
+ok("fe18: KeenGamer growths plus the Gladiator modifier", mikaela.nostats && mikaela.cls === "Gladiator" &&
+  JSON.stringify(mikaela.g) === "[60,55,30,35,40,30,40,25,40]" && /KeenGamer/.test(mikaela.fan), mikaela.g);
+ok("fe18: unknown Bardinger modifiers left blank", creek.g[3] === null && creek.g[4] === null && creek.g[0] === 55);
+ok("fe18: growths for 63 of 66", [...fe18.units.values()].filter(u => u.g.some(v => v != null)).length === 63);
+ok("fe18: Commoner fan growths agree with KeenGamer", JSON.stringify(unit(fe18, "Catania").g) === "[35,35,35,50,55,40,30,35,45]");
 
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);
