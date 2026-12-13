@@ -69,25 +69,17 @@ async function fetchJSON(url) {
   return r.json();
 }
 
-async function loadGame(key, members = null, { quiet = false } = {}) {
+async function loadGame(key, members = []) {
   if (!state.core.games.some(g => g.key === key)) key = DEFAULT_GAME;
   let file = state.files.get(key);
   if (!file) {
     file = await fetchJSON(`data/games/${key}.json`);
     state.files.set(key, file);
   }
-  const previous = members ?? state.team.map(m => ({ ...m, moves: [...m.moves] }));
-  const oldGame = state.game;
   state.game = makeGame(state.core, file);
   $("#game").value = key;
-  const fitted = fitTeam(state.game, previous);
-  if (!quiet && oldGame && previous.length > fitted.length) {
-    const kept = new Set(fitted.map(m => m.id));
-    const lost = previous.filter(m => !kept.has(m.id))
-      .map(m => state.core.pokemon[m.id]?.name || "?");
-    toast(`Left out ${lost.join(", ")}: not in ${state.game.meta.name}`);
-  }
-  state.team = fitted;
+  // Saved teams and links can name Pokémon or moves the game doesn't have.
+  state.team = fitTeam(state.game, members);
   setupFilters();
   buildGrid();
   render();
@@ -645,7 +637,7 @@ function drawTeams() {
       if (!t) return;
       dlg.close();
       state.savedId = t.id;
-      await loadGame(t.game, t.members, { quiet: true });
+      await loadGame(t.game, t.members);
       toast(`Opened “${t.name}”`);
     });
     $("[data-act=rename]", li).addEventListener("click", () => {
@@ -771,7 +763,7 @@ async function fromHash() {
   if (!file) { file = await fetchJSON(`data/games/${h.key}.json`); state.files.set(h.key, file); }
   const team = decodeTeam(makeGame(state.core, file), h.rest);
   state.savedId = null;
-  await loadGame(h.key, team, { quiet: true });
+  await loadGame(h.key, team);
   return true;
 }
 
@@ -783,7 +775,8 @@ async function init() {
     return;
   }
   populateGames();
-  $("#game").addEventListener("change", e => loadGame(e.target.value));
+  // Picking another game starts a new, empty team (saved teams are kept).
+  $("#game").addEventListener("change", e => { state.savedId = null; loadGame(e.target.value, []); });
   $("#save").addEventListener("click", saveTeam);
   $("#open-teams").addEventListener("click", openTeams);
   $("#share").addEventListener("click", share);
@@ -805,7 +798,7 @@ async function init() {
   if (!(await fromHash())) {
     const cur = readJSON(STORE_CURRENT, null);
     state.savedId = cur?.savedId ?? null;
-    await loadGame(cur?.game || DEFAULT_GAME, cur?.team || [], { quiet: true });
+    await loadGame(cur?.game || DEFAULT_GAME, cur?.team || []);
   }
 }
 
