@@ -236,13 +236,17 @@ ok("tms: Horseslayer Carnages count against mounted units",
 const fe18 = load("fe18"), catania = unit(fe18, "Catania");
 ok("fe18: fan-guide stats for Commoners", catania.fan && !catania.nostats && catania.b[0] === 26 && catania.cls === "Commoner");
 ok("fe18: wiki units are not marked fan", !unit(fe18, "Tialla").fan);
-ok("fe18: base stats from the fan guide only for Commoners", [...fe18.units.values()].filter(u => u.fan && !u.nostats).every(u => u.cls === "Commoner") &&
-  [...fe18.units.values()].filter(u => u.fan && !u.nostats).length === 13);
+ok("fe18: 27 units with fan-guide stats", [...fe18.units.values()].filter(u => u.fan && !u.nostats).length === 27);
 ok("fe18: 49 or more with stats", [...fe18.units.values()].filter(u => !u.nostats).length >= 49);
 const mikaela = unit(fe18, "Mikaela"), creek = unit(fe18, "Creek");
-ok("fe18: KeenGamer growths plus the Gladiator modifier", mikaela.nostats && mikaela.cls === "Gladiator" &&
+ok("fe18: guide bases plus the Gladiator bonus (HP+1, Str+1), Mov from the class", !mikaela.nostats &&
+  mikaela.b[0] === 30 && mikaela.b[1] === 14 && mikaela.b[2] === 4 && mikaela.b[10] === 4, mikaela.b);
+ok("fe18: KeenGamer growths plus the Gladiator modifier", mikaela.cls === "Gladiator" &&
   JSON.stringify(mikaela.g) === "[60,55,30,35,40,30,40,25,40]" && /KeenGamer/.test(mikaela.fan), mikaela.g);
-ok("fe18: unknown Bardinger modifiers left blank", creek.g[3] === null && creek.g[4] === null && creek.g[0] === 55);
+ok("fe18: Bardinger Dex/Spd growth modifiers (0) from the guide's class table", creek.g[3] === 50 && creek.g[4] === 60 && creek.g[0] === 55);
+ok("fe18: unknown class bonus noted", /partly unknown/.test(creek.fan) && !/partly unknown/.test(mikaela.fan));
+ok("fe18: bases for 63 of 66", [...fe18.units.values()].filter(u => !u.nostats).length === 63);
+ok("fe18: Commoner fan units get Mov 4", catania.b[10] === 4);
 ok("fe18: growths for 63 of 66", [...fe18.units.values()].filter(u => u.g.some(v => v != null)).length === 63);
 ok("fe18: Commoner fan growths agree with KeenGamer", JSON.stringify(unit(fe18, "Catania").g) === "[35,35,35,50,55,40,30,35,45]");
 

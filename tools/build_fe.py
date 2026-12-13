@@ -473,26 +473,37 @@ def fan_stats(units):
     """Fill wiki-less Fortune's Weave units from a fan guide (tools/fe18_fan_stats.json).
     Only units the wiki has no stats for; the page marks them as fan-guide numbers."""
     data = json.load(open(FAN_STATS, encoding="utf-8"))
-    fan, only, mods = data["units"], data.get("growthOnly", {}), data.get("classGrowths", {})
+    fan, adj = data["units"], data.get("classAdjusted", {})
+    gmods, smods = data.get("classGrowths", {}), data.get("classStatMods", {})
     for u in units:
         if not u.get("nostats"):
             continue
         f = fan.get(u["page"])
         if f:
-            u.update(cls=f["cls"], lv=f["lv"], base=dict(f["base"]), grow=dict(f["growth"]),
+            base = dict(f["base"])
+            if smods.get(f["cls"], {}).get("mov"):
+                base["Mov"] = smods[f["cls"]]["mov"]
+            u.update(cls=f["cls"], lv=f["lv"], base=base, grow=dict(f["growth"]),
                      fan="Stats from the fortunesweave.co.uk fan guide; the wiki has none yet")
             u["join"] = u["join"] or f.get("join", "")
             u.pop("nostats")
             continue
-        g = only.get(u["page"])
+        g = adj.get(u["page"])
         if g:
-            # KeenGamer's personal growths plus the class modifier, like the wiki's numbers
-            m = mods[g["cls"]]["mods"]
-            grow = {k: (v + m[k] if m.get(k) is not None else None) for k, v in g["personal"].items()}
-            u.update(cls=g["cls"], lv=g["lv"], grow=grow,
-                     fan="Growth rates from KeenGamer plus the class's modifier; class and level from "
-                         "fortunesweave.co.uk. No base stats anywhere yet")
+            # The guide's stats and KeenGamer's growths leave out the class; the wiki's numbers
+            # include it, so add the class's stat bonus and growth modifier.
+            sm, gm = smods[g["cls"]], gmods[g["cls"]]["mods"]
+            base = {k: v + (sm["mods"].get(k) or 0) for k, v in g["base"].items()}
+            if sm.get("mov"):
+                base["Mov"] = sm["mov"]
+            grow = {k: (v + gm[k] if gm.get(k) is not None else None) for k, v in g["personal"].items()}
+            partly = any(sm["mods"].get(k) is None for k in g["base"])
+            u.update(cls=g["cls"], lv=g["lv"], base=base, grow=grow,
+                     fan="Base stats from the fortunesweave.co.uk fan guide plus the class's stat bonus"
+                         + (" (partly unknown, so some may be a point or two low)" if partly else "")
+                         + "; growth rates from KeenGamer plus the class's modifier. The wiki has none yet")
             u["join"] = u["join"] or g.get("join", "")
+            u.pop("nostats")
 
 
 # ---- weapons for Heroes, Shadows and Tokyo Mirage Sessions ---------------------

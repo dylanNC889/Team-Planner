@@ -265,8 +265,9 @@ ok("fe18: fan stats marked", $(w, "#panel abbr.fan") && /fan guide/.test($(w, "#
 w = makePage({ hash: "#fe18/mikaela" });
 ok("fe18 growth-only link loads", await until(() => $(w, "#game").value === "fe18" && $$(w, ".slot:not(.empty)").length === 1));
 $$(w, ".slot-main")[0].click();
-ok("fe18: editor shows KeenGamer growths, no base row", /Growth %/.test($(w, "#editor").textContent) &&
-  /KeenGamer/.test($(w, "#editor").textContent) && !/\bBase\b/.test($(w, "#editor table")?.textContent || ""));
+ok("fe18: editor shows fan growths and sources", /Growth %/.test($(w, "#editor").textContent) &&
+  /KeenGamer/.test($(w, "#editor").textContent) && /fortunesweave/.test($(w, "#editor").textContent), $(w, "#editor").textContent.slice(0, 300));
+ok("fe18: editor shows the base row", $$(w, "#editor th").some(th => th.textContent === "Base"));
 $$(w, "#editor [data-act=close]")[0].click();
 
 // ---- Binding Blade's two splits ---------------------------------------------------------
