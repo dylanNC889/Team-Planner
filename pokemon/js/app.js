@@ -757,7 +757,8 @@ function populateGames() {
 }
 
 function parseHash() {
-  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  let h;
+  try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch { return null; }
   if (!h) return null;
   const [key, rest = ""] = h.split("/");
   return { key, rest };
@@ -769,8 +770,12 @@ async function fromHash() {
   if (h.key === state.game?.meta.key && h.rest === encodeTeam(state.game, state.team).split("/")[1]) return true;
   let file = state.files.get(h.key);
   if (!file) { file = await fetchJSON(`data/games/${h.key}.json`); state.files.set(h.key, file); }
-  const team = decodeTeam(makeGame(state.core, file), h.rest);
-  state.savedId = null;
+  const game = makeGame(state.core, file);
+  const team = decodeTeam(game, h.rest);
+  // Reloading the page: the link is the team we left, so it keeps its saved-team link.
+  const cur = readJSON(STORE_CURRENT, null);
+  state.savedId = cur?.game === h.key && encodeTeam(game, (cur.team || []).filter(m => game.pokemon.has(m.id))) === encodeTeam(game, team)
+    ? cur.savedId ?? null : null;
   await loadGame(h.key, team);
   return true;
 }

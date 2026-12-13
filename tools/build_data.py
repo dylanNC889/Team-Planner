@@ -4,7 +4,7 @@
 Usage: tools/build_data.py [--fetch]
 
 --fetch downloads the CSVs into .cache/csv first (from the PokeAPI/pokeapi
-repository on GitHub). Output goes to data/:
+repository on GitHub). Output goes to pokemon/data/:
 
   data/core.json          types, type charts, games, abilities, moves, Pokémon
   data/games/<key>.json   one per game: which Pokémon are in it, their
@@ -20,7 +20,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_DIR = os.path.join(ROOT, ".cache", "csv")
-OUT = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "pokemon", "data")
 SOURCE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/"
 EN = "9"
 

@@ -149,12 +149,12 @@ def main():
 
     # Report: forms in each game that share a species with a listed Pokémon but
     # aren't listed themselves (they count as catchable in every version).
-    core_path = os.path.join(ROOT, "data", "core.json")
+    core_path = os.path.join(ROOT, "pokemon", "data", "core.json")
     if not os.path.exists(core_path):
         return
     core = json.load(open(core_path, encoding="utf-8"))
     for key, g in out.items():
-        game = json.load(open(os.path.join(ROOT, "data", "games", key + ".json"),
+        game = json.load(open(os.path.join(ROOT, "pokemon", "data", "games", key + ".json"),
                               encoding="utf-8"))
         dex = {core["pokemon"][str(p)]["slug"]: core["pokemon"][str(p)]["species"]
                for p in game["dex"]}

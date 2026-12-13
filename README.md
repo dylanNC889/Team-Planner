@@ -1,4 +1,13 @@
-# Pokémon Team Planner
+# Team Planner
+
+Team planners for two series, each on its own page:
+
+- `pokemon/`: Pokémon, every main-series game and the National Dex.
+- `fire-emblem/`: Fire Emblem, every main game and the spin-offs.
+
+The front page (`index.html`) links both and sends links from before the split (`#game/...`) to `pokemon/`. `shared/style.css` is used by every page.
+
+## Pokémon
 
 Plan a team for any main-series Pokémon game, from Red & Blue to Legends: Z-A and Champions, or across the National Dex.
 
@@ -11,20 +20,50 @@ Plan a team for any main-series Pokémon game, from Red & Blue to Legends: Z-A a
 
 It's a static site (plain HTML, CSS and JavaScript modules) with no build step.
 
-## Data
+### Pokémon data
 
-`data/` is generated from [PokéAPI](https://pokeapi.co/)'s CSV tables:
+`pokemon/data/` is generated from [PokéAPI](https://pokeapi.co/)'s CSV tables:
 
 ```sh
 python3 tools/build_data.py --fetch   # download the CSVs into .cache/, then build
 python3 tools/build_data.py           # rebuild from the cached CSVs
 ```
 
-- `data/core.json`: types, type charts by generation, games, Pokémon, moves and abilities (current values).
-- `data/games/<game>.json`: which Pokémon are in that game (regional dex first), their learnsets, and values that were different in that game.
+- `pokemon/data/core.json`: types, type charts by generation, games, Pokémon, moves and abilities (current values).
+- `pokemon/data/games/<game>.json`: which Pokémon are in that game (regional dex first), their learnsets, and values that were different in that game.
 - `tools/versions.json`: which versions of each game a Pokémon can be caught in, adapted from richi3f's lists by `tools/convert_versions.py <richi3f's static/js folder>` (run it after a build so it can report mismatches, then build again). Corrections go in `FIXES` in that script.
 
 A Pokémon counts as in a game when PokéAPI has a learnset for it there. Forms identical to another form in types, abilities and stats (cosmetic forms) are dropped. Sprites load from the [PokéAPI sprites](https://github.com/PokeAPI/sprites) repository.
+
+## Fire Emblem
+
+Plan a team for any of 24 Fire Emblem games: the main series from Shadow Dragon & the Blade of Light to Fortune's Weave, plus Archanea Saga, Heroes, both Warriors games, Shadows and Tokyo Mirage Sessions ♯FE.
+
+- **Weapons**: which weapon types the team can use, with starting ranks, and who can deal effective damage to each unit type (fliers, armour, cavalry, dragons and so on). Weapons picked for a unit count first.
+- **Weaknesses**: which team members take effective damage, from their starting class (or movement type in Heroes and Shadows).
+- **Stats**: base stats when each unit joins and growth rates, with team averages.
+- **Joins**: when each unit joins and on which route (Blazing Blade tales, Sacred Stones routes, Fates paths, Three Houses houses, Three Hopes routes), and the routes the whole team shares.
+- **Supports**: pairs on the team who can support each other (main series).
+- Unit list filters for weapon types, route, unit type, bonus units (DLC, SpotPass...) and healers; sorting by join order, level, any base stat or growth.
+- Saved teams, links and export/import work like the Pokémon page (keys `fep.teams` and `fep.current`).
+
+### Fire Emblem data
+
+`fire-emblem/data/` is generated from the [Fire Emblem Wiki](https://fireemblemwiki.org/) through its API (text under the GNU FDL 1.3):
+
+```sh
+python3 -I -B tools/build_fe.py   # pages are cached in .cache/fe/; delete it to fetch again
+```
+
+- Units come from each game's "Playable characters in ..." category, and their class, level, base stats, growths, weapon ranks and recruitment note from the `CharStats` template in the game's section of each character page (the Normal-mode or first tab when there are several). Heroes variants come from each character's `/Heroes` subpage.
+- Effective-damage groups come from the wiki's "Bonus damage" page and weapons from the "List of weapons in ..." pages.
+- Portraits are the wiki's own in-game portraits (Heroes: each hero's face art), loaded from the wiki rather than copied.
+- `tools/fe_wiki.py` is the API reader and wikitext parser. Serenes Forest isn't used: its robots.txt asks AI agents not to fetch it.
+
+- Effective-damage groups are worked out per unit by the builder (`grp` in the data): class names in their different spellings, laguz tribes, "Noble (Alfred)" style limits, characters who keep a weakness when reclassed, and movement or weapon types in Heroes and Shadows.
+- Supports come from the game's own part of the ==Supports== section, or from "<name>/Supports" subpages (Awakening, Fates, Three Houses).
+
+Known gaps: Fortune's Weave has stats for 36 of its 66 characters so far; Shadows, Heroes and Tokyo Mirage Sessions have no weapons list; Archanea Saga borrows Mystery of the Emblem's weapons and unit types; routes aren't modelled for Thracia 776's or The Binding Blade's split chapters, and Fates' children count as on every path; promotions, class changes and skills aren't modelled.
 
 ## Publishing
 
@@ -32,8 +71,10 @@ The site is served by GitHub Pages from `main` (root). With no git on the home s
 
 ## Tests
 
-`tests/test_logic.mjs` checks the battle maths and version data against the real data, and `tests/test_page.mjs` clicks through the page in jsdom. On the home server, `sh tests/run.sh` runs both with Node in CT 104's Homepage container.
+`tests/test_logic.mjs` checks the Pokémon battle maths and version data against the real data, and `tests/test_page.mjs` clicks through the Pokémon page in jsdom. `tests/test_fe_logic.mjs` and `tests/test_fe_page.mjs` do the same for Fire Emblem (every game's file is checked, and every game is loaded in the page). On the home server, `sh tests/run.sh` runs them all with Node in CT 104's Homepage container.
 
 ## Credits
 
-Inspired by richi3f's [Pokémon Team Planner](https://github.com/richi3f/pokemon-team-planner); this is a separate implementation. The version-exclusive lists are adapted from that project under the MIT licence (`tools/LICENSE-richi3f.txt`). Unofficial fan tool: Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak.
+Fire Emblem data and portraits: the [Fire Emblem Wiki](https://fireemblemwiki.org/) (GFDL 1.3). Fire Emblem is a trademark of Nintendo and Intelligent Systems.
+
+Pokémon page inspired by richi3f's [Pokémon Team Planner](https://github.com/richi3f/pokemon-team-planner); this is a separate implementation. The version-exclusive lists are adapted from that project under the MIT licence (`tools/LICENSE-richi3f.txt`). Unofficial fan tool: Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak.

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a Pokémon team: weaknesses with abilities, move coverage, stats and saved teams, for every main game.">
+<meta name="color-scheme" content="light dark">
+<title>Pokémon Team Planner</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/style.css?v=3">
+<script type="module" src="js/app.js?v=5"></script>
+</head>
+<body>
+<header class="top">
+  <h1><a class="home" href="../" title="All team planners"><img src="img/icon.svg" alt="" width="28" height="28"> Team Planner</a> <span class="crumb">Pokémon</span></h1>
+  <label class="game-pick"><span>Game</span> <select id="game" aria-label="Game"></select></label>
+  <div class="team-actions">
+    <button type="button" id="save" title="Save this team in this browser">Save</button>
+    <button type="button" id="open-teams">My teams</button>
+    <button type="button" id="share" title="Copy a link to this team">Copy link</button>
+    <button type="button" id="random" title="Six random Pokémon from the Pokémon list, using its filters">Random</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+</header>
+
+<main>
+  <p id="team-title" class="team-title" hidden></p>
+  <section id="team" class="team" aria-label="Your team"></section>
+
+  <section class="analysis" aria-label="Team analysis">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="defence" aria-selected="true">Weaknesses</button>
+      <button type="button" role="tab" data-tab="coverage" aria-selected="false">Coverage</button>
+      <button type="button" role="tab" data-tab="stats" aria-selected="false">Stats</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="panel" class="panel"></div>
+  </section>
+
+  <section class="dex" aria-label="Pokémon">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search Pokémon" aria-label="Search Pokémon" autocomplete="off">
+      <div id="type-filter" class="type-filter" role="group" aria-label="Filter by type (pick up to two)"></div>
+      <div class="filter-row">
+        <div class="multi" id="gen-filter" data-label="Generation">
+          <button type="button" class="multi-btn" aria-expanded="false">Generation: <b>All</b></button>
+          <div class="multi-menu" role="group" aria-label="Generation" hidden></div>
+        </div>
+        <div class="multi" id="version-filter" data-label="Version">
+          <button type="button" class="multi-btn" aria-expanded="false">Version: <b>All</b></button>
+          <div class="multi-menu" role="group" aria-label="Version" hidden></div>
+        </div>
+        <label>Sort <select id="sort">
+          <option value="dex">Dex order</option><option value="name">Name</option>
+          <option value="total">Base stat total</option>
+          <option value="0">HP</option><option value="1">Attack</option><option value="2">Defence</option>
+          <option value="3">Sp. Atk</option><option value="4">Sp. Def</option><option value="5">Speed</option>
+        </select></label>
+        <label class="learns">Learns <input id="learns" list="move-list" placeholder="any move" autocomplete="off"></label>
+        <label class="has-ability">Ability <input id="has-ability" list="ability-list" placeholder="any ability" autocomplete="off"></label>
+      </div>
+      <div class="filter-row checks">
+        <label id="regional-wrap"><input type="checkbox" id="regional" checked> Regional dex only</label>
+        <label><input type="checkbox" id="final"> Fully evolved only</label>
+        <label><input type="checkbox" id="no-legend"> Hide legendary &amp; mythical</label>
+        <label id="mega-wrap"><input type="checkbox" id="megas" checked> Megas</label>
+        <label id="battle-wrap"><input type="checkbox" id="battle"> Battle-only forms</label>
+        <button type="button" id="reset-filters" class="link">Reset filters</button>
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <ol id="grid" class="grid"></ol>
+  </section>
+</main>
+
+<datalist id="move-list"></datalist>
+<datalist id="ability-list"></datalist>
+
+<dialog id="editor" aria-label="Edit team member"></dialog>
+<dialog id="teams" aria-label="My teams"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <p>Data from <a href="https://pokeapi.co/">PokéAPI</a>; sprites from the <a href="https://github.com/PokeAPI/sprites">PokéAPI sprites project</a>. Inspired by richi3f's <a href="https://github.com/richi3f/pokemon-team-planner">Pokémon Team Planner</a>, which the version-exclusive lists are adapted from (MIT licence).</p>
+  <p>Unofficial fan tool. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak.</p>
+  <details class="help"><summary>How it works</summary>
+    <ul>
+      <li><b>Weaknesses</b> shows how much damage each team member takes from each type: 4× and 2× are weaknesses, ½ and ¼ resistances, 0 immunities. Abilities count: Levitate makes a Pokémon immune to Ground, Thick Fat halves Fire and Ice, and so on. A Tera type replaces the Pokémon's types.</li>
+      <li><b>Coverage</b> shows the best hit each team member has against each type, using the moves you picked. A Pokémon with no damaging moves picked uses its own types instead.</li>
+      <li><b>Version</b> limits the list to Pokémon you can catch in the versions you tick, such as Scarlet or Violet. <b>Trade or transfer only</b> covers Pokémon you can only get by trading from another game or bringing them in from an older one.</li>
+      <li>Moves, types, abilities and stats follow the game you pick, so Gen 1 has no Dark, Steel or Fairy, and Clefairy is Normal type before Gen 6.</li>
+      <li>Saved teams stay in this browser. Use <b>Copy link</b> or <b>Export</b> in My teams to move a team to another device.</li>
+      <li>Not counted: held items, weather, Hidden Power's type and abilities that only work in some situations.</li>
+    </ul>
+  </details>
+</footer>
+</body>
+</html>

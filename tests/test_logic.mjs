@@ -1,10 +1,10 @@
 // Unit tests for js/logic.js against the real data files.
 // Run: node tests/test_logic.mjs   (from the project folder)
 import { readFileSync } from "node:fs";
-import * as L from "../js/logic.js";
+import * as L from "../pokemon/js/logic.js";
 
-const core = JSON.parse(readFileSync("data/core.json", "utf8"));
-const game = key => L.makeGame(core, JSON.parse(readFileSync(`data/games/${key}.json`, "utf8")));
+const core = JSON.parse(readFileSync("pokemon/data/core.json", "utf8"));
+const game = key => L.makeGame(core, JSON.parse(readFileSync(`pokemon/data/games/${key}.json`, "utf8")));
 const T = slug => core.types.find(t => t.slug === slug).id;
 const P = (g, slug) => [...g.pokemon.values()].find(p => p.slug === slug);
 const A = slug => Number(Object.entries(core.abilities).find(([, a]) => a.slug === slug)[0]);

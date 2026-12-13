@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a Fire Emblem team: weapons, effective-damage weaknesses, stats, growths, join chapters and supports, for every game.">
+<meta name="color-scheme" content="light dark">
+<title>Fire Emblem Team Planner</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/style.css?v=3">
+<link rel="stylesheet" href="css/fe.css?v=1">
+<script type="module" src="js/app.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <h1><a class="home" href="../" title="All team planners"><img src="img/icon.svg" alt="" width="28" height="28"> Team Planner</a> <span class="crumb">Fire Emblem</span></h1>
+  <label class="game-pick"><span>Game</span> <select id="game" aria-label="Game"></select></label>
+  <div class="team-actions">
+    <button type="button" id="save" title="Save this team in this browser">Save</button>
+    <button type="button" id="open-teams">My teams</button>
+    <button type="button" id="share" title="Copy a link to this team">Copy link</button>
+    <button type="button" id="random" title="A random team from the unit list, using its filters">Random</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+</header>
+
+<main>
+  <p id="team-title" class="team-title" hidden></p>
+  <section id="team" class="team fe-team" aria-label="Your team"></section>
+
+  <section class="analysis" aria-label="Team analysis">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="weapons" aria-selected="true">Weapons</button>
+      <button type="button" role="tab" data-tab="weak" aria-selected="false">Weaknesses</button>
+      <button type="button" role="tab" data-tab="stats" aria-selected="false">Stats</button>
+      <button type="button" role="tab" data-tab="joins" aria-selected="false">Joins</button>
+      <button type="button" role="tab" data-tab="supports" aria-selected="false">Supports</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="panel" class="panel"></div>
+  </section>
+
+  <section class="dex" aria-label="Units">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search units or classes" aria-label="Search units or classes" autocomplete="off">
+      <div id="weapon-filter" class="weapon-filter" role="group" aria-label="Filter by weapon (units who can use all picked)"></div>
+      <div class="filter-row">
+        <div class="multi" id="route-filter" data-label="Route">
+          <button type="button" class="multi-btn" aria-expanded="false">Route: <b>All</b></button>
+          <div class="multi-menu" role="group" aria-label="Route" hidden></div>
+        </div>
+        <div class="multi" id="group-filter" data-label="Unit type">
+          <button type="button" class="multi-btn" aria-expanded="false">Unit type: <b>All</b></button>
+          <div class="multi-menu" role="group" aria-label="Unit type" hidden></div>
+        </div>
+        <label>Sort <select id="sort"></select></label>
+      </div>
+      <div class="filter-row checks">
+        <label id="extra-wrap"><input type="checkbox" id="extra"> Bonus units (DLC, SpotPass, trial maps)</label>
+        <label id="nostats-wrap"><input type="checkbox" id="nostats" checked> Units without stats</label>
+        <label><input type="checkbox" id="healers"> Healers only</label>
+        <button type="button" id="reset-filters" class="link">Reset filters</button>
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <ol id="grid" class="grid fe-grid"></ol>
+  </section>
+</main>
+
+<dialog id="editor" aria-label="Team member"></dialog>
+<dialog id="teams" aria-label="My teams"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <p>Data and portraits from the <a href="https://fireemblemwiki.org/">Fire Emblem Wiki</a> (text under the <a href="https://www.gnu.org/licenses/fdl-1.3.html">GNU Free Documentation License 1.3</a>); portraits load from the wiki.</p>
+  <p>Unofficial fan tool. Fire Emblem and its characters are trademarks of Nintendo and Intelligent Systems.</p>
+  <details class="help"><summary>How it works</summary>
+    <ul>
+      <li><b>Weapons</b> shows which weapon types each team member can use at the start, with their rank, plus who can deal effective damage to each unit type (bows against fliers, Hammers against armour and so on). Weapons you pick for a unit count first.</li>
+      <li><b>Weaknesses</b> shows which team members take effective damage, going by their starting class.</li>
+      <li><b>Stats</b> shows base stats when a unit joins and their personal growth rates (in newer games, growth rates include the starting class).</li>
+      <li><b>Joins</b> lists when each team member joins and which routes they're in; <b>Supports</b> lists the pairs on your team who can build supports.</li>
+      <li>Saved teams stay in this browser. Use <b>Copy link</b> or <b>Export</b> in My teams to move a team to another device.</li>
+      <li>Not counted: promotions and class changes, skills, items found during a run, and stats gained after joining.</li>
+    </ul>
+  </details>
+</footer>
+</body>
+</html>

@@ -17,12 +17,12 @@ async function until(fn, ms = 4000) {
 }
 
 // The page is ES modules; jsdom can't run those, so join them into one script.
-const bundle = [readFileSync("js/logic.js", "utf8"), readFileSync("js/app.js", "utf8")].join("\n")
+const bundle = [readFileSync("pokemon/js/logic.js", "utf8"), readFileSync("pokemon/js/app.js", "utf8")].join("\n")
   .replace(/^import [\s\S]*?from\s+"[^"]+";/gm, "").replace(/^export /gm, "");
-const html = readFileSync("index.html", "utf8").replace(/<script type="module"[^>]*><\/script>/, "");
+const html = readFileSync("pokemon/index.html", "utf8").replace(/<script type="module"[^>]*><\/script>/, "");
 
 function makePage({ hash = "", storage = null } = {}) {
-  const dom = new JSDOM(html, { url: "https://planner.test/" + hash, pretendToBeVisual: true, runScripts: "outside-only" });
+  const dom = new JSDOM(html, { url: "https://planner.test/pokemon/" + hash, pretendToBeVisual: true, runScripts: "outside-only" });
   const w = dom.window;
   w.fetch = async url => {
     const path = new URL(url, w.location.href).pathname.replace(/^\//, "");
@@ -150,7 +150,7 @@ ok("saved moves back", $$(w, ".slot-moves li").length === 4);
 // Share link.
 $(w, "#share").click();
 await sleep(20);
-ok("link copied", w.copied[0]?.startsWith("https://planner.test/#national/charizard~solar-power~"), w.copied[0]);
+ok("link copied", w.copied[0]?.startsWith("https://planner.test/pokemon/#national/charizard~solar-power~"), w.copied[0]);
 
 // Random and clear.
 $(w, "#reset-filters").click();
@@ -185,7 +185,7 @@ $(w, "#final").checked = true; $(w, "#final").dispatchEvent(new w.Event("change"
 ok("fully evolved only", !visible(w).some(li => li.firstChild.querySelector(".nm").textContent === "Charmander"));
 $(w, "#reset-filters").click();
 setValue(w, "#sort", "5", "change");
-const core = JSON.parse(readFileSync("data/core.json", "utf8"));
+const core = JSON.parse(readFileSync("pokemon/data/core.json", "utf8"));
 const speeds = visible(w).slice(0, 12).map(li => core.pokemon[li.firstChild.dataset.id].stats[5]);
 ok("sort by speed", speeds.every((s, i) => i === 0 || speeds[i - 1] >= s) && speeds[0] >= 140, speeds.join(","));
 $(w, "#reset-filters").click();
@@ -288,6 +288,22 @@ w2.asked.length = 0;
 setValue(w2, "#game", "bdsp", "change");
 ok("no question when the team is saved as it is", await until(() => $(w2, "#count").textContent.includes("Brilliant Diamond")) && w2.asked.length === 0);
 ok("saved team cleared from the planner", $$(w2, ".slot:not(.empty)").length === 0);
+
+// ---- reloading keeps the saved team -------------------------------------------------
+{
+  const first = makePage();
+  await until(() => first.document.querySelectorAll("#grid li").length > 1000);
+  setValue(first, "#search", "charizard");
+  gridButton(first, "Charizard").click();
+  first.prompts.push("Kept");
+  first.document.querySelector("#save").click();
+  const storage = { "ptp.teams": first.localStorage.getItem("ptp.teams"), "ptp.current": first.localStorage.getItem("ptp.current") };
+  const r = makePage({ hash: first.location.hash, storage });
+  ok("reload keeps the saved-team title", await until(() => r.document.querySelector("#team-title").textContent.includes("Kept") &&
+    !r.document.querySelector("#team-title").textContent.includes("unsaved")), r.document.querySelector("#team-title").textContent);
+  const bad = makePage({ hash: "#national/charizard%" });
+  ok("bad link falls back to a working page", await until(() => bad.document.querySelectorAll("#grid li").length > 1000));
+}
 
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);
