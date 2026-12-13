@@ -41,7 +41,9 @@ function makePage({ hash = "", storage = null } = {}) {
   w.URL.revokeObjectURL = () => {};
   w.prompts = [];
   w.prompt = () => w.prompts.shift() ?? null;
-  w.confirm = () => true;
+  w.asked = [];        // confirm() messages
+  w.answers = [];      // queued confirm() answers; true when empty
+  w.confirm = msg => { w.asked.push(msg); return w.answers.length ? w.answers.shift() : true; };
   w.copied = [];
   Object.defineProperty(w.navigator, "clipboard", { value: { writeText: async t => { w.copied.push(t); } } });
   if (storage) for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
@@ -118,8 +120,15 @@ ok("title shows saved team", $(w, "#team-title").textContent.includes("Test team
 setValue(w, "#search", "bronzong");
 gridButton(w, "Bronzong").click();
 ok("unsaved changes shown", $(w, "#team-title").textContent.includes("unsaved"));
+w.answers.push(false);
+setValue(w, "#game", "pla", "change");
+await sleep(50);
+ok("asks before clearing an unsaved team", /isn't saved.*Legends: Arceus/.test(w.asked.at(-1) || ""), w.asked.at(-1));
+ok("saying no keeps the game and team", $(w, "#game").value === "national" && $$(w, ".slot:not(.empty)").length === 2);
+w.asked.length = 0;
 setValue(w, "#game", "pla", "change");
 ok("switched to Legends: Arceus", await until(() => $(w, "#count").textContent.includes("Legends: Arceus")));
+ok("asked once and went ahead", w.asked.length === 1);
 ok("changing game clears the team", $$(w, ".slot:not(.empty)").length === 0);
 ok("changing game drops the saved-team title", $(w, "#team-title").hidden);
 ok("the saved team itself is kept", JSON.parse(w.localStorage.getItem("ptp.teams")).length === 1);
@@ -152,8 +161,10 @@ $(w, "#clear").click();
 ok("clear empties", $$(w, ".slot:not(.empty)").length === 0);
 
 // Filters in Scarlet & Violet.
+w.asked.length = 0;
 setValue(w, "#game", "sv", "change");
 await until(() => $(w, "#count").textContent.includes("Scarlet"));
+ok("no question when the team is empty", w.asked.length === 0);
 setValue(w, "#search", "");
 $$(w, "#type-filter button").find(b => b.textContent === "Fire").click();
 $$(w, "#type-filter button").find(b => b.textContent === "Flying").click();
@@ -271,6 +282,12 @@ ok("Rotom-Wash Levitate: Ground immune", rowCells(w, "Ground")?.[1] === "0", JSO
 const store = { "ptp.current": w.localStorage.getItem("ptp.current") };
 const w2 = makePage({ storage: store });
 ok("reload restores the team", await until(() => $(w2, "#game").value === "sv" && $$(w2, ".slot:not(.empty)").length === 2));
+w2.prompts.push("Garchomp team");
+$(w2, "#save").click();
+w2.asked.length = 0;
+setValue(w2, "#game", "bdsp", "change");
+ok("no question when the team is saved as it is", await until(() => $(w2, "#count").textContent.includes("Brilliant Diamond")) && w2.asked.length === 0);
+ok("saved team cleared from the planner", $$(w2, ".slot:not(.empty)").length === 0);
 
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);

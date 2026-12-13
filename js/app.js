@@ -100,14 +100,22 @@ function saveCurrent() {
   renderTitle();
 }
 
+function matchesSaved(saved) {
+  return !!saved && saved.game === state.game.meta.key &&
+    JSON.stringify(saved.members) === JSON.stringify(state.team);
+}
+
+// True when there are Pokémon on the team that aren't saved as they are now.
+function hasUnsavedTeam() {
+  return state.team.length > 0 && !matchesSaved(savedTeams().find(t => t.id === state.savedId));
+}
+
 function renderTitle() {
   const el = $("#team-title");
   const saved = savedTeams().find(t => t.id === state.savedId);
   if (!saved) { el.hidden = true; return; }
-  const same = saved.game === state.game.meta.key &&
-    JSON.stringify(saved.members) === JSON.stringify(state.team);
   el.hidden = false;
-  el.innerHTML = `Saved team: <b>${esc(saved.name)}</b>${same ? "" : " · unsaved changes"}`;
+  el.innerHTML = `Saved team: <b>${esc(saved.name)}</b>${matchesSaved(saved) ? "" : " · unsaved changes"}`;
 }
 
 function renderTeam() {
@@ -776,7 +784,16 @@ async function init() {
   }
   populateGames();
   // Picking another game starts a new, empty team (saved teams are kept).
-  $("#game").addEventListener("change", e => { state.savedId = null; loadGame(e.target.value, []); });
+  // Ask first if the current team would be lost.
+  $("#game").addEventListener("change", e => {
+    const key = e.target.value;
+    if (hasUnsavedTeam() && !confirm(`Your team isn't saved. Switch to ${gameName(key)} and clear it?`)) {
+      e.target.value = state.game.meta.key;
+      return;
+    }
+    state.savedId = null;
+    loadGame(key, []);
+  });
   $("#save").addEventListener("click", saveTeam);
   $("#open-teams").addEventListener("click", openTeams);
   $("#share").addEventListener("click", share);
