@@ -13,7 +13,7 @@ import gh  # noqa: E402
 
 ROOT = "/root/pokemon-planner"
 REPO = "/repos/dylanNC889/Team-Planner"
-SKIP_DIRS = {".cache", ".git"}
+SKIP_DIRS = {".cache", ".git", "__pycache__"}
 
 
 def must(status, data, ok=(200, 201)):
