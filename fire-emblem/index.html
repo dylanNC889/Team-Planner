@@ -8,8 +8,8 @@
 <title>Fire Emblem Team Planner</title>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared/style.css?v=3">
-<link rel="stylesheet" href="css/fe.css?v=2">
-<script type="module" src="js/app.js?v=5"></script>
+<link rel="stylesheet" href="css/fe.css?v=3">
+<script type="module" src="js/app.js?v=6"></script>
 </head>
 <body>
 <header class="top">
@@ -34,6 +34,7 @@
       <button type="button" role="tab" data-tab="weak" aria-selected="false">Weaknesses</button>
       <button type="button" role="tab" data-tab="stats" aria-selected="false">Stats</button>
       <button type="button" role="tab" data-tab="joins" aria-selected="false">Joins</button>
+      <button type="button" role="tab" data-tab="skills" aria-selected="false">Skills</button>
       <button type="button" role="tab" data-tab="supports" aria-selected="false">Supports</button>
     </div>
     <div id="summary" class="summary"></div>
@@ -42,7 +43,7 @@
 
   <section class="dex" aria-label="Units">
     <div class="filters">
-      <input id="search" type="search" placeholder="Search units or classes" aria-label="Search units or classes" autocomplete="off">
+      <input id="search" type="search" placeholder="Search units, classes or skills" aria-label="Search units, classes or skills" autocomplete="off">
       <div id="weapon-filter" class="weapon-filter" role="group" aria-label="Filter by weapon (units who can use all picked)"></div>
       <div class="filter-row">
         <div class="multi" id="route-filter" data-label="Route">

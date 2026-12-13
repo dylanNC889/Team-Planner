@@ -61,3 +61,11 @@ p.tight { margin: 0; }
   .item-list .cls { display: none; }
 }
 abbr.fan { text-decoration: none; color: var(--accent); cursor: help; }
+
+/* promotions and skills */
+.promo { color: var(--accent); font-weight: 700; }
+tr.soon th.rowhead { color: var(--muted); }
+.skill { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: .9em; cursor: help; }
+.skill-list { margin: 0; padding-left: 18px; }
+.skill-list li { margin: 2px 0; }
+.skills-table td.left { vertical-align: top; }

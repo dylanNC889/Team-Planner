@@ -1193,6 +1193,20 @@ def build():
                 weapons_for(next(g[3] for g in GAMES if g[0] == BORROW[key]), BORROW[key]) if key in BORROW else [])
         for w in weapons:
             w.pop("skills", None)
+        # Promotions and skills (tools/fe_promo.py); descriptions and class weapons only for what's used
+        import fe_promo
+        gd = fe_promo.game_data(key)
+        used_sk, used_cls = set(), set()
+        for rec in out_units:
+            ud = fe_promo.unit_data(key, rec, (pg.get(rec["page"]) or (None, ""))[1])
+            for f in ("promo", "reclass", "sk"):
+                if ud.get(f):
+                    rec[f] = ud[f]
+            used_sk |= {x["name"] for x in rec.get("sk", [])}
+            used_cls |= {x["cls"] for x in rec.get("promo", [])}
+        game_skills = {n: d for n, d in sorted(gd["skills"].items()) if n in used_sk and d}
+        game_classes = {c: {"wpn": gd["classes"][c]["wpn"]} for c in sorted(used_cls)
+                        if gd["classes"].get(c, {}).get("wpn")}
         game = {"key": key, "name": short, "title": title, "series": series, "year": year,
                 "stats": stat_labels, "growths": grow_labels,
                 "strmag": strmag,
@@ -1203,6 +1217,7 @@ def build():
                 "routeLabel": ROUTE_LABEL.get(key, "Route"),
                 "groups": game_groups,
                 "items": weapons,
+                "skills": game_skills, "classes": game_classes,
                 **({"artCrop": True} if key in ART_CROP else {}),
                 **({"itemCols": ITEM_COLS[key]} if key in ITEM_COLS else {}),
                 **({"anyColour": ANY_COLOUR[key]} if key in ANY_COLOUR else {}),
@@ -1215,6 +1230,7 @@ def build():
         print(f"{key:6s} {len(out_units):4d} units ({games_index[-1]['withStats']} with stats), "
               f"{len(game['groups'])} groups ({sum(1 for u in out_units if u.get('grp'))} units in one), "
               f"{len(weapons)} weapons, {sum(1 for u in out_units if u.get('sup'))} with supports, "
+              f"{sum(1 for u in out_units if u.get('promo'))} promote, {sum(1 for u in out_units if u.get('sk'))} with skills, "
               f"strmag={strmag}", file=sys.stderr)
     with open(os.path.join(OUT, "games.json"), "w", encoding="utf-8") as f:
         json.dump({"source": "fireemblemwiki.org (GFDL 1.3)", "games": games_index}, f,

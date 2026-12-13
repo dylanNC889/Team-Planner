@@ -1,6 +1,6 @@
-import { makeGame, unitGroups, teamEffective, teamThreats, teamWeapons, teamRoles, teamStats,
+import { promotions, unitSkills, makeGame, unitGroups, teamEffective, teamThreats, teamWeapons, teamRoles, teamStats,
   teamSupports, sharedRoutes, routesClash, onPickedRoutes, joinShort, encodeTeam, decodeTeam, fitTeam, usableItems, isHealer,
-  total, itemId } from "./logic.js?v=3";
+  total, itemId } from "./logic.js?v=4";
 
 const STORE_TEAMS = "fep.teams";
 const STORE_CURRENT = "fep.current";
@@ -170,8 +170,10 @@ function renderAnalysis() {
       <span><span class="label">Magic users:</span> ${roles.magic.length}</span>
       <span><span class="label">Ranged attackers:</span> ${roles.ranged.length}</span>
       ${roles.missing.length ? `<span class="note">No one uses: ${esc(roles.missing.join(", "))}</span>` : `<span class="note">Every weapon type is covered.</span>`}`;
-    const rows = teamWeapons(g, team).map(r => `<tr class="${r.count ? "" : "gap"}"><th class="rowhead" scope="row">${esc(r.type)}</th>
-      ${r.ranks.map(x => `<td>${x ? `<span class="rank">${esc(x)}</span>` : ""}</td>`).join("")}<td class="count">${r.count}</td></tr>`).join("");
+    const tw = teamWeapons(g, team);
+    if (tw.some(r => r.promo.some(Boolean))) summary.innerHTML += `<span class="note"><span class="promo">↑</span> = can use it after promoting.</span>`;
+    const rows = tw.map(r => `<tr class="${r.count ? "" : r.after ? "soon" : "gap"}"><th class="rowhead" scope="row">${esc(r.type)}</th>
+      ${r.ranks.map((x, i) => `<td>${x ? `<span class="rank">${esc(x)}</span>` : r.promo[i] ? `<span class="promo" title="After promoting to ${esc(r.promo[i].map(clsName).join(" or "))}">↑</span>` : ""}</td>`).join("")}<td class="count">${r.count}${r.after > r.count ? ` <small class="muted">(${r.after})</small>` : ""}</td></tr>`).join("");
     // Only groups whose effective weapons map to weapon types the game's units use.
     const eff = teamEffective(g, team).filter(e => e.types.length);
     const effRows = eff.map(e => `<tr class="${e.count ? "" : "gap"}"><th class="rowhead" scope="row">${esc(e.group.name)}
@@ -220,6 +222,19 @@ function renderAnalysis() {
     panel.innerHTML = `<table class="grid-table joins"><thead><tr><th></th><th scope="col">Joins</th>${g.routes.length ? `<th scope="col">${esc(g.routeLabel)}</th>` : ""}</tr></thead><tbody>
       ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}</th><td class="left">${esc(u.join || "Not on the wiki")}</td>
         ${g.routes.length ? `<td class="left">${esc(u.routes ? u.routes.map(i => g.routes[i].name).join(", ") : "All")}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  } else if (state.tab === "skills") {
+    const any = team.some(m => unitOf(m).sk?.length || unitOf(m).promo?.length || unitOf(m).reclass?.length);
+    summary.innerHTML = `<span class="note">Each unit's own skills first, then ones learned through its class or levels. Hover a skill for what it does.</span>`;
+    if (!any) {
+      panel.innerHTML = `<p class="empty-note">No skill or promotion data for ${esc(g.name)}.</p>`;
+      return;
+    }
+    panel.innerHTML = `<table class="grid-table joins skills-table"><thead><tr><th></th><th scope="col">Skills</th><th scope="col">Promotes to</th></tr></thead><tbody>${team.map(m => {
+      const u = unitOf(m);
+      return `<tr><th class="rowhead" scope="row">${esc(u.name)} <small>${esc(u.cls || "")}</small></th>
+        <td class="left">${skillChips(u) || "—"}</td>
+        <td class="left">${promoText(u) || "—"}</td></tr>`;
+    }).join("")}</tbody></table>`;
   } else if (state.tab === "supports") {
     const pairs = teamSupports(g, team);
     const anyData = team.some(m => unitOf(m).sup);
@@ -293,6 +308,10 @@ function drawEditor() {
         ${g.growths.length ? `<tr><th class="rowhead" scope="row">Growth %</th>${g.stats.map(s => { const i = g.growths.indexOf(s); return `<td>${i >= 0 ? (u.g[i] ?? "—") : ""}</td>`; }).join("")}</tr>` : ""}
         </tbody></table></section>`}
       <section><h3>Weapons</h3><p class="tight">${weaponLine(u) || "—"}${u.o ? `<br><span class="muted">${Object.entries(u.o).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}</span>` : ""}</p></section>
+      ${u.promo?.length || u.reclass?.length ? `<section><h3>Promotion</h3><p class="tight">${promoText(u, true) || "—"}</p>
+        ${u.reclass?.length ? `<p class="tight muted">Can also change to: ${esc(u.reclass.join(", "))}</p>` : ""}</section>` : ""}
+      ${u.sk?.length ? `<section><h3>Skills</h3><ul class="skill-list">${unitSkills(g, u).map(s =>
+        `<li><b>${esc(s.name)}</b>${s.how ? ` <small class="muted">${esc(s.how)}</small>` : ""}${s.desc ? `<br><span class="muted">${esc(s.desc)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
       ${groups.length ? `<section><h3>Unit type</h3><p class="tight">${groups.map(x => esc(x.name)).join(", ")} <span class="muted">(takes effective damage)</span></p></section>` : ""}
       ${sups.length ? `<section><h3>Supports</h3><p class="tight">${sups.map(o => state.team.some(t => t.id === o.id) ? `<b>${esc(o.name)}</b>` : esc(o.name)).join(", ")}</p></section>` : ""}
       ${items.length ? `<section><h3>Weapons to carry <small class="muted">(up to 5; they count for effective damage)</small></h3>
@@ -312,6 +331,22 @@ function drawEditor() {
     search.addEventListener("input", drawItems);
     drawItems();
   }
+}
+
+const clsName = c => String(c).replace(/\s*\([^)]*\)$/, "");
+
+// Skills as chips (description on hover) and promotion options as text.
+function skillChips(u) {
+  return unitSkills(state.game, u).map(s => `<span class="skill" title="${esc([s.how, s.desc].filter(Boolean).join(" — "))}">${esc(s.name)}</span>`).join(" ");
+}
+function promoText(u, full = false) {
+  const st = state.game.stats;
+  return promotions(state.game, u).map(p => {
+    const gains = full && p.gains ? Object.entries(p.gains).filter(([k, v]) => v && st.includes(k)).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${v}`).join(", ") : "";
+    const extra = [p.adds.length ? `adds ${p.adds.join(", ")}` : "", full ? p.how || "" : "", gains].filter(Boolean).join("; ");
+    // class keys can carry the wiki's disambiguation: "Great Lord (Chrom/Lucina)"
+    return `<b>${esc(clsName(p.cls))}</b>${extra ? ` <small class="muted">(${esc(extra)})</small>` : ""}`;
+  }).join(full ? "<br>" : ", ");
 }
 
 // "*" after a name whose stats come from the Fortune's Weave fan guide.
@@ -412,7 +447,7 @@ function buildGrid() {
     b.addEventListener("click", () => addMember(u));
     li.append(b);
     frag.append(li);
-    state.gridItems.set(u.id, { li, button: b, u, text: fold(`${u.name} ${u.cls} ${u.page}`),
+    state.gridItems.set(u.id, { li, button: b, u, text: fold(`${u.name} ${u.cls} ${u.page} ${(u.sk || []).map(s => s.name).join(" ")} ${(u.promo || []).map(p => p.cls).join(" ")}`),
       groups: unitGroups(g, u).map(x => x.name) });
   }
   grid.append(frag);

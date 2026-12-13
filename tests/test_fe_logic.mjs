@@ -264,5 +264,26 @@ ok("Heroes: Kiran's own Heroes art", /kiran_hero_summoner/.test(unit(feh, "Kiran
 ok("Heroes: no stat-less duplicates of heroes (Marth, Roy, Anna...)", ["Marth", "Roy", "Anna", "Leif", "Micaiah", "Zelgius", "Ivy"]
   .every(n => !unit(feh, n)) && !!unit(feh, "Marth: Altean Prince"));
 
+// ---- promotions and skills --------------------------------------------------------------
+const lynP = L.promotions(fe7, u7("Lyn"));
+ok("fe7: Lyn promotes to Blade Lord with gains, adding bows", lynP.length === 1 && lynP[0].cls === "Blade Lord" &&
+  lynP[0].gains.HP === 3 && lynP[0].adds.includes("Bow"), lynP);
+const fe8G = load("fe8"), franz = unit(fe8G, "Franz");
+ok("fe8: Franz chooses Paladin or Great Knight; Great Knight adds axes", JSON.stringify(franz.promo.map(p => p.cls)) === '["Paladin","Great Knight"]' &&
+  L.promotedTypes(fe8G, franz).get("Axe")?.includes("Great Knight"));
+const twLyn = L.teamWeapons(fe7, [{ id: u7("Lyn").id }]).find(r => r.type === "Bow");
+ok("fe7: weapons table marks Lyn's bow as after promotion", twLyn.count === 0 && twLyn.after === 1 && twLyn.promo[0][0] === "Blade Lord");
+const fe13G = load("fe13"), chromA = unit(fe13G, "Chrom");
+ok("fe13: Chrom reclasses and has Charm with a description", chromA.reclass.includes("Cavalier") &&
+  L.unitSkills(fe13G, chromA).some(s => s.name === "Charm" && /Hit/.test(s.desc)));
+ok("fe9: Rhys has Serenity (personal) and Lumina on promotion", unit(fe9, "Rhys").sk.map(s => s.name).join() === "Serenity,Lumina");
+ok("fe10: Micaiah's two promotion tiers", unit(load("fe10"), "Micaiah").promo.length === 2);
+ok("fewa2: class mastery trimmed", unit(load("fewa2"), "Dimitri").sk.length <= 20 && !unit(load("fewa2"), "Dimitri").sk.some(s => /★/.test(s.how || "")));
+ok("tms: Carnage skills left to the Carnages", !unit(tmsG, "Itsuki Aoi").sk.some(s => /^Carnage/.test(s.how || "")));
+ok("feh: hero skills by slot", unit(feh, "Abel: The Panther").sk.some(s => s.name === "Aegis" && s.how === "Special (4★)"));
+ok("every game: promotion and skill names are non-empty", allKeys.every(k => [...load(k).units.values()].every(u =>
+  (u.promo || []).every(p => p.cls) && (u.sk || []).every(s => s.name))));
+ok("most games have promotions or skills", allKeys.filter(k => [...load(k).units.values()].some(u => u.promo || u.sk)).length >= 22);
+
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);

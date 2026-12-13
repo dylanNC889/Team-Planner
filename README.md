@@ -43,7 +43,10 @@ Plan a team for any of 24 Fire Emblem games: the main series from Shadow Dragon 
 - **Weaknesses**: which team members take effective damage, from their starting class (or movement type in Heroes and Shadows).
 - **Stats**: base stats when each unit joins and growth rates, with team averages.
 - **Joins**: when each unit joins and on which route (Blazing Blade tales, Sacred Stones routes, Fates paths, Three Houses houses, Three Hopes routes, and the A/B branch chapters of Thracia 776 and The Binding Blade, where the two Binding Blade splits combine), and the routes the whole team shares. Fates children follow their fixed parent's paths.
+- **Skills**: each unit's own skills (personal, innate, starting), then ones learned through its class or levels, with descriptions on hover, and its promotion options.
 - **Supports**: pairs on the team who can support each other (main series).
+
+The unit editor shows promotions (with stat gains where the wiki gives them, and the weapon types the new class adds), reclass options (Awakening, Fates, Engage, the DS remakes) and skills. The Weapons tab marks types a unit can use after promoting with ↑, and the search box also matches skills and promoted classes.
 - Unit list filters for weapon types, route, unit type, bonus units (DLC, SpotPass...) and healers; sorting by join order, level, any base stat or growth.
 - Saved teams, links and export/import work like the Pokémon page (keys `fep.teams` and `fep.current`).
 
@@ -63,10 +66,11 @@ python3 -I -B tools/build_fe.py   # pages are cached in .cache/fe/; delete it to
 - Effective-damage groups are worked out per unit by the builder (`grp` in the data): class names in their different spellings, laguz tribes, "Noble (Alfred)" style limits, characters who keep a weakness when reclassed, and movement or weapon types in Heroes and Shadows.
 - Supports come from the game's own part of the ==Supports== section, or from "<name>/Supports" subpages (Awakening, Fates, Three Houses).
 
+- Promotions and skills come from `tools/fe_promo.py`, which combines three extractors over the cached pages (`fe_promo_classic.py`, `fe_promo_modern.py`, `fe_promo_spinoff.py`): PromotionGains and Reclass3DS templates, character stat blocks' skills, skill-set and spell tables, and each game's "List of classes" and skills list pages (class promotions, weapons and skill descriptions). Three Hopes' class-mastery abilities and Tokyo Mirage Sessions' Carnage skills are left out of the per-unit lists (the first are the same for everyone in a class; the second are in each Carnage's notes).
 - Weapons for the spin-offs: Heroes from each hero's own weapons and the wiki's "WeaponDataCell FEH" on each weapon page (personal weapons only for their owners; bows, daggers, breaths and beasts fit any colour); Shadows from its weapon list (rarity, HP and Atk bonus); Tokyo Mirage Sessions from `Module:Carnage/Data` and each character's Carnage page.
 - Fortune's Weave: 27 characters the wiki has no stats for yet use fan-guide numbers (`tools/fe18_fan_stats.json`), marked * on the page with their source. Base stats come from fortunesweave.co.uk and growth rates from KeenGamer. Both leave out the starting class, while the wiki's numbers include it, so the builder adds the class's stat bonus and growth modifier from the wiki's class pages (Commoner adds nothing). Checked against wiki characters: growths match for 23 of 32; base stats match where the levels agree, apart from a few. Where a class bonus isn't documented it counts as 0, so a stat may be a point or two low. A unit stops using that file as soon as the wiki has its stats.
 
-Known gaps: Fortune's Weave has stats for 63 of its 66 characters (Aurora, Jurah and Smyrnos have none anywhere) and no Bld for the fan-guide ones; Archanea Saga borrows Mystery of the Emblem's weapons and unit types, as nothing documents its own; promotions, class changes and skills aren't modelled.
+Known gaps: Fortune's Weave has stats for 63 of its 66 characters (Aurora, Jurah and Smyrnos have none anywhere) and no Bld for the fan-guide ones; Archanea Saga borrows Mystery of the Emblem's weapons and unit types, as nothing documents its own; promotion gains are left out where a promotion raises stats to the new class's bases (Gaiden, Echoes, the first game), Heroes and Fortune's Weave skills have no descriptions (the wiki has no list for them), and Three Houses' open class system has no fixed promotions beyond the lords' and unique classes.
 
 ## Publishing
 

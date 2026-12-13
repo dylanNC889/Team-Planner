@@ -106,7 +106,8 @@ add(w, "Lyn");
 ok("no duplicates", $$(w, ".slot:not(.empty)").length === 3 && $(w, "#toast").textContent.includes("already"));
 
 // Weapons tab.
-ok("weapons table: sword row", JSON.stringify(row(w, "Sword")) === JSON.stringify(["D", "D", "", "2"]), JSON.stringify(row(w, "Sword")));
+// Florina (Pegasus Knight) gains swords as a Falcoknight: ↑, and 3 after promotion
+ok("weapons table: sword row", JSON.stringify(row(w, "Sword")) === JSON.stringify(["D", "D", "↑", "2 (3)"]), JSON.stringify(row(w, "Sword")));
 ok("missing weapon types listed", $(w, "#summary").textContent.includes("No one uses") && $(w, "#summary").textContent.includes("Bow"));
 ok("effective damage table", $(w, "#panel").textContent.includes("Effective damage the team can deal"));
 const flyRow = $$(w, "#panel tbody tr").find(tr => tr.querySelector("th").firstChild.textContent.trim() === "Flying");
@@ -132,12 +133,22 @@ ok("joins: shared route summary", /Route:.*Eliwood's tale, Hector's tale/.test($
 tab(w, "supports");
 ok("supports: Lyn and Florina", $(w, ".pairs")?.textContent.includes("Lyn") && $(w, ".pairs").textContent.includes("Florina"));
 tab(w, "weapons");
+ok("weapons: Lyn's bow marked for after promotion", $(w, "#panel .promo[title='After promoting to Blade Lord']"));
+tab(w, "skills");
+ok("skills tab: promotions and class skills", /Blade Lord/.test($(w, "#panel").textContent) && $$(w, "#panel .skill").some(s => s.textContent === "Canto"),
+  $(w, "#panel").textContent.slice(0, 200));
+tab(w, "weapons");
+setValue(w, "#search", "canto");
+ok("search finds units by skill", !!gridButton(w, "Lowen") && !gridButton(w, "Lyn"));
+setValue(w, "#search", "");
 
 // Editor and items.
 $$(w, ".slot-main")[1].click();
 ok("editor opens for Lowen", $(w, "#editor").open && $(w, "#editor h2").textContent === "Lowen");
 ok("editor shows stats and join", $(w, "#editor").textContent.includes("Growth %") && $(w, "#editor").textContent.includes("Chapter 11"));
 ok("editor shows unit type", /Cavalry/.test($(w, "#editor").textContent));
+ok("editor shows promotion with stat gains", /Paladin/.test($(w, "#editor").textContent) && /HP \+\d/.test($(w, "#editor").textContent));
+ok("editor lists skills with descriptions", /Canto/.test($(w, "#editor .skill-list")?.textContent || ""));
 ok("editor links the wiki", $(w, "#editor a[href^='https://fireemblemwiki.org/wiki/Lowen']"));
 setValue(w, "#item-search", "heavy sp");
 const spear = $$(w, "#editor [data-item]").find(b => /heavy spear/i.test(b.textContent));

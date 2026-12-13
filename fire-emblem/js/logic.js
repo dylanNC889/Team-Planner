@@ -89,11 +89,36 @@ export function teamThreats(game, members) {
 // Weapon types across the team: rows of [type, ranks per member, count].
 export function teamWeapons(game, members) {
   const types = [...game.weapons];
+  const gains = members.map(m => promotedTypes(game, game.units.get(m.id) || {}));
   return types.map(t => {
     const ranks = members.map(m => weaponsOf(game.units.get(m.id) || {})[t] || "");
-    return { type: t, ranks, count: ranks.filter(Boolean).length };
+    // classes that would add this type, for members who can't use it yet
+    const promo = members.map((m, i) => ranks[i] ? null : gains[i].get(t) || null);
+    return { type: t, ranks, promo, count: ranks.filter(Boolean).length,
+      after: ranks.filter((r, i) => r || promo[i]).length };
   });
 }
+
+// ---- promotions and skills ------------------------------------------------------
+// Promotion options for a unit ({cls, gains, how} from the data), each with the weapon
+// types that class adds (from the game's class list).
+export function promotions(game, unit) {
+  const have = new Set(Object.keys(weaponsOf(unit)));
+  return (unit.promo || []).map(p => ({ ...p,
+    adds: (game.classes?.[p.cls]?.wpn || []).filter(w => !have.has(w) && game.weapons.includes(w)) }));
+}
+
+// Weapon type -> promoted classes that add it.
+export function promotedTypes(game, unit) {
+  const out = new Map();
+  for (const p of promotions(game, unit))
+    for (const w of p.adds) out.set(w, [...(out.get(w) || []), p.cls]);
+  return out;
+}
+
+// A unit's skills with descriptions from the game's skill list.
+export const unitSkills = (game, unit) =>
+  (unit.sk || []).map(s => ({ ...s, desc: game.skills?.[s.name] || "" }));
 
 export function teamRoles(game, members) {
   const us = members.map(m => game.units.get(m.id)).filter(Boolean);
