@@ -270,6 +270,14 @@ ok("fe18: editor shows fan growths and sources", /Growth %/.test($(w, "#editor")
 ok("fe18: editor shows the base row", $$(w, "#editor th").some(th => th.textContent === "Base"));
 $$(w, "#editor [data-act=close]")[0].click();
 
+// ---- portraits from the category search ----------------------------------------------------
+w = makePage({ hash: "#fewa/chrom" });
+ok("fewa link loads", await until(() => $(w, "#game").value === "fewa" && $$(w, ".slot:not(.empty)").length === 1));
+ok("fewa: tiles show cropped portraits", $$(w, "#grid img.face.art").length === 32);
+w = makePage({ hash: "#feh/emblem-lyn" });
+ok("feh emblem link loads", await until(() => $(w, "#game").value === "feh" && $$(w, ".slot:not(.empty)").length === 1));
+ok("feh: borrowed portrait says where it's from", $(w, ".slot img[title='Portrait from Engage']"));
+
 // ---- Binding Blade's two splits ---------------------------------------------------------
 w = makePage({ hash: "#fe6/bartre+juno" });
 ok("fe6 link loads", await until(() => $(w, "#game").value === "fe6" && $$(w, ".slot:not(.empty)").length === 2));

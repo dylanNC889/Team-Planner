@@ -465,6 +465,80 @@ def weapons_for(title, key=None):
     return out
 
 
+# ---- portraits the stat blocks don't name -----------------------------------------
+# Fortune's Weave, Warriors and some Shadows stat blocks have no portrait field; the
+# files are in the game's portrait category as "Portrait <name> <code>.png".
+PORTRAIT_CATS = {"fe18": ("Fortune's Weave portraits", "fe18"), "fewa": ("Warriors portraits", "fewa"),
+                 "fesh": ("Shadows portraits", "fesh"), "feh": ("Heroes portraits", "feh"),
+                 "fe17": ("Engage portraits", "fe17")}
+# Which file style each game's tiles use: Fortune's Weave's square "Medium portrait" busts
+# (its plain "Portrait" files are tall full-body art), Engage's and Shadows' small portraits.
+# Warriors only has full-body art, so its tiles crop to the face like Heroes ("artCrop").
+PORTRAIT_STYLES = {"fe18": ["medium portrait", "portrait", "small portrait"],
+                   "fe17": ["small portrait", "portrait"], "fesh": ["small portrait", "portrait"]}
+ART_CROP = {"feh", "fewa"}
+NOT_MAIN_ART = re.compile(r"\b(alt colou?r|shadow|dress up|costume|bond ring|celebration|r)\b")
+
+
+def portrait_norm(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", s.replace(":", " ").replace("_", " ")).strip()
+
+
+def find_portrait(key, name, files_of):
+    """The best file for a name in a game's portrait category: "Portrait <name> <code>.png",
+    then the small one, then the shortest other match ("Portrait tobias 02 fe18.png",
+    "Small portrait julia girl divided fesh.png"), skipping alternate colours and costumes."""
+    if key not in PORTRAIT_CATS:
+        return None
+    files = files_of(key)
+    code = PORTRAIT_CATS[key][1]
+    n = portrait_norm(name)
+    by_norm = {portrait_norm(f): f for f in files}
+    styles = PORTRAIT_STYLES.get(key, ["portrait", "small portrait"])
+    for style in styles:
+        if f"{style} {n} {code}.png" in by_norm:
+            return by_norm[f"{style} {n} {code}.png"]
+    for style in styles:  # "Medium portrait tobias 02 fe18.png", "Small portrait julia girl divided fesh.png"
+        rx = re.compile(rf"^{style} {re.escape(n)} (.+) {code}\.png$")
+        other = [(len(f), f) for nf, f in by_norm.items() if (m := rx.match(nf)) and not NOT_MAIN_ART.search(m.group(1))]
+        if other:
+            return min(other)[1]
+    return None
+
+
+def fill_portraits(per_game):
+    """Portraits for units whose stat block names none. Heroes entries with no Heroes art yet
+    use the character's art from another game: Engage for its Emblems, or the game the
+    character comes from (Catania, Rose); "imgFrom" says which."""
+    cache = {}
+    files_of = lambda k: cache.setdefault(k, [re.sub(r"^File:", "", t) for t in W.category_members(PORTRAIT_CATS[k][0], ns="6")])
+    game_name = {g[0]: g[2] for g in GAMES}
+    for key, units in per_game.items():
+        for u in units:
+            if not u.get("portrait") or (key == "fe18" and u["portrait"].lower().startswith("portrait ")):
+                f = find_portrait(key, u["name"], files_of)
+                if f:
+                    u["portrait"] = f
+    by_page = {}
+    for key, units in per_game.items():
+        if key != "feh":
+            for u in units:
+                if u.get("portrait"):
+                    by_page.setdefault(u["page"], (key, u["portrait"]))
+    for u in per_game["feh"]:
+        if u.get("portrait"):
+            continue
+        m = re.match(r"Emblems? (.+?)(?:,| and |$)", u["name"])
+        if m:  # Engage's Emblem Lyn: "Portrait lyn fe17.png"; the Three Houses trio: Edelgard's
+            f = find_portrait("fe17", m.group(1), files_of)
+            if f:
+                u["portrait"], u["imgFrom"] = f, game_name["fe17"]
+        elif u["page"] in by_page:
+            k, f = by_page[u["page"]]
+            u["portrait"], u["imgFrom"] = f, game_name[k]
+
+
 # ---- Fortune's Weave stats the wiki doesn't have yet ---------------------------
 FAN_STATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fe18_fan_stats.json")
 
@@ -1000,8 +1074,11 @@ def build():
                 sig.add(k)
                 kept.append(u)
             units = kept
-        # a page with no stats that repeats another unit's name (the generic "Anna" page)
+        # a page with no stats that repeats another unit's name (the generic "Anna" page);
+        # in Heroes, the character's name before the epithet ("Marth" for "Marth: Altean Prince")
         named = {u["name"] for u in units if not u.get("nostats")}
+        if key == "feh":
+            named |= {u["name"].split(":")[0] for u in units if not u.get("nostats")}
         units = [u for u in units if not (u.get("nostats") and u["name"] in named)]
         for u in units:
             if not u.get("nostats") and not any(v is not None for v in u["base"].values()):
@@ -1009,11 +1086,11 @@ def build():
         if key == "fe18":
             fan_stats(units)
         per_game[key] = units
-        for u in units:
-            if u.get("portrait"):
-                portraits_wanted.add(u["portrait"])
+    fill_portraits(per_game)
+    portraits_wanted = {u["portrait"] for units in per_game.values() for u in units if u.get("portrait")}
     sub_pages = W.pages(sorted(support_pages)) if support_pages else {}
-    feh_files = {u["portrait"] for u in per_game["feh"] if u.get("portrait")}
+    # Heroes art is used full size (158px); everything else as a 128px thumbnail
+    feh_files = {u["portrait"] for u in per_game["feh"] if u.get("portrait") and not u.get("imgFrom")}
     urls = W.image_urls(sorted(portraits_wanted - feh_files), width=128)
     urls.update(W.image_urls(sorted(feh_files)))
 
@@ -1087,6 +1164,8 @@ def build():
                 rec["nostats"] = True
             if u.get("fan"):
                 rec["fan"] = u["fan"]
+            if u.get("imgFrom") and rec["img"]:
+                rec["imgFrom"] = u["imgFrom"]
             if is_extra(u["join"]) and not u.get("nostats"):
                 rec["extra"] = True
             rt = route_of[u["name"]]
@@ -1124,6 +1203,7 @@ def build():
                 "routeLabel": ROUTE_LABEL.get(key, "Route"),
                 "groups": game_groups,
                 "items": weapons,
+                **({"artCrop": True} if key in ART_CROP else {}),
                 **({"itemCols": ITEM_COLS[key]} if key in ITEM_COLS else {}),
                 **({"anyColour": ANY_COLOUR[key]} if key in ANY_COLOUR else {}),
                 "units": out_units}

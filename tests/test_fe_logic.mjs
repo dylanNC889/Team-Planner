@@ -250,5 +250,19 @@ ok("fe18: Commoner fan units get Mov 4", catania.b[10] === 4);
 ok("fe18: growths for 63 of 66", [...fe18.units.values()].filter(u => u.g.some(v => v != null)).length === 63);
 ok("fe18: Commoner fan growths agree with KeenGamer", JSON.stringify(unit(fe18, "Catania").g) === "[35,35,35,50,55,40,30,35,45]");
 
+// ---- portraits ------------------------------------------------------------------------
+const allKeys = JSON.parse(readFileSync("fire-emblem/data/games.json", "utf8")).games.map(g => g.key);
+const noImg = allKeys.flatMap(k => [...load(k).units.values()].filter(u => !u.img).map(u => `${k}:${u.name}`));
+ok("every unit in every game has a portrait", noImg.length === 0, noImg.slice(0, 10));
+ok("Fortune's Weave uses the square busts", [...fe18.units.values()].every(u => /Medium_portrait/.test(u.img)));
+const fewaG = load("fewa");
+ok("Warriors: own portraits, cropped to the face", fewaG.artCrop && /Portrait_chrom_fewa/.test(unit(fewaG, "Chrom").img));
+ok("Shadows: Julia's portrait", /julia_girl_divided_fesh/.test(unit(fesh, "Julia").img));
+ok("Heroes: Emblem Lyn uses Engage's portrait", unit(feh, "Emblem Lyn")?.imgFrom === "Engage" && /lyn_fe17/.test(unit(feh, "Emblem Lyn").img));
+ok("Heroes: Catania uses her Fortune's Weave portrait", unit(feh, "Catania")?.imgFrom === "Fortune's Weave");
+ok("Heroes: Kiran's own Heroes art", /kiran_hero_summoner/.test(unit(feh, "Kiran")?.img) && !unit(feh, "Kiran").imgFrom);
+ok("Heroes: no stat-less duplicates of heroes (Marth, Roy, Anna...)", ["Marth", "Roy", "Anna", "Leif", "Micaiah", "Zelgius", "Ivy"]
+  .every(n => !unit(feh, n)) && !!unit(feh, "Marth: Altean Prince"));
+
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);

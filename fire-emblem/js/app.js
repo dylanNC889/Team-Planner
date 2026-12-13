@@ -37,7 +37,8 @@ function portrait(u, cls = "") {
     const initials = esc((u?.name || "?").split(/[\s:]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join(""));
     return `<span class="face none ${cls}" aria-hidden="true">${initials}</span>`;
   }
-  return `<img class="face ${cls}${state.game.key === "feh" ? " art" : ""}" src="${esc(u.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+  // Heroes and Warriors art is full-body: crop to the face. "imgFrom": art from another game.
+  return `<img class="face ${cls}${state.game.artCrop || state.game.key === "feh" ? " art" : ""}" src="${esc(u.img)}" alt=""${u.imgFrom ? ` title="Portrait from ${esc(u.imgFrom)}"` : ""} loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 }
 
 const unitOf = m => state.game.units.get(m.id);

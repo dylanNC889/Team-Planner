@@ -48,15 +48,15 @@ def api(params):
     return None
 
 
-def category_members(cat, refresh=False):
-    """Titles of the articles (namespace 0) in a category."""
-    path = _cache_path("cat", cat)
+def category_members(cat, refresh=False, ns="0"):
+    """Titles in a category: articles (namespace 0) by default, files with ns="6"."""
+    path = _cache_path("cat", cat if ns == "0" else f"{cat}@ns{ns}")
     if os.path.exists(path) and not refresh:
         return json.load(open(path, encoding="utf-8"))
     titles, cont = [], {}
     while True:
         d = api({"action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat,
-                 "cmlimit": "500", "cmnamespace": "0", **cont})
+                 "cmlimit": "500", "cmnamespace": ns, **cont})
         titles += [m["title"] for m in d["query"]["categorymembers"]]
         if "continue" not in d:
             break

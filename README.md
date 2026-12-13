@@ -57,7 +57,7 @@ python3 -I -B tools/build_fe.py   # pages are cached in .cache/fe/; delete it to
 
 - Units come from each game's "Playable characters in ..." category, and their class, level, base stats, growths, weapon ranks and recruitment note from the `CharStats` template in the game's section of each character page (the Normal-mode or first tab when there are several). Heroes variants come from each character's `/Heroes` subpage.
 - Effective-damage groups come from the wiki's "Bonus damage" page and weapons from the "List of weapons in ..." pages.
-- Portraits are the wiki's own in-game portraits (Heroes: each hero's face art), loaded from the wiki rather than copied.
+- Portraits are the wiki's own in-game portraits (Heroes: each hero's face art), loaded from the wiki rather than copied. When a stat block names no portrait (Fortune's Weave, Warriors, some Shadows units), the builder finds it in the game's "<game> portraits" category ("Portrait <name> <code>.png"; Fortune's Weave uses its square "Medium portrait" busts, and Warriors' full-body art is cropped to the face). Heroes entries with no Heroes art yet borrow the character's art from another game (Engage for its Emblems; Catania and Rose from their own games), marked "Portrait from …" on hover. Every unit in every game has a portrait.
 - `tools/fe_wiki.py` is the API reader and wikitext parser. Serenes Forest isn't used: its robots.txt asks AI agents not to fetch it.
 
 - Effective-damage groups are worked out per unit by the builder (`grp` in the data): class names in their different spellings, laguz tribes, "Noble (Alfred)" style limits, characters who keep a weakness when reclassed, and movement or weapon types in Heroes and Shadows.
