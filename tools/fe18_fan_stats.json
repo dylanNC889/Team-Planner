@@ -1,0 +1,358 @@
+{
+ "source": "https://fortunesweave.co.uk/guide/growth-check",
+ "note": "Fan guide stats for Fortune's Weave characters the Fire Emblem Wiki has no stats for yet. Only units starting as Commoner: the guide leaves out class modifiers, which the wiki includes, and Commoner adds none (checked against 5 wiki Commoners at the same level, 2026-12-13). The builder ignores an entry once the wiki has stats for that unit.",
+ "units": {
+  "Catania": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 26,
+    "Str": 8,
+    "Mag": 6,
+    "Dex": 10,
+    "Spd": 11,
+    "Lck": 7,
+    "Def": 5,
+    "Res": 7,
+    "Cha": 9
+   },
+   "growth": {
+    "HP": 35,
+    "Str": 35,
+    "Mag": 35,
+    "Dex": 50,
+    "Spd": 55,
+    "Lck": 40,
+    "Def": 30,
+    "Res": 35,
+    "Cha": 45
+   },
+   "join": "Scout: Cai's path: support 3, Renown 10; Dietrich's path: support 1, Renown 8; Theodora's path: support 3, Renown 7; Leda's path: Automatic (Recruitment Tutorial)"
+  },
+  "Dadao": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 30,
+    "Str": 15,
+    "Mag": 4,
+    "Dex": 6,
+    "Spd": 5,
+    "Lck": 8,
+    "Def": 10,
+    "Res": 4,
+    "Cha": 5
+   },
+   "growth": {
+    "HP": 50,
+    "Str": 55,
+    "Mag": 20,
+    "Dex": 35,
+    "Spd": 30,
+    "Lck": 25,
+    "Def": 45,
+    "Res": 20,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 3, Renown 7, 2x Kothar Gar; Dietrich's path: support 3, Renown 10, 2x Kothar Gar; Theodora's path: support 2, Renown 5, 2x Kothar Gar; Leda's path: support 2, Renown 5, 2x Kothar Gar"
+  },
+  "Dante": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 25,
+    "Str": 5,
+    "Mag": 11,
+    "Dex": 7,
+    "Spd": 10,
+    "Lck": 8,
+    "Def": 5,
+    "Res": 9,
+    "Cha": 5
+   },
+   "growth": {
+    "HP": 30,
+    "Str": 30,
+    "Mag": 45,
+    "Dex": 40,
+    "Spd": 40,
+    "Lck": 45,
+    "Def": 20,
+    "Res": 40,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 3, Renown 10, 8000G; Dietrich's path: support 2, Renown 8, 8000G; Theodora's path: support 3, Renown 6, 8000G; Leda's path: support 3, Renown 10, 8000G"
+  },
+  "Fianna": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 22,
+    "Str": 5,
+    "Mag": 13,
+    "Dex": 7,
+    "Spd": 5,
+    "Lck": 4,
+    "Def": 4,
+    "Res": 9,
+    "Cha": 8
+   },
+   "growth": {
+    "HP": 30,
+    "Str": 35,
+    "Mag": 55,
+    "Dex": 40,
+    "Spd": 30,
+    "Lck": 25,
+    "Def": 20,
+    "Res": 45,
+    "Cha": 40
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, 3000G; Dietrich's path: support 3, Renown 7, 3000G; Theodora's path: support 3, Renown 9, 3000G; Leda's path: support 3, Renown 5, 3000G"
+  },
+  "Gaitz": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 28,
+    "Str": 11,
+    "Mag": 3,
+    "Dex": 8,
+    "Spd": 8,
+    "Lck": 5,
+    "Def": 7,
+    "Res": 3,
+    "Cha": 8
+   },
+   "growth": {
+    "HP": 50,
+    "Str": 50,
+    "Mag": 20,
+    "Dex": 45,
+    "Spd": 40,
+    "Lck": 40,
+    "Def": 45,
+    "Res": 25,
+    "Cha": 45
+   },
+   "join": "Scout: Dietrich's path only: support 3, Renown 10, Clear Bertrand's Paralogue and They Have Lost (around Chapter 12)"
+  },
+  "Jester": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 26,
+    "Str": 8,
+    "Mag": 5,
+    "Dex": 10,
+    "Spd": 12,
+    "Lck": 7,
+    "Def": 4,
+    "Res": 4,
+    "Cha": 9
+   },
+   "growth": {
+    "HP": 40,
+    "Str": 35,
+    "Mag": 15,
+    "Dex": 45,
+    "Spd": 60,
+    "Lck": 40,
+    "Def": 35,
+    "Res": 25,
+    "Cha": 40
+   },
+   "join": "Scout: Cai's path: support 3, Renown 10, 3x Quest; Dietrich's path: support 3, Renown 6, 3x Quest; Theodora's path: support 3, Renown 9, 3x Quest; Leda's path: support 3, Renown 10, 3x Quest"
+  },
+  "Mu": {
+   "cls": "Commoner",
+   "lv": 1,
+   "base": {
+    "HP": 23,
+    "Str": 7,
+    "Mag": 3,
+    "Dex": 8,
+    "Spd": 7,
+    "Lck": 4,
+    "Def": 5,
+    "Res": 5,
+    "Cha": 4
+   },
+   "growth": {
+    "HP": 30,
+    "Str": 30,
+    "Mag": 5,
+    "Dex": 30,
+    "Spd": 30,
+    "Lck": 10,
+    "Def": 20,
+    "Res": 10,
+    "Cha": 20
+   },
+   "join": "Scout: Cai's path: support 3, Renown 9, 3x Glirmosa; Dietrich's path: support 3, Renown 7, 3x Glirmosa; Theodora's path: support 3, Renown 9, 3x Glirmosa; Leda's path: Automatic"
+  },
+  "Nezha": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 27,
+    "Str": 9,
+    "Mag": 5,
+    "Dex": 8,
+    "Spd": 13,
+    "Lck": 7,
+    "Def": 8,
+    "Res": 5,
+    "Cha": 5
+   },
+   "growth": {
+    "HP": 45,
+    "Str": 55,
+    "Mag": 25,
+    "Dex": 50,
+    "Spd": 45,
+    "Lck": 30,
+    "Def": 35,
+    "Res": 25,
+    "Cha": 25
+   },
+   "join": "Scout: Cai's path: support 3, Renown 6, 3x Sandworm Meat; Dietrich's path: support 3, Renown 10, 3x Sandworm Meat; Theodora's path: support 2, Renown 6, 3x Sandworm Meat; Leda's path: support 3, Renown 9, 3x Sandworm Meat"
+  },
+  "Noctula": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 28,
+    "Str": 10,
+    "Mag": 3,
+    "Dex": 7,
+    "Spd": 9,
+    "Lck": 7,
+    "Def": 8,
+    "Res": 4,
+    "Cha": 5
+   },
+   "growth": {
+    "HP": 50,
+    "Str": 45,
+    "Mag": 20,
+    "Dex": 40,
+    "Spd": 45,
+    "Lck": 35,
+    "Def": 40,
+    "Res": 20,
+    "Cha": 30
+   },
+   "join": "Scout: Cai's path: support 1, Renown 4; Dietrich's path: support 1, Renown 6; Theodora's path: support 1, Renown 3; Leda's path: support 3, Renown 8"
+  },
+  "Simon": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 29,
+    "Str": 12,
+    "Mag": 4,
+    "Dex": 8,
+    "Spd": 7,
+    "Lck": 11,
+    "Def": 8,
+    "Res": 3,
+    "Cha": 4
+   },
+   "growth": {
+    "HP": 50,
+    "Str": 50,
+    "Mag": 20,
+    "Dex": 40,
+    "Spd": 35,
+    "Lck": 50,
+    "Def": 40,
+    "Res": 25,
+    "Cha": 35
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, Coin flip (pick Tails); Dietrich's path: support 3, Renown 7, Coin flip (pick Tails); Theodora's path: support 3, Renown 7, Coin flip (pick Tails); Leda's path: support 3, Renown 6, Coin flip (pick Tails)"
+  },
+  "Sirocco": {
+   "cls": "Commoner",
+   "lv": 1,
+   "base": {
+    "HP": 26,
+    "Str": 8,
+    "Mag": 8,
+    "Dex": 8,
+    "Spd": 9,
+    "Lck": 8,
+    "Def": 6,
+    "Res": 7,
+    "Cha": 8
+   },
+   "growth": {
+    "HP": 40,
+    "Str": 40,
+    "Mag": 40,
+    "Dex": 50,
+    "Spd": 45,
+    "Lck": 50,
+    "Def": 35,
+    "Res": 35,
+    "Cha": 45
+   },
+   "join": "Scout: Cai's path: support 3, Renown 9, Quest; Dietrich's path: support 3, Renown 9, Quest; Theodora's path: support 1, Renown 5, Quest; Leda's path: Automatic"
+  },
+  "Sofia": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 24,
+    "Str": 5,
+    "Mag": 13,
+    "Dex": 7,
+    "Spd": 5,
+    "Lck": 6,
+    "Def": 5,
+    "Res": 10,
+    "Cha": 6
+   },
+   "growth": {
+    "HP": 35,
+    "Str": 30,
+    "Mag": 45,
+    "Dex": 30,
+    "Spd": 40,
+    "Lck": 30,
+    "Def": 25,
+    "Res": 40,
+    "Cha": 40
+   },
+   "join": "Scout: Cai's path: support 3, Renown 9; Dietrich's path: support 3, Renown 9; Theodora's path: Automatic (Recruitment Tutorial); Leda's path: support 3, Renown 7"
+  },
+  "Zarcone": {
+   "cls": "Commoner",
+   "lv": 4,
+   "base": {
+    "HP": 27,
+    "Str": 8,
+    "Mag": 3,
+    "Dex": 12,
+    "Spd": 9,
+    "Lck": 7,
+    "Def": 5,
+    "Res": 4,
+    "Cha": 4
+   },
+   "growth": {
+    "HP": 40,
+    "Str": 30,
+    "Mag": 20,
+    "Dex": 60,
+    "Spd": 35,
+    "Lck": 30,
+    "Def": 30,
+    "Res": 25,
+    "Cha": 15
+   },
+   "join": "Scout: Cai's path: support 3, Renown 8, Negotiate; Dietrich's path: support 3, Renown 7, Negotiate; Theodora's path: support 1, Renown 4, Negotiate; Leda's path: support 2, Renown 5, Negotiate (fee can be negotiated down to 10G)"
+  }
+ },
+ "joinSource": "https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them"
+}

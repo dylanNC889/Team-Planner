@@ -465,6 +465,139 @@ def weapons_for(title, key=None):
     return out
 
 
+# ---- Fortune's Weave stats the wiki doesn't have yet ---------------------------
+FAN_STATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fe18_fan_stats.json")
+
+
+def fan_stats(units):
+    """Fill wiki-less Fortune's Weave units from a fan guide (tools/fe18_fan_stats.json).
+    Only units the wiki has no stats for; the page marks them as fan-guide numbers."""
+    fan = json.load(open(FAN_STATS, encoding="utf-8"))["units"]
+    for u in units:
+        f = fan.get(u["page"])
+        if not f or not u.get("nostats"):
+            continue
+        u.update(cls=f["cls"], lv=f["lv"], base=dict(f["base"]), grow=dict(f["growth"]), fan=True)
+        u["join"] = u["join"] or f.get("join", "")
+        u.pop("nostats")
+
+
+# ---- weapons for Heroes, Shadows and Tokyo Mirage Sessions ---------------------
+# These games have no "might/hit" weapon table, so each gets its own reader.
+# Picker columns per game: [field, label, "num" (always shown) or "cls" (hidden on phones)].
+ITEM_COLS = {"feh": [["mt", "Mt", "num"], ["rng", "Rng", "num"], ["sp", "SP", "cls"]],
+             "fesh": [["rank", "Rarity", "cls"], ["atk", "Atk", "num"], ["hp", "HP", "num"]],
+             "tms": [["atk", "Atk", "num"]]}
+# Heroes weapon types that every colour can use ("Bow" fits a Red bow user).
+ANY_COLOUR = {"feh": ["Bow", "Dagger", "Breath", "Beast"]}
+
+
+def note_text(v, limit=200):
+    v = re.sub(r"\{\{\w+FEH\}\}\s*", "", v or "")  # icons: "{{BreathFEH}} dragon units"
+    t = W.plain(clean_text(re.sub(r"<br\s*/?>", " ", v))).replace("\u2060", "")
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= limit else t[:limit - 1].rstrip() + "…"
+
+
+def feh_items(units):
+    """Every weapon some hero starts with, with stats from its "WeaponDataCell FEH".
+    Personal weapons (inherit=n) carry "only": the heroes who have them."""
+    want = defaultdict(set)
+    for u in units:
+        for n, pg in u.get("_wp", []):
+            want[(n, pg)].add(u["id"])
+    got = W.pages(sorted({pg for _, pg in want}))
+    pages_of = defaultdict(set)
+    for n, pg in want:
+        pages_of[n].add(pg)
+    out = []
+    for (n, pg), ids in sorted(want.items()):
+        real, text = got.get(pg) or (None, "")
+        cells = [t for t in W.templates(text) if t.name.strip() == "WeaponDataCell FEH"]
+        mine = [t for t in cells if (clean_text(t.params.get("skill") or "").strip() or real) == n]
+        mine.sort(key=lambda t: (t.params.get("refine") or "").strip() not in ("", "Unrefined"))
+        if not mine:
+            continue
+        t = mine[0].params
+        typ = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", (t.get("type") or "").strip()).capitalize()
+        it = {"name": pg if len(pages_of[n]) > 1 and pg != n else n, "type": typ,
+              "mt": W.plain(t.get("mt") or "").strip(), "rng": W.plain(t.get("rng") or "").strip(),
+              "sp": W.plain(t.get("sp") or "").strip(), "note": note_text(t.get("notes"))}
+        if (t.get("inherit") or "").strip().lower() == "n":
+            it["only"] = sorted(ids)
+        out.append(it)
+    return out
+
+
+FESH_TYPES = {"Swords": "Sword", "Lances": "Lance", "Axes": "Axe", "Claws": "Claws", "Tomes": "Tome",
+              "Staves": "Staff", "Bows": "Bow", "Stones": "Stone"}
+
+
+def fesh_items(units):
+    """Shadows' weapon list: rarity, and the HP/Atk bonus in the plain "(-)" column.
+    8-star weapons for one character say "([[Dietrich]] only)" or "(... exclusive)"."""
+    title = "List of weapons in Fire Emblem Shadows"
+    got = W.pages([title]).get(title)
+    if not got:
+        return []
+    text = got[1]
+    heads = W.headings(text)
+    ids = {u["name"]: u["id"] for u in units}
+    out = []
+    for m in re.finditer(r"\{\|", text):
+        rows = parse_table(text[m.start():])
+        hi = next((i for i, r in enumerate(rows[:3]) if any(W.plain(c).strip().lower() == "rarity" for c in r)), None)
+        if hi is None:
+            continue
+        typ = FESH_TYPES.get(W.plain(W.section_at(heads, m.start()) or "").strip())
+        for row in rows[hi + 1:]:
+            if len(row) < 6 or not typ:
+                continue
+            small = re.search(r"<small>(.*?)</small>", row[0], re.S)
+            name = W.plain(re.sub(r"<small>.*?</small>|<br\s*/?>", "", row[0], flags=re.S)).strip()
+            if not name:
+                continue
+            rar = re.search(r"\d+", W.plain(row[1].split("|")[-1]))
+            base = W.plain(row[2].replace("<br>", " "))
+            hp, atk = (re.search(rf"{k} \+?(\d+)%", base) for k in ("HP", "Atk"))
+            skill = note_text(re.sub(r"<small>", " — ", row[5])) if W.plain(row[5]).strip() not in ("--", "—", "") else ""
+            it = {"name": name, "type": typ, "rank": f"★{rar.group(0)}" if rar and rar.group(0) != "0" else "",
+                  "atk": f"+{atk.group(1)}%" if atk else "", "hp": f"+{hp.group(1)}%" if hp else "", "note": skill}
+            only = [ids[x] for x in links(small.group(1))] if small else []
+            if only and all(only):
+                it["only"] = only
+            out.append(it)
+    return out
+
+
+def tms_items(units):
+    """Tokyo Mirage Sessions' Carnages: stats from Module:Carnage/Data, owners from the
+    "Carnages in Tokyo Mirage Sessions ♯FE/<character>" pages."""
+    mod = W.pages(["Module:Carnage/Data"]).get("Module:Carnage/Data")
+    if not mod:
+        return []
+    data = {}
+    for name, body in re.findall(r'\["([^"]+)"\]\s*=\s*\{(.*?)\n\t\}', mod[1], re.S):
+        data[name] = {k: v.strip('"') for k, v in re.findall(r'(\w+)\s*=\s*("[^"]*"|-?\d+)', body)}
+    subs = W.pages([f"Carnages in Tokyo Mirage Sessions ♯FE/{u['page']}" for u in units])
+    out, seen = [], set()
+    for u in units:
+        got = subs.get(f"Carnages in Tokyo Mirage Sessions ♯FE/{u['page']}")
+        if not got:
+            continue
+        for name in re.findall(r"\{\{\s*CarnageTMS\s*\|\s*([^|}]+?)\s*[|}]", got[1]):
+            d = data.get(name)
+            if not d or name in seen:
+                continue
+            seen.add(name)
+            skills = [d[f"skill{i}"] for i in range(1, 6) if d.get(f"skill{i}")]
+            note = "Skills: " + ", ".join(skills) if skills else ""
+            out.append({"name": name, "type": d.get("type", "").capitalize(), "atk": d.get("atk", ""),
+                        "note": note_text(note + (". " if note and d.get("description") else "") + d.get("description", "")),
+                        "skills": skills, "only": [u["id"]]})
+    return out
+
+
 # ---- units ---------------------------------------------------------------------
 
 def stat_values(tpl, key, suffix=""):
@@ -584,8 +717,20 @@ def unit_from(key, page_title, tpl, all_tabs, info, code):
         mv = clean_text(mv_raw).strip().capitalize()
         u["move"] = MOVE_NAMES.get(mv, mv)
     if key == "feh":
+        # The hero's own weapons; weaponNid/link/article name the page when the name is shared
+        # (Falchion -> "Falchion (Valentia)").
+        u["_wp"] = [(clean_text(p[f"weapon{i}"]).strip(),
+                     clean_text(p.get(f"weapon{i}id") or p.get(f"weapon{i}link") or p.get(f"weapon{i}article")
+                                or p[f"weapon{i}"]).strip())
+                    for i in range(1, 6) if (p.get(f"weapon{i}") or "").strip()]
         # in-game portrait: "Portrait abel the panther feh.png" (158px, no thumbnail needed)
         u["portrait"] = "Portrait " + re.sub(r"\s+", " ", name.replace(":", " ")).strip().lower() + " feh.png"
+    if info and key == "fe14":
+        # Fates children: the paralogue comes from their fixed parent ("[[Odin]] <small>(father)</small>")
+        m = re.search(r"\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s*<small>\((?:father|mother|parent)\)",
+                      info.get("family") or "")
+        if m and re.match(r"\s*Paralogue", recruit):
+            u["parent"] = clean_text(m.group(1))
     if info:
         g = W.plain(info.get("gender")).lower()
         u["sex"] = "F" if g.startswith("female") else "M" if g.startswith("male") else ""
@@ -665,7 +810,17 @@ ROUTES = {
     "fewa2": [("scarlet", "Scarlet Blaze", r"Scarlet Blaze", r"Scarlet Blaze"),
               ("azure", "Azure Gleam", r"Azure Gleam", r"Azure Gleam"),
               ("golden", "Golden Wildfire", r"Golden Wildfire", r"Golden Wildfire")],
+    # Branching chapters: (key, name, -, -, split, letter). Routes in one split
+    # exclude each other; separate splits combine (Binding Blade: 11B then 20A is fine).
+    "fe5": [("16a", "Chapters 16A–17A", None, None, 0, "A"),
+            ("16b", "Chapters 16B–17B", None, None, 0, "B")],
+    "fe6": [("10a", "Chapters 10A–11A", None, None, 0, "A"),
+            ("10b", "Chapters 10B–11B", None, None, 0, "B"),
+            ("ilia", "Ilia route (19A–20A)", None, None, 1, "A"),
+            ("sacae", "Sacae route (19B–20B)", None, None, 1, "B")],
 }
+# Which split each branching chapter number belongs to.
+SPLIT_CHAPTERS = {"fe5": {16: 0, 17: 0}, "fe6": {10: 0, 11: 0, 19: 1, 20: 1}}
 ROUTE_LABEL = {"fe16": "Starting house", "fewa2": "Route"}
 # Three Houses: most students can be recruited into another house, so the house is
 # where they start, not a limit on who can be on a team together.
@@ -691,11 +846,26 @@ def fe7_routes(join):
     return [1, 2]
 
 
+def split_routes(key, rs, join):
+    """Thracia 776 and The Binding Blade: "Chapter 16A" means the A branch only;
+    a note naming both branches ("Chapter 10A/Chapter 11B") means either."""
+    letters = defaultdict(set)
+    for n, letter in re.findall(r"(\d+)([AB])\b", join):
+        sp = SPLIT_CHAPTERS[key].get(int(n))
+        if sp is not None:
+            letters[sp].add(letter)
+    out = [i for sp, ls in letters.items() if len(ls) == 1
+           for i, r in enumerate(rs) if r[4] == sp and r[5] in ls]
+    return sorted(out) or None
+
+
 def routes_for(key, unit):
     rs = ROUTES.get(key)
     if not rs:
         return None
     join = unit["join"]
+    if key in SPLIT_CHAPTERS:
+        return split_routes(key, rs, join)
     if key == "fe16":
         m = (re.search(r"joining the (Black Eagles|Blue Lions|Golden Deer)", join) or
              re.search(r"if the (Black Eagles|Blue Lions|Golden Deer) (?:are|is) not chosen", join))
@@ -812,6 +982,8 @@ def build():
         for u in units:
             if not u.get("nostats") and not any(v is not None for v in u["base"].values()):
                 u["nostats"] = True  # a class but no numbers (Three Hopes' Balthus...)
+        if key == "fe18":
+            fan_stats(units)
         per_game[key] = units
         for u in units:
             if u.get("portrait"):
@@ -859,6 +1031,13 @@ def build():
         other_types = sorted({s for u in units for s in u["skills"]})
         rdefs = ROUTES.get(key, [])
         game_groups = groups.get(key) or groups.get(BORROW.get(key), [])
+        # Routes; a Fates child follows their fixed parent, whose paralogue unlocks them.
+        route_of = {u["name"]: routes_for(key, u) for u in units}
+        by_page = {n: u["name"] for u in units for n in (u["page"], u["name"])}
+        for u in units:
+            parent = by_page.get(u.get("parent") or "")  # "Arthur (Fates)" -> Arthur
+            if parent:
+                route_of[u["name"]] = route_of[parent]
         out_units = []
         for u in units:
             names = set(u.pop("_sup", set()))
@@ -882,27 +1061,47 @@ def build():
                 rec["move"] = u["move"]
             if u.get("nostats"):
                 rec["nostats"] = True
+            if u.get("fan"):
+                rec["fan"] = True
             if is_extra(u["join"]) and not u.get("nostats"):
                 rec["extra"] = True
-            rt = routes_for(key, u)
+            rt = route_of[u["name"]]
             if rt is not None and len(rt) < len(rdefs):
                 rec["routes"] = rt
             if sup:
                 rec["sup"] = sup
             out_units.append(rec)
         out_units.sort(key=lambda r: (r["jk"], r["name"]))
-        weapons = weapons_for(title, key) or (
-            weapons_for(next(g[3] for g in GAMES if g[0] == BORROW[key]), BORROW[key]) if key in BORROW else [])
+        if key == "feh":
+            weapons = feh_items(units)
+        elif key == "fesh":
+            weapons = fesh_items(out_units)
+        elif key == "tms":
+            weapons = tms_items(out_units)
+            # A Carnage that teaches Horseslayer counts as effective against mounted units;
+            # each character uses their own Carnages' weapon type.
+            for g in game_groups:
+                g["weapons"] += [w["name"] for w in weapons if set(w["skills"]) & set(g["weapons"])]
+            for rec in out_units:
+                rec["r"] = {w["type"]: "✓" for w in weapons if rec["id"] in w["only"]}
+            weapon_types = sorted({w["type"] for w in weapons})
+        else:
+            weapons = weapons_for(title, key) or (
+                weapons_for(next(g[3] for g in GAMES if g[0] == BORROW[key]), BORROW[key]) if key in BORROW else [])
+        for w in weapons:
+            w.pop("skills", None)
         game = {"key": key, "name": short, "title": title, "series": series, "year": year,
                 "stats": stat_labels, "growths": grow_labels,
                 "strmag": strmag,
                 "weapons": weapon_types, "other": other_types,
                 "healing": sorted(HEALING), "magic": sorted(MAGIC),
-                "routes": [{"key": r[0], "name": r[1]} for r in rdefs],
+                "routes": [{"key": r[0], "name": r[1], **({"split": r[4]} if len(r) > 4 else {})} for r in rdefs],
                 "routesSoft": key in SOFT_ROUTES,
                 "routeLabel": ROUTE_LABEL.get(key, "Route"),
                 "groups": game_groups,
                 "items": weapons,
+                **({"itemCols": ITEM_COLS[key]} if key in ITEM_COLS else {}),
+                **({"anyColour": ANY_COLOUR[key]} if key in ANY_COLOUR else {}),
                 "units": out_units}
         with open(os.path.join(OUT, key + ".json"), "w", encoding="utf-8") as f:
             json.dump(game, f, ensure_ascii=False, separators=(",", ":"))

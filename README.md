@@ -42,7 +42,7 @@ Plan a team for any of 24 Fire Emblem games: the main series from Shadow Dragon 
 - **Weapons**: which weapon types the team can use, with starting ranks, and who can deal effective damage to each unit type (fliers, armour, cavalry, dragons and so on). Weapons picked for a unit count first.
 - **Weaknesses**: which team members take effective damage, from their starting class (or movement type in Heroes and Shadows).
 - **Stats**: base stats when each unit joins and growth rates, with team averages.
-- **Joins**: when each unit joins and on which route (Blazing Blade tales, Sacred Stones routes, Fates paths, Three Houses houses, Three Hopes routes), and the routes the whole team shares.
+- **Joins**: when each unit joins and on which route (Blazing Blade tales, Sacred Stones routes, Fates paths, Three Houses houses, Three Hopes routes, and the A/B branch chapters of Thracia 776 and The Binding Blade, where the two Binding Blade splits combine), and the routes the whole team shares. Fates children follow their fixed parent's paths.
 - **Supports**: pairs on the team who can support each other (main series).
 - Unit list filters for weapon types, route, unit type, bonus units (DLC, SpotPass...) and healers; sorting by join order, level, any base stat or growth.
 - Saved teams, links and export/import work like the Pokémon page (keys `fep.teams` and `fep.current`).
@@ -63,7 +63,10 @@ python3 -I -B tools/build_fe.py   # pages are cached in .cache/fe/; delete it to
 - Effective-damage groups are worked out per unit by the builder (`grp` in the data): class names in their different spellings, laguz tribes, "Noble (Alfred)" style limits, characters who keep a weakness when reclassed, and movement or weapon types in Heroes and Shadows.
 - Supports come from the game's own part of the ==Supports== section, or from "<name>/Supports" subpages (Awakening, Fates, Three Houses).
 
-Known gaps: Fortune's Weave has stats for 36 of its 66 characters so far; Shadows, Heroes and Tokyo Mirage Sessions have no weapons list; Archanea Saga borrows Mystery of the Emblem's weapons and unit types; routes aren't modelled for Thracia 776's or The Binding Blade's split chapters, and Fates' children count as on every path; promotions, class changes and skills aren't modelled.
+- Weapons for the spin-offs: Heroes from each hero's own weapons and the wiki's "WeaponDataCell FEH" on each weapon page (personal weapons only for their owners; bows, daggers, breaths and beasts fit any colour); Shadows from its weapon list (rarity, HP and Atk bonus); Tokyo Mirage Sessions from `Module:Carnage/Data` and each character's Carnage page.
+- Fortune's Weave: 13 Commoner characters the wiki has no stats for yet come from the fortunesweave.co.uk fan guide (`tools/fe18_fan_stats.json`), marked * on the page. Only Commoners, because the guide leaves out class modifiers. A unit drops out of that file's use as soon as the wiki has its stats.
+
+Known gaps: Fortune's Weave has stats for 49 of its 66 characters (the other 14 scouted characters need class modifiers the fan guide leaves out, and Aurora, Jurah and Smyrnos have none anywhere); Archanea Saga borrows Mystery of the Emblem's weapons and unit types, as nothing documents its own; promotions, class changes and skills aren't modelled.
 
 ## Publishing
 
@@ -75,6 +78,6 @@ The site is served by GitHub Pages from `main` (root). With no git on the home s
 
 ## Credits
 
-Fire Emblem data and portraits: the [Fire Emblem Wiki](https://fireemblemwiki.org/) (GFDL 1.3). Fire Emblem is a trademark of Nintendo and Intelligent Systems.
+Fire Emblem data and portraits: the [Fire Emblem Wiki](https://fireemblemwiki.org/) (GFDL 1.3). Extra Fortune's Weave stats: the [fortunesweave.co.uk](https://fortunesweave.co.uk/guide/growth-check) fan guide, with scouting conditions from [RPG Site](https://www.rpgsite.net/guide/21391-fire-emblem-fortunes-weave-recruitment-guide-all-characters-in-game-how-to-recruit-them). Fire Emblem is a trademark of Nintendo and Intelligent Systems.
 
 Pokémon page inspired by richi3f's [Pokémon Team Planner](https://github.com/richi3f/pokemon-team-planner); this is a separate implementation. The version-exclusive lists are adapted from that project under the MIT licence (`tools/LICENSE-richi3f.txt`). Unofficial fan tool: Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak.

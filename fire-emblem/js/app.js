@@ -1,6 +1,6 @@
 import { makeGame, unitGroups, teamEffective, teamThreats, teamWeapons, teamRoles, teamStats,
-  teamSupports, sharedRoutes, joinShort, encodeTeam, decodeTeam, fitTeam, usableItems, isHealer,
-  total, itemId } from "./logic.js?v=1";
+  teamSupports, sharedRoutes, routesClash, onPickedRoutes, joinShort, encodeTeam, decodeTeam, fitTeam, usableItems, isHealer,
+  total, itemId } from "./logic.js?v=3";
 
 const STORE_TEAMS = "fep.teams";
 const STORE_CURRENT = "fep.current";
@@ -198,12 +198,13 @@ function renderAnalysis() {
     const st = teamStats(g, team);
     const us = team.map(unitOf);
     const statRow = (u, vals) => vals.map(v => `<td>${v ?? "—"}</td>`).join("");
-    summary.innerHTML = `<span class="note">Base stats when each unit joins${g.strmag ? " (Str covers magic in this game)" : ""}; growth rates in %.</span>`;
+    summary.innerHTML = `<span class="note">Base stats when each unit joins${g.strmag ? " (Str covers magic in this game)" : ""}; growth rates in %.</span>` +
+      (us.some(u => u.fan) ? `<span class="note">* Stats from the fortunesweave.co.uk fan guide; the wiki has none yet.</span>` : "");
     const baseTable = g.stats.length ? `<table class="grid-table stats"><thead><tr><th></th>${g.stats.map(s => `<th scope="col">${esc(s)}</th>`).join("")}<th scope="col">Total</th></tr></thead><tbody>
-      ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}${u.lv != null ? ` <small>Lv ${u.lv}</small>` : ""}</th>${statRow(u, u.b)}<td class="count">${u.nostats ? "—" : total(u.b.filter((_, i) => g.stats[i] !== "Mov"))}</td></tr>`).join("")}
+      ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}${fanMark(u)}${u.lv != null ? ` <small>Lv ${u.lv}</small>` : ""}</th>${statRow(u, u.b)}<td class="count">${u.nostats ? "—" : total(u.b.filter((_, i) => g.stats[i] !== "Mov"))}</td></tr>`).join("")}
       <tr class="avg"><th class="rowhead" scope="row">Team average</th>${st.base.map(v => `<td>${v ?? "—"}</td>`).join("")}<td></td></tr></tbody></table>` : "";
     const growTable = g.growths.length ? `<h3 class="sub">Growth rates</h3><table class="grid-table stats"><thead><tr><th></th>${g.growths.map(s => `<th scope="col">${esc(s)}</th>`).join("")}<th scope="col">Total</th></tr></thead><tbody>
-      ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}</th>${u.g.map(v => `<td>${v ?? "—"}</td>`).join("")}<td class="count">${u.g.some(v => v != null) ? total(u.g) : "—"}</td></tr>`).join("")}
+      ${us.map(u => `<tr><th class="rowhead" scope="row">${esc(u.name)}${fanMark(u)}</th>${u.g.map(v => `<td>${v ?? "—"}</td>`).join("")}<td class="count">${u.g.some(v => v != null) ? total(u.g) : "—"}</td></tr>`).join("")}
       <tr class="avg"><th class="rowhead" scope="row">Team average</th>${st.grow.map(v => `<td>${v ?? "—"}</td>`).join("")}<td></td></tr></tbody></table>` : "";
     panel.innerHTML = baseTable + growTable || `<p class="empty-note">No stats for this game on the wiki yet.</p>`;
   } else if (state.tab === "joins") {
@@ -212,7 +213,7 @@ function renderAnalysis() {
     const last = us.filter(u => u.jk < 2000).at(-1);
     summary.innerHTML = [
       last ? `<span><span class="label">Whole team together from:</span> ${esc(joinShort(last.join) || last.join)}</span>` : "",
-      shared && !shared.length ? `<span class="note bad">These units are never on the same ${esc(g.routeLabel.toLowerCase())}.</span>`
+      routesClash(g, shared) ? `<span class="note bad">These units are never on the same ${esc(g.routeLabel.toLowerCase())}.</span>`
         : shared && shared.length < g.routes.length ? `<span><span class="label">${esc(g.routeLabel)}:</span> ${esc(shared.map(i => g.routes[i].name).join(", "))}</span>` : "",
     ].join("");
     panel.innerHTML = `<table class="grid-table joins"><thead><tr><th></th><th scope="col">Joins</th>${g.routes.length ? `<th scope="col">${esc(g.routeLabel)}</th>` : ""}</tr></thead><tbody>
@@ -285,6 +286,7 @@ function drawEditor() {
     <div class="dlg-body">
       ${u.join ? `<section><h3>Joins</h3><p class="tight">${esc(u.join)}${u.routes ? ` <span class="muted">(${esc(u.routes.map(r => g.routes[r].name).join(", "))})</span>` : ""}</p></section>` : ""}
       ${u.nostats ? `<p class="muted">The wiki has no stats for ${esc(u.name)} in ${esc(g.name)} yet.</p>` : `<section><h3>Stats</h3>
+        ${u.fan ? `<p class="muted tight">Stats from the fortunesweave.co.uk fan guide; the wiki has none yet.</p>` : ""}
         <table class="grid-table stats mini"><thead><tr><th></th>${g.stats.map(s => `<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>
         <tr><th class="rowhead" scope="row">Base</th>${u.b.map(v => `<td>${v ?? "—"}</td>`).join("")}</tr>
         ${g.growths.length ? `<tr><th class="rowhead" scope="row">Growth %</th>${g.stats.map(s => { const i = g.growths.indexOf(s); return `<td>${i >= 0 ? (u.g[i] ?? "—") : ""}</td>`; }).join("")}</tr>` : ""}
@@ -311,6 +313,9 @@ function drawEditor() {
   }
 }
 
+// "*" after a name whose stats come from the Fortune's Weave fan guide.
+const fanMark = u => u.fan ? `<abbr class="fan" title="Stats from the fortunesweave.co.uk fan guide; the wiki has none yet">*</abbr>` : "";
+
 function drawItems() {
   const g = state.game;
   const m = state.team[state.editing];
@@ -318,10 +323,16 @@ function drawItems() {
   const q = fold($("#item-search")?.value).trim();
   const list = usableItems(g, u).filter(it => !q || fold(it.name).includes(q) || fold(it.kind || it.type).includes(q));
   const picked = new Set(m.items || []);
-  $("#item-list").innerHTML = `<li class="head"><span>Weapon</span><span class="cls">Type</span><span class="cls">Rank</span><span class="num">Mt</span><span class="num">Hit</span></li>` +
+  // Columns after Weapon and Type: [field, label, "num" or "cls" (hidden on phones)]
+  const cols = g.itemCols || [["rank", "Rank", "cls"], ["mt", "Mt", "num"], ["hit", "Hit", "num"]];
+  const ul = $("#item-list");
+  ul.style.setProperty("--item-cols", cols.map(() => "46px").join(" "));
+  ul.style.setProperty("--item-cols-sm", cols.filter(c => c[2] === "num").map(() => "46px").join(" ") || "0");
+  ul.innerHTML = `<li class="head"><span>Weapon</span><span class="cls">Type</span>${cols.map(c => `<span class="${c[2]}">${esc(c[1])}</span>`).join("")}</li>` +
     list.map(it => `<li><button type="button" data-item="${esc(it.id)}" aria-pressed="${picked.has(it.id)}" title="${esc(it.note || "")}">
-      <span>${esc(it.name)}</span><span class="cls">${esc(it.kind || it.type)}</span><span class="cls">${esc(it.rank || "")}</span>
-      <span class="num">${esc(it.mt ?? "")}</span><span class="num">${esc(it.hit ?? "")}</span></button></li>`).join("");
+      <span>${esc(it.name)}${it.only ? ` <small class="muted">personal</small>` : ""}</span><span class="cls">${esc(it.kind || it.type)}</span>
+      ${cols.map(c => `<span class="${c[2]}">${esc(it[c[0]] ?? "")}</span>`).join("")}</button></li>`).join("") +
+    (list.length ? "" : `<li class="empty-note">No weapons on the wiki that this unit can use.</li>`);
   $$("[data-item]", $("#item-list")).forEach(b => b.addEventListener("click", () => toggleItem(b.dataset.item)));
 }
 
@@ -422,7 +433,7 @@ function filterGrid() {
     const u = it.u;
     const ok = (!q || it.text.includes(q)) &&
       [...state.weaponFilter].every(w => (u.r || {})[w]) &&
-      (!routes.size || !u.routes || u.routes.some(r => routes.has(r))) &&
+      onPickedRoutes(g, u, routes) &&
       (!groups.size || (it.groups.length ? it.groups.some(n => groups.has(n)) : groups.has(""))) &&
       (extra || !u.extra) && (nostats || !u.nostats) && (!healers || isHealer(g, u));
     it.li.hidden = !ok;

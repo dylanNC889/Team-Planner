@@ -19,9 +19,14 @@ export function makeGame(file) {
 }
 
 export const itemId = name => String(name).normalize("NFKD").replace(/[̀-ͯ]/g, "")
-  .toLowerCase().replace(/&/g, "and").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  .toLowerCase().replace(/&/g, "and").replace(/\+/g, " plus").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-function singular(s) { return String(s).toLowerCase().replace(/(ves)$/, "f").replace(/s$/, ""); }
+function singular(s) { return String(s).toLowerCase().replace(/staves$/, "staff").replace(/(ves)$/, "f").replace(/s$/, ""); }
+
+// Whether a unit's weapon type takes an item type. In Heroes a plain "Bow" fits a
+// "Red bow" user (the game's anyColour list).
+export const fits = (game, unitType, itemType) => unitType === itemType ||
+  (!!game.anyColour?.includes(itemType) && unitType.toLowerCase().endsWith(" " + itemType.toLowerCase()));
 
 // Effective-damage groups a unit belongs to. The data builder works these out
 // (class names, laguz tribes, movement and weapon types, "Noble (Alfred)"...).
@@ -40,6 +45,7 @@ function weaponTypeOf(game, name) {
   if (it) return it.type;
   const s = singular(name), t = s.replace(/ (magic|tome)$/, "");  // "wind magic" -> Wind
   return game.weapons.find(w => singular(w) === s || singular(w) === t) ||
+    game.anyColour?.find(w => singular(w) === s) ||
     game.kinds?.get(s) || game.kinds?.get(t) || null;
 }
 
@@ -58,7 +64,10 @@ export function teamEffective(game, members) {
       if (!u) return false;
       const picked = m.items || [];
       if (picked.length) return picked.some(i => !except.has(i) && (named.has(i) || wide.has(game.items.get(i)?.type)));
-      return Object.keys(weaponsOf(u)).some(w => types.has(w));
+      // Could carry one: a named weapon it can use (personal weapons only for their owners),
+      // or any weapon of a type the group lists as a whole.
+      return usableItems(game, u).some(it => named.has(it.id) && !except.has(it.id)) ||
+        Object.keys(weaponsOf(u)).some(w => [...wide].some(t => fits(game, w, t)));
     });
     return { group: g, types: [...types], who, count: who.filter(Boolean).length };
   });
@@ -126,15 +135,39 @@ export function teamSupports(game, members) {
   return pairs;
 }
 
-// Routes the whole team can share. null when the game has no routes.
+// Routes in one split exclude each other (Thracia's 16A or 16B); separate splits
+// combine (Binding Blade: 11B, then the Ilia route). Games with one split have no split field.
+const splitOf = (game, i) => game.routes[i]?.split ?? 0;
+
+// Routes still open to the whole team. null when the game has no routes.
 export function sharedRoutes(game, members) {
   if (!game.routes.length || game.routesSoft) return null;
   let ok = game.routes.map((_, i) => i);
   for (const m of members) {
     const u = game.units.get(m.id);
-    if (u?.routes) ok = ok.filter(i => u.routes.includes(i));
+    if (!u?.routes) continue;
+    const limited = new Set(u.routes.map(i => splitOf(game, i)));
+    ok = ok.filter(i => !limited.has(splitOf(game, i)) || u.routes.includes(i));
   }
   return ok;
+}
+
+// True when some split has no route left: these units are never together.
+export function routesClash(game, open) {
+  if (!open) return false;
+  const splits = new Set(game.routes.map((_, i) => splitOf(game, i)));
+  return [...splits].some(s => !open.some(i => splitOf(game, i) === s));
+}
+
+// Whether a unit can be on the routes picked in the filter: in each split where
+// something is picked and the unit is limited, it needs one of the picked routes.
+export function onPickedRoutes(game, unit, picked) {
+  if (!picked.size || !unit.routes) return true;
+  for (const s of new Set([...picked].map(i => splitOf(game, i)))) {
+    const mine = unit.routes.filter(i => splitOf(game, i) === s);
+    if (mine.length && !mine.some(i => picked.has(i))) return false;
+  }
+  return true;
 }
 
 // "Chapter 11" style short label from a join note.
@@ -172,8 +205,11 @@ export function fitTeam(game, members) {
     .slice(0, game.max);
 }
 
-// Items a unit can carry: weapons of types it can use, plus every staff for healers.
+// Items a unit can carry: weapons of types it can use. Personal weapons ("only") are
+// for their owners, and come first.
 export function usableItems(game, unit) {
-  const types = new Set(Object.keys(weaponsOf(unit)));
-  return [...game.items.values()].filter(it => types.has(it.type));
+  const types = Object.keys(weaponsOf(unit));
+  const list = [...game.items.values()].filter(it =>
+    (!it.only || it.only.includes(unit.id)) && types.some(w => fits(game, w, it.type)));
+  return [...list.filter(it => it.only), ...list.filter(it => !it.only)];
 }

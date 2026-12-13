@@ -181,5 +181,63 @@ ok("fe9: wind magic counts against fliers", eff9.find(e => e.group.name === "Fly
 const emblem = L.teamEffective(fe7, [{ id: u7("Wil").id, items: ["emblem-bow"] }]);
 if (fe7.items.has("emblem-bow")) ok("fe7: the Emblem Bow isn't effective against fliers", emblem.find(e => e.group.name === "Flying").who[0] === false);
 
+// ---- branching chapters and Fates children -----------------------------------------
+const fe6b = load("fe6"), fe5b = load("fe5");
+const id6 = n => unit(fe6b, n).id;
+ok("fe6: two splits", fe6b.routes.length === 4 && fe6b.routes[0].split === 0 && fe6b.routes[3].split === 1);
+ok("fe6: Echidna on the A branch, Juno on the Ilia route", JSON.stringify(unit(fe6b, "Echidna").routes) === "[0]" &&
+  JSON.stringify(unit(fe6b, "Juno").routes) === "[2]");
+ok("fe6: Geese and Klein on both branches", !unit(fe6b, "Geese").routes && !unit(fe6b, "Klein").routes);
+const bartreJuno = L.sharedRoutes(fe6b, [{ id: id6("Bartre") }, { id: id6("Juno") }]);
+ok("fe6: different splits combine (11B, then Ilia)", !L.routesClash(fe6b, bartreJuno) && JSON.stringify(bartreJuno) === "[1,2]");
+ok("fe6: same split clashes (Echidna 11A, Bartre 11B)", L.routesClash(fe6b, L.sharedRoutes(fe6b, [{ id: id6("Echidna") }, { id: id6("Bartre") }])));
+ok("fe6: filter on Ilia keeps Echidna (other split)", L.onPickedRoutes(fe6b, unit(fe6b, "Echidna"), new Set([2])));
+ok("fe6: filter on Ilia hides Dayan", !L.onPickedRoutes(fe6b, unit(fe6b, "Dayan"), new Set([2])));
+ok("fe5: Ilios on 16A, Miranda on 16B", JSON.stringify(unit(fe5b, "Ilios").routes) === "[0]" && JSON.stringify(unit(fe5b, "Miranda").routes) === "[1]");
+ok("fe5: Sara on both branches", !unit(fe5b, "Sara").routes);
+ok("fe14: Ophelia follows Odin", JSON.stringify(unit(fe14, "Ophelia").routes) === JSON.stringify(unit(fe14, "Odin").routes));
+ok("fe14: Shiro follows Ryoma", JSON.stringify(unit(fe14, "Shiro").routes) === "[0,2]");
+ok("fe14: Percy follows Arthur", JSON.stringify(unit(fe14, "Percy").routes) === "[1,2]");
+ok("fe14: Kana on every path", !unit(fe14, "Kana").routes);
+ok("routes: single-split clash still works", L.routesClash(fe7, L.sharedRoutes(fe7, [{ id: u7("Karla").id }, { id: lynOnly?.id || u7("Karla").id }])) === !!lynOnly);
+
+// ---- spin-off weapons and Fortune's Weave fan stats -------------------------------
+const abel = unit(feh, "Abel: The Panther"), takumiH = unit(feh, "Takumi: Wild Card");
+const abelItems = L.usableItems(feh, abel).map(i => i.name);
+ok("feh: hundreds of weapons", feh.items.size > 1500);
+ok("feh: Abel's own Panther Lance first", abelItems[0] === "Panther Lance", abelItems.slice(0, 3));
+ok("feh: Abel can take generic lances", abelItems.includes("Brave Lance+") && abelItems.includes("Iron Lance"));
+ok("feh: no swords or other heroes' personal lances for Abel", !abelItems.includes("Iron Sword") &&
+  [...feh.items.values()].filter(i => i.only && !i.only.includes(abel.id)).every(i => !abelItems.includes(i.name)));
+ok("feh: a plain Bow fits a Colorless bow user", L.usableItems(feh, takumiH).some(i => i.name === "Iron Bow"));
+ok("feh: Fujin Yumi is Takumi's", feh.items.get("fujin-yumi").only.includes(takumiH.id));
+ok("feh: Falchions kept apart", feh.items.has("falchion-valentia") && feh.items.has("falchion"));
+ok("feh: notes have no icon template names", [...feh.items.values()].every(i => !/\w+FEH\b/.test(i.note)));
+const fehFly = L.teamEffective(feh, [{ id: takumiH.id }]).find(e => e.group.name === "Flying");
+ok("feh: bows count against fliers", fehFly && fehFly.count === 1 && fehFly.types.includes("Bow"), fehFly?.types);
+const fehArm = L.teamEffective(feh, [{ id: abel.id }]).find(e => e.group.name === "Armored");
+ok("feh: Abel can't use another hero's personal armour-effective weapon", fehArm.count === 0 ||
+  L.usableItems(feh, abel).some(i => fehArm.group.weapons.includes(i.name)));
+ok("fesh: weapons with rarity and bonuses", fesh.items.size > 100 && fesh.items.get("steel-sword")?.rank === "★3" &&
+  fesh.items.get("steel-sword").atk === "+25%" && fesh.itemCols.length === 3);
+ok("fesh: Answerer+ is Dietrich's only", JSON.stringify(fesh.items.get("answerer-plus")?.only) === JSON.stringify([unit(fesh, "Dietrich").id]) &&
+  !fesh.items.get("answerer").only);
+ok("+ weapons kept apart from the plain ones", L.itemId("Brave Lance+") === "brave-lance-plus" && feh.items.has("brave-lance") &&
+  load("fe16").items.has("iron-sword-plus") && load("fe16").items.has("iron-sword"));
+ok("fesh: staves resolve as a weapon type", L.teamEffective(fesh, [{ id: [...fesh.units.values()].find(u => u.r.Staff).id }])
+  .find(e => e.group.name === "Armored").types.includes("Staff"));
+const tmsG = load("tms"), itsuki = unit(tmsG, "Itsuki Aoi"), yashiro = unit(tmsG, "Yashiro Tsurugi");
+ok("tms: Carnages per character", tmsG.items.size > 100 && L.usableItems(tmsG, itsuki).every(i => i.only.includes(itsuki.id)) &&
+  L.usableItems(tmsG, itsuki).length > 5);
+ok("tms: Yashiro doesn't get Itsuki's swords", !L.usableItems(tmsG, yashiro).some(i => i.only.includes(itsuki.id)));
+ok("tms: weapon types per character", itsuki.r.Sword && tmsG.weapons.includes("Sword"));
+ok("tms: Horseslayer Carnages count against mounted units",
+  L.teamEffective(tmsG, [{ id: itsuki.id }, { id: yashiro.id }]).find(e => e.group.name === "Mounted").count >= 1);
+const fe18 = load("fe18"), catania = unit(fe18, "Catania");
+ok("fe18: fan-guide stats for Commoners", catania.fan && !catania.nostats && catania.b[0] === 26 && catania.cls === "Commoner");
+ok("fe18: wiki units are not marked fan", !unit(fe18, "Tialla").fan);
+ok("fe18: only Commoners from the fan guide", [...fe18.units.values()].filter(u => u.fan).every(u => u.cls === "Commoner"));
+ok("fe18: 49 or more with stats", [...fe18.units.values()].filter(u => !u.nostats).length >= 49);
+
 console.log(failed ? `${failed} failed, ${passed} passed` : `all passed (${passed})`);
 process.exit(failed ? 1 : 0);

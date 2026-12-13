@@ -248,6 +248,36 @@ tab(w, "joins");
 ok("link: Takumi and Effie only meet in Revelation", /Route:.*Revelation/.test($(w, "#summary").textContent) &&
   !$(w, "#summary").textContent.includes("Conquest"), $(w, "#summary").textContent);
 
+// ---- Heroes weapons and Fortune's Weave fan stats ----------------------------------------
+w = makePage({ hash: "#feh/abel-the-panther" });
+ok("feh link loads", await until(() => $(w, "#game").value === "feh" && $$(w, ".slot:not(.empty)").length === 1));
+$$(w, ".slot-main")[0].click();
+ok("feh: picker columns Mt, Rng, SP", /Mt.*Rng.*SP/.test($(w, "#item-list .head").textContent), $(w, "#item-list .head")?.textContent);
+ok("feh: personal weapon first", /Panther Lance/.test($$(w, "#editor [data-item]")[0]?.textContent) &&
+  /personal/.test($$(w, "#editor [data-item]")[0].textContent));
+$$(w, "#editor [data-item]")[0].click();
+ok("feh: weapon in link", w.location.hash === "#feh/abel-the-panther~panther-lance", w.location.hash);
+$$(w, "#editor [data-act=close]")[0].click();
+w = makePage({ hash: "#fe18/catania" });
+ok("fe18 link loads", await until(() => $(w, "#game").value === "fe18" && $$(w, ".slot:not(.empty)").length === 1));
+tab(w, "stats");
+ok("fe18: fan stats marked", $(w, "#panel abbr.fan") && /fan guide/.test($(w, "#summary").textContent));
+
+// ---- Binding Blade's two splits ---------------------------------------------------------
+w = makePage({ hash: "#fe6/bartre+juno" });
+ok("fe6 link loads", await until(() => $(w, "#game").value === "fe6" && $$(w, ".slot:not(.empty)").length === 2));
+tab(w, "joins");
+ok("fe6: 11B then Ilia is one possible run", !$(w, "#summary .bad") && /Route:.*Chapters 10B–11B.*Ilia route/.test($(w, "#summary").textContent),
+  $(w, "#summary").textContent);
+w.answers.push(true);
+setValue(w, "#search", "echidna");
+gridButton(w, "Echidna").click();
+ok("fe6: Echidna (11A) with Bartre (11B) clashes", /never on the same route/.test($(w, "#summary").textContent));
+setValue(w, "#search", "");
+const ilia = $$(w, "#route-filter input")[2];
+ilia.checked = true; ilia.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok("fe6: Ilia filter keeps Echidna, hides Dayan", !!gridButton(w, "Echidna") && !gridButton(w, "Dayan"));
+
 // ---- remembers the last team ------------------------------------------------------------
 w = makePage({ storage: { "fep.current": JSON.stringify({ game: "fe16", team: [{ id: "dimitri", items: [] }], savedId: null }) } });
 ok("restores last game and team", await until(() => $(w, "#game").value === "fe16" && $$(w, ".slot:not(.empty)").length === 1));
