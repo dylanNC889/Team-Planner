@@ -103,6 +103,28 @@ eq("fitTeam drops Pokémon not in the game", fitted.map(m => m.id), [P(sv, "bron
 eq("fitTeam clears abilities in a game without them", fitted[0].ability, null);
 eq("fitTeam drops Tera outside SV", L.fitTeam(dp, [mem(sv, "gengar", null, [], "fire")])[0].tera, null);
 
+// Versions and exclusives.
+const swsh = game("swsh"), xy = game("xy"), yellow = game("yellow");
+eq("SV versions", sv.versions.map(v => v.name), ["Scarlet", "Violet"]);
+eq("Koraidon is Scarlet only", P(sv, "koraidon").ver, [0]);
+eq("Iron Bundle is Violet only", P(sv, "iron-bundle").ver, [1]);
+eq("Pikachu is in both", P(sv, "pikachu").ver, null);
+eq("Hisuian Zorua is transfer only in SV", P(sv, "zorua-hisui").ver, []);
+eq("Mega Charizard X is X only", P(xy, "charizard-mega-x").ver, [0]);
+eq("Shellos counts as catchable (East Sea) in SwSh", P(swsh, "shellos").ver, null);
+eq("Ekans is trade only in Yellow", P(yellow, "ekans").ver, []);
+eq("Persian is Let's Go Eevee only", P(game("lgpe"), "persian").ver, [1]);
+eq("No versions for National Dex", nat.versions, []);
+eq("Black 2 named", game("b2w2").versions.map(v => v.name), ["Black 2", "White 2"]);
+const pick = (...v) => new Set(v);
+eq("nothing picked shows all", [P(sv, "koraidon"), P(sv, "zorua-hisui")].map(p => L.inVersions(p, pick())), [true, true]);
+eq("Scarlet picked", ["koraidon", "iron-bundle", "pikachu", "zorua-hisui"].map(s => L.inVersions(P(sv, s), pick(0))),
+  [true, false, true, false]);
+eq("trade picked", ["koraidon", "pikachu", "zorua-hisui"].map(s => L.inVersions(P(sv, s), pick("trade"))),
+  [false, false, true]);
+eq("Violet + trade", ["koraidon", "iron-bundle", "zorua-hisui"].map(s => L.inVersions(P(sv, s), pick(1, "trade"))),
+  [false, true, true]);
+
 // Every game builds and has sensible data.
 for (const g of core.games) {
   const gm = game(g.key);

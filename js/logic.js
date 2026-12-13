@@ -52,6 +52,9 @@ export function makeGame(core, file) {
       stats: fix.s || base.stats,
       regional: order < file.regional,
       learn: file.learn[id] || [],
+      // Indexes into versions it can be caught in; null = every version,
+      // [] = only by trading from another game or transferring.
+      ver: file.avail?.[id] ?? null,
     });
   });
   const moves = new Map();
@@ -64,7 +67,8 @@ export function makeGame(core, file) {
   const abilities = new Map(Object.entries(core.abilities)
     .map(([id, a]) => [Number(id), { id: Number(id), ...a }]));
   return { meta, chart, typeById, typeBySlug, index, pokemon, moves,
-    abilities, types: chart.types.map(id => typeById.get(id)) };
+    abilities, types: chart.types.map(id => typeById.get(id)),
+    versions: file.versions || [] };
 }
 
 // Multiplier of one attacking type against a list of defending types.
@@ -307,3 +311,13 @@ export function multLabel(x) {
   if (Number.isInteger(x)) return x + "×";
   return (Math.round(x * 100) / 100) + "×";
 }
+
+// Version filter. picked holds version indexes and/or "trade" (Pokémon you
+// can't catch in any version of this game). Nothing picked shows everything.
+export function inVersions(p, picked) {
+  if (!picked.size) return true;
+  if (p.ver === null) return [...picked].some(v => v !== "trade");
+  if (!p.ver.length) return picked.has("trade");
+  return p.ver.some(i => picked.has(i));
+}
+

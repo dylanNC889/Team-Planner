@@ -1,0 +1,5127 @@
+{
+ "source": "Adapted from richi3f's Pokémon Team Planner (github.com/richi3f/pokemon-team-planner), MIT licence: see tools/LICENSE-richi3f.txt",
+ "note": "avail: Pokémon -> versions of the game it can be caught in. Not listed: every version. Empty: trade or transfer only.",
+ "games": {
+  "rb": {
+   "versions": [
+    "red",
+    "blue"
+   ],
+   "avail": {
+    "arbok": [
+     "red"
+    ],
+    "arcanine": [
+     "red"
+    ],
+    "bellsprout": [
+     "blue"
+    ],
+    "ekans": [
+     "red"
+    ],
+    "electabuzz": [
+     "red"
+    ],
+    "gloom": [
+     "red"
+    ],
+    "growlithe": [
+     "red"
+    ],
+    "magmar": [
+     "blue"
+    ],
+    "mankey": [
+     "red"
+    ],
+    "meowth": [
+     "blue"
+    ],
+    "ninetales": [
+     "blue"
+    ],
+    "oddish": [
+     "red"
+    ],
+    "persian": [
+     "blue"
+    ],
+    "pinsir": [
+     "blue"
+    ],
+    "primeape": [
+     "red"
+    ],
+    "sandshrew": [
+     "blue"
+    ],
+    "sandslash": [
+     "blue"
+    ],
+    "scyther": [
+     "red"
+    ],
+    "victreebel": [
+     "blue"
+    ],
+    "vileplume": [
+     "red"
+    ],
+    "vulpix": [
+     "blue"
+    ],
+    "weepinbell": [
+     "blue"
+    ]
+   }
+  },
+  "yellow": {
+   "versions": [
+    "yellow"
+   ],
+   "avail": {
+    "arbok": [],
+    "beedrill": [],
+    "ekans": [],
+    "electabuzz": [],
+    "jynx": [],
+    "kakuna": [],
+    "koffing": [],
+    "magmar": [],
+    "meowth": [],
+    "persian": [],
+    "raichu": [],
+    "weedle": [],
+    "weezing": []
+   }
+  },
+  "gs": {
+   "versions": [
+    "gold",
+    "silver"
+   ],
+   "avail": {
+    "arcanine": [
+     "gold"
+    ],
+    "ariados": [
+     "gold"
+    ],
+    "articuno": [],
+    "blastoise": [],
+    "bulbasaur": [],
+    "celebi": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "delibird": [
+     "silver"
+    ],
+    "donphan": [
+     "silver"
+    ],
+    "gligar": [
+     "gold"
+    ],
+    "growlithe": [
+     "gold"
+    ],
+    "ivysaur": [],
+    "kabuto": [],
+    "kabutops": [],
+    "ledian": [
+     "silver"
+    ],
+    "ledyba": [
+     "silver"
+    ],
+    "mankey": [
+     "gold"
+    ],
+    "mantine": [
+     "gold"
+    ],
+    "meowth": [
+     "silver"
+    ],
+    "mew": [],
+    "mewtwo": [],
+    "moltres": [],
+    "ninetales": [
+     "silver"
+    ],
+    "omanyte": [],
+    "omastar": [],
+    "persian": [
+     "silver"
+    ],
+    "phanpy": [
+     "silver"
+    ],
+    "primeape": [
+     "gold"
+    ],
+    "skarmory": [
+     "silver"
+    ],
+    "spinarak": [
+     "gold"
+    ],
+    "squirtle": [],
+    "teddiursa": [
+     "gold"
+    ],
+    "ursaring": [
+     "gold"
+    ],
+    "venusaur": [],
+    "vulpix": [
+     "silver"
+    ],
+    "wartortle": [],
+    "zapdos": []
+   }
+  },
+  "crystal": {
+   "versions": [
+    "crystal"
+   ],
+   "avail": {
+    "ampharos": [],
+    "articuno": [],
+    "blastoise": [],
+    "bulbasaur": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "flaaffy": [],
+    "girafarig": [],
+    "ivysaur": [],
+    "kabuto": [],
+    "kabutops": [],
+    "mankey": [],
+    "mareep": [],
+    "mew": [],
+    "mewtwo": [],
+    "moltres": [],
+    "ninetales": [],
+    "octillery": [],
+    "omanyte": [],
+    "omastar": [],
+    "primeape": [],
+    "remoraid": [],
+    "squirtle": [],
+    "venusaur": [],
+    "vulpix": [],
+    "wartortle": [],
+    "zapdos": []
+   }
+  },
+  "rs": {
+   "versions": [
+    "ruby",
+    "sapphire"
+   ],
+   "avail": {
+    "aerodactyl": [],
+    "aipom": [],
+    "ampharos": [],
+    "arbok": [],
+    "arcanine": [],
+    "ariados": [],
+    "articuno": [],
+    "bayleef": [],
+    "beedrill": [],
+    "bellsprout": [],
+    "blastoise": [],
+    "blissey": [],
+    "bulbasaur": [],
+    "butterfree": [],
+    "caterpie": [],
+    "celebi": [],
+    "chansey": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chikorita": [],
+    "clefable": [],
+    "clefairy": [],
+    "cleffa": [],
+    "cloyster": [],
+    "croconaw": [],
+    "cubone": [],
+    "cyndaquil": [],
+    "delibird": [],
+    "deoxys-speed": [],
+    "dewgong": [],
+    "diglett": [],
+    "ditto": [],
+    "dragonair": [],
+    "dragonite": [],
+    "dratini": [],
+    "drowzee": [],
+    "dugtrio": [],
+    "dunsparce": [],
+    "eevee": [],
+    "ekans": [],
+    "electabuzz": [],
+    "elekid": [],
+    "entei": [],
+    "espeon": [],
+    "exeggcute": [],
+    "exeggutor": [],
+    "farfetchd": [],
+    "fearow": [],
+    "feraligatr": [],
+    "flaaffy": [],
+    "flareon": [],
+    "forretress": [],
+    "furret": [],
+    "gastly": [],
+    "gengar": [],
+    "gligar": [],
+    "granbull": [],
+    "groudon": [
+     "ruby"
+    ],
+    "growlithe": [],
+    "haunter": [],
+    "hitmonchan": [],
+    "hitmonlee": [],
+    "hitmontop": [],
+    "ho-oh": [],
+    "hoothoot": [],
+    "hoppip": [],
+    "houndoom": [],
+    "houndour": [],
+    "hypno": [],
+    "ivysaur": [],
+    "jolteon": [],
+    "jumpluff": [],
+    "jynx": [],
+    "kabuto": [],
+    "kabutops": [],
+    "kakuna": [],
+    "kangaskhan": [],
+    "kingler": [],
+    "krabby": [],
+    "kyogre": [
+     "sapphire"
+    ],
+    "lapras": [],
+    "larvitar": [],
+    "latias": [
+     "sapphire"
+    ],
+    "latios": [
+     "ruby"
+    ],
+    "ledian": [],
+    "ledyba": [],
+    "lickitung": [],
+    "lombre": [
+     "sapphire"
+    ],
+    "lotad": [
+     "sapphire"
+    ],
+    "ludicolo": [
+     "sapphire"
+    ],
+    "lugia": [],
+    "lunatone": [
+     "sapphire"
+    ],
+    "magby": [],
+    "magmar": [],
+    "mankey": [],
+    "mantine": [],
+    "mareep": [],
+    "marowak": [],
+    "mawile": [
+     "ruby"
+    ],
+    "meganium": [],
+    "meowth": [],
+    "metapod": [],
+    "mew": [],
+    "mewtwo": [],
+    "miltank": [],
+    "misdreavus": [],
+    "moltres": [],
+    "mr-mime": [],
+    "murkrow": [],
+    "nidoking": [],
+    "nidoqueen": [],
+    "nidoran-f": [],
+    "nidoran-m": [],
+    "nidorina": [],
+    "nidorino": [],
+    "noctowl": [],
+    "nuzleaf": [
+     "ruby"
+    ],
+    "octillery": [],
+    "omanyte": [],
+    "omastar": [],
+    "onix": [],
+    "paras": [],
+    "parasect": [],
+    "persian": [],
+    "pidgeot": [],
+    "pidgeotto": [],
+    "pidgey": [],
+    "piloswine": [],
+    "pineco": [],
+    "politoed": [],
+    "poliwag": [],
+    "poliwhirl": [],
+    "poliwrath": [],
+    "ponyta": [],
+    "porygon": [],
+    "porygon2": [],
+    "primeape": [],
+    "pupitar": [],
+    "quagsire": [],
+    "quilava": [],
+    "qwilfish": [],
+    "raikou": [],
+    "rapidash": [],
+    "raticate": [],
+    "rattata": [],
+    "remoraid": [],
+    "sableye": [
+     "sapphire"
+    ],
+    "scizor": [],
+    "scyther": [],
+    "seedot": [
+     "ruby"
+    ],
+    "seel": [],
+    "sentret": [],
+    "seviper": [
+     "sapphire"
+    ],
+    "shellder": [],
+    "shiftry": [
+     "ruby"
+    ],
+    "shuckle": [],
+    "skiploom": [],
+    "slowbro": [],
+    "slowking": [],
+    "slowpoke": [],
+    "smeargle": [],
+    "smoochum": [],
+    "sneasel": [],
+    "snorlax": [],
+    "snubbull": [],
+    "solrock": [
+     "ruby"
+    ],
+    "spearow": [],
+    "spinarak": [],
+    "squirtle": [],
+    "stantler": [],
+    "steelix": [],
+    "sudowoodo": [],
+    "suicune": [],
+    "sunflora": [],
+    "sunkern": [],
+    "swinub": [],
+    "tangela": [],
+    "tauros": [],
+    "teddiursa": [],
+    "togepi": [],
+    "togetic": [],
+    "totodile": [],
+    "typhlosion": [],
+    "tyranitar": [],
+    "tyrogue": [],
+    "umbreon": [],
+    "unown": [],
+    "ursaring": [],
+    "vaporeon": [],
+    "venomoth": [],
+    "venonat": [],
+    "venusaur": [],
+    "victreebel": [],
+    "wartortle": [],
+    "weedle": [],
+    "weepinbell": [],
+    "wooper": [],
+    "yanma": [],
+    "zangoose": [
+     "ruby"
+    ],
+    "zapdos": []
+   }
+  },
+  "emerald": {
+   "versions": [
+    "emerald"
+   ],
+   "avail": {
+    "aerodactyl": [],
+    "arbok": [],
+    "arcanine": [],
+    "articuno": [],
+    "beedrill": [],
+    "bellsprout": [],
+    "blastoise": [],
+    "blissey": [],
+    "bulbasaur": [],
+    "butterfree": [],
+    "caterpie": [],
+    "celebi": [],
+    "chansey": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "clefable": [],
+    "clefairy": [],
+    "cleffa": [],
+    "cloyster": [],
+    "cubone": [],
+    "delibird": [],
+    "deoxys-normal": [],
+    "dewgong": [],
+    "diglett": [],
+    "dragonair": [],
+    "dragonite": [],
+    "dratini": [],
+    "drowzee": [],
+    "dugtrio": [],
+    "dunsparce": [],
+    "eevee": [],
+    "ekans": [],
+    "electabuzz": [],
+    "elekid": [],
+    "entei": [],
+    "espeon": [],
+    "exeggcute": [],
+    "exeggutor": [],
+    "farfetchd": [],
+    "fearow": [],
+    "flareon": [],
+    "furret": [],
+    "gastly": [],
+    "gengar": [],
+    "growlithe": [],
+    "haunter": [],
+    "hitmonchan": [],
+    "hitmonlee": [],
+    "hitmontop": [],
+    "hoppip": [],
+    "hypno": [],
+    "ivysaur": [],
+    "jolteon": [],
+    "jumpluff": [],
+    "jynx": [],
+    "kabuto": [],
+    "kabutops": [],
+    "kakuna": [],
+    "kangaskhan": [],
+    "kingler": [],
+    "krabby": [],
+    "lapras": [],
+    "larvitar": [],
+    "lickitung": [],
+    "lunatone": [],
+    "magby": [],
+    "magmar": [],
+    "mankey": [],
+    "mantine": [],
+    "marowak": [],
+    "masquerain": [],
+    "medicham": [],
+    "meditite": [],
+    "metapod": [],
+    "mewtwo": [],
+    "misdreavus": [],
+    "moltres": [],
+    "mr-mime": [],
+    "murkrow": [],
+    "nidoking": [],
+    "nidoqueen": [],
+    "nidoran-f": [],
+    "nidoran-m": [],
+    "nidorina": [],
+    "nidorino": [],
+    "omanyte": [],
+    "omastar": [],
+    "onix": [],
+    "paras": [],
+    "parasect": [],
+    "pidgeot": [],
+    "pidgeotto": [],
+    "pidgey": [],
+    "piloswine": [],
+    "politoed": [],
+    "poliwag": [],
+    "poliwhirl": [],
+    "poliwrath": [],
+    "ponyta": [],
+    "porygon": [],
+    "porygon2": [],
+    "primeape": [],
+    "pupitar": [],
+    "qwilfish": [],
+    "raikou": [],
+    "rapidash": [],
+    "raticate": [],
+    "rattata": [],
+    "roselia": [],
+    "scizor": [],
+    "scyther": [],
+    "seel": [],
+    "sentret": [],
+    "shellder": [],
+    "skiploom": [],
+    "slowbro": [],
+    "slowking": [],
+    "slowpoke": [],
+    "smoochum": [],
+    "sneasel": [],
+    "snorlax": [],
+    "spearow": [],
+    "squirtle": [],
+    "steelix": [],
+    "suicune": [],
+    "surskit": [],
+    "swinub": [],
+    "tangela": [],
+    "tauros": [],
+    "togepi": [],
+    "togetic": [],
+    "tyranitar": [],
+    "tyrogue": [],
+    "umbreon": [],
+    "unown": [],
+    "vaporeon": [],
+    "venomoth": [],
+    "venonat": [],
+    "venusaur": [],
+    "victreebel": [],
+    "wartortle": [],
+    "weedle": [],
+    "weepinbell": [],
+    "yanma": [],
+    "zangoose": [],
+    "zapdos": []
+   }
+  },
+  "frlg": {
+   "versions": [
+    "firered",
+    "leafgreen"
+   ],
+   "avail": {
+    "absol": [],
+    "aggron": [],
+    "aipom": [],
+    "altaria": [],
+    "ampharos": [],
+    "anorith": [],
+    "arbok": [
+     "firered"
+    ],
+    "arcanine": [
+     "firered"
+    ],
+    "armaldo": [],
+    "aron": [],
+    "azumarill": [
+     "leafgreen"
+    ],
+    "azurill": [
+     "leafgreen"
+    ],
+    "bagon": [],
+    "baltoy": [],
+    "banette": [],
+    "barboach": [],
+    "bayleef": [],
+    "beautifly": [],
+    "beldum": [],
+    "bellossom": [
+     "firered"
+    ],
+    "bellsprout": [
+     "leafgreen"
+    ],
+    "blaziken": [],
+    "breloom": [],
+    "cacnea": [],
+    "cacturne": [],
+    "camerupt": [],
+    "carvanha": [],
+    "cascoon": [],
+    "castform": [],
+    "castform-rainy": [],
+    "castform-snowy": [],
+    "castform-sunny": [],
+    "celebi": [],
+    "chikorita": [],
+    "chimecho": [],
+    "chinchou": [],
+    "clamperl": [],
+    "claydol": [],
+    "cloyster": [
+     "firered"
+    ],
+    "combusken": [],
+    "corphish": [],
+    "corsola": [],
+    "cradily": [],
+    "crawdaunt": [],
+    "croconaw": [],
+    "cyndaquil": [],
+    "delcatty": [],
+    "delibird": [
+     "firered"
+    ],
+    "deoxys-attack": [
+     "firered"
+    ],
+    "deoxys-defense": [
+     "leafgreen"
+    ],
+    "dusclops": [],
+    "duskull": [],
+    "dustox": [],
+    "ekans": [
+     "firered"
+    ],
+    "electabuzz": [
+     "firered"
+    ],
+    "electrike": [],
+    "elekid": [
+     "firered"
+    ],
+    "espeon": [],
+    "exploud": [],
+    "feebas": [],
+    "feraligatr": [],
+    "flaaffy": [],
+    "flygon": [],
+    "forretress": [],
+    "gardevoir": [],
+    "girafarig": [],
+    "glalie": [],
+    "gligar": [],
+    "gloom": [
+     "firered"
+    ],
+    "golduck": [
+     "firered"
+    ],
+    "gorebyss": [],
+    "granbull": [],
+    "groudon": [],
+    "grovyle": [],
+    "growlithe": [
+     "firered"
+    ],
+    "grumpig": [],
+    "gulpin": [],
+    "hariyama": [],
+    "hoothoot": [],
+    "houndoom": [],
+    "houndour": [],
+    "huntail": [],
+    "illumise": [],
+    "jirachi": [],
+    "kecleon": [],
+    "kirlia": [],
+    "kyogre": [],
+    "lairon": [],
+    "lanturn": [],
+    "latias": [],
+    "latios": [],
+    "lileep": [],
+    "linoone": [],
+    "lombre": [],
+    "lotad": [],
+    "loudred": [],
+    "ludicolo": [],
+    "lunatone": [],
+    "luvdisc": [],
+    "magby": [
+     "leafgreen"
+    ],
+    "magmar": [
+     "leafgreen"
+    ],
+    "makuhita": [],
+    "manectric": [],
+    "mantine": [
+     "leafgreen"
+    ],
+    "mareep": [],
+    "marill": [
+     "leafgreen"
+    ],
+    "marshtomp": [],
+    "masquerain": [],
+    "mawile": [],
+    "medicham": [],
+    "meditite": [],
+    "meganium": [],
+    "metagross": [],
+    "metang": [],
+    "mew": [],
+    "mightyena": [],
+    "milotic": [],
+    "miltank": [],
+    "minun": [],
+    "misdreavus": [
+     "leafgreen"
+    ],
+    "mudkip": [],
+    "murkrow": [
+     "firered"
+    ],
+    "nincada": [],
+    "ninetales": [
+     "leafgreen"
+    ],
+    "ninjask": [],
+    "noctowl": [],
+    "nosepass": [],
+    "numel": [],
+    "nuzleaf": [],
+    "octillery": [
+     "leafgreen"
+    ],
+    "oddish": [
+     "firered"
+    ],
+    "pelipper": [],
+    "pineco": [],
+    "pinsir": [
+     "leafgreen"
+    ],
+    "plusle": [],
+    "poochyena": [],
+    "psyduck": [
+     "firered"
+    ],
+    "quagsire": [
+     "firered"
+    ],
+    "quilava": [],
+    "qwilfish": [
+     "firered"
+    ],
+    "ralts": [],
+    "rayquaza": [],
+    "regice": [],
+    "regirock": [],
+    "registeel": [],
+    "relicanth": [],
+    "remoraid": [
+     "leafgreen"
+    ],
+    "roselia": [],
+    "sableye": [],
+    "salamence": [],
+    "sandshrew": [
+     "leafgreen"
+    ],
+    "sandslash": [
+     "leafgreen"
+    ],
+    "sceptile": [],
+    "scizor": [
+     "firered"
+    ],
+    "scyther": [
+     "firered"
+    ],
+    "sealeo": [],
+    "seedot": [],
+    "seviper": [],
+    "sharpedo": [],
+    "shedinja": [],
+    "shelgon": [],
+    "shellder": [
+     "firered"
+    ],
+    "shiftry": [],
+    "shroomish": [],
+    "shuckle": [],
+    "shuppet": [],
+    "silcoon": [],
+    "skarmory": [
+     "firered"
+    ],
+    "skitty": [],
+    "slaking": [],
+    "slakoth": [],
+    "slowbro": [
+     "leafgreen"
+    ],
+    "slowking": [
+     "leafgreen"
+    ],
+    "slowpoke": [
+     "leafgreen"
+    ],
+    "smeargle": [],
+    "sneasel": [
+     "leafgreen"
+    ],
+    "snorunt": [],
+    "snubbull": [],
+    "solrock": [],
+    "spheal": [],
+    "spinda": [],
+    "spoink": [],
+    "stantler": [],
+    "starmie": [
+     "leafgreen"
+    ],
+    "staryu": [
+     "leafgreen"
+    ],
+    "sudowoodo": [],
+    "sunflora": [],
+    "sunkern": [],
+    "surskit": [],
+    "swablu": [],
+    "swalot": [],
+    "swampert": [],
+    "swellow": [],
+    "taillow": [],
+    "teddiursa": [],
+    "torchic": [],
+    "torkoal": [],
+    "totodile": [],
+    "trapinch": [],
+    "treecko": [],
+    "tropius": [],
+    "typhlosion": [],
+    "umbreon": [],
+    "ursaring": [],
+    "vibrava": [],
+    "victreebel": [
+     "leafgreen"
+    ],
+    "vigoroth": [],
+    "vileplume": [
+     "firered"
+    ],
+    "volbeat": [],
+    "vulpix": [
+     "leafgreen"
+    ],
+    "wailmer": [],
+    "wailord": [],
+    "walrein": [],
+    "weepinbell": [
+     "leafgreen"
+    ],
+    "whiscash": [],
+    "whismur": [],
+    "wingull": [],
+    "wooper": [
+     "firered"
+    ],
+    "wurmple": [],
+    "zangoose": [],
+    "zigzagoon": []
+   }
+  },
+  "dp": {
+   "versions": [
+    "diamond",
+    "pearl"
+   ],
+   "avail": {
+    "aggron": [
+     "diamond"
+    ],
+    "aron": [
+     "diamond"
+    ],
+    "articuno": [],
+    "bagon": [
+     "pearl"
+    ],
+    "bastiodon": [
+     "pearl"
+    ],
+    "bayleef": [],
+    "blastoise": [],
+    "blaziken": [],
+    "bulbasaur": [],
+    "celebi": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chikorita": [],
+    "combusken": [],
+    "cranidos": [
+     "diamond"
+    ],
+    "croconaw": [],
+    "cyndaquil": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dewgong": [
+     "diamond"
+    ],
+    "dialga": [
+     "diamond"
+    ],
+    "entei": [],
+    "feraligatr": [],
+    "giratina-origin": [],
+    "glameow": [
+     "pearl"
+    ],
+    "groudon": [],
+    "grovyle": [],
+    "ho-oh": [],
+    "honchkrow": [
+     "diamond"
+    ],
+    "houndoom": [
+     "pearl"
+    ],
+    "houndour": [
+     "pearl"
+    ],
+    "ivysaur": [],
+    "jirachi": [],
+    "kecleon": [
+     "diamond"
+    ],
+    "kyogre": [],
+    "lairon": [
+     "diamond"
+    ],
+    "larvitar": [
+     "diamond"
+    ],
+    "latias": [],
+    "latios": [],
+    "lugia": [],
+    "marshtomp": [],
+    "meganium": [],
+    "mew": [],
+    "mewtwo": [],
+    "mightyena": [
+     "diamond"
+    ],
+    "misdreavus": [
+     "pearl"
+    ],
+    "mismagius": [
+     "pearl"
+    ],
+    "moltres": [],
+    "mudkip": [],
+    "murkrow": [
+     "diamond"
+    ],
+    "palkia": [
+     "pearl"
+    ],
+    "pinsir": [
+     "pearl"
+    ],
+    "poochyena": [
+     "diamond"
+    ],
+    "pupitar": [
+     "diamond"
+    ],
+    "purugly": [
+     "pearl"
+    ],
+    "quilava": [],
+    "raikou": [],
+    "rampardos": [
+     "diamond"
+    ],
+    "regice": [],
+    "regirock": [],
+    "registeel": [],
+    "rotom-fan": [],
+    "rotom-frost": [],
+    "rotom-heat": [],
+    "rotom-mow": [],
+    "rotom-wash": [],
+    "salamence": [
+     "pearl"
+    ],
+    "sceptile": [],
+    "scizor": [
+     "diamond"
+    ],
+    "scyther": [
+     "diamond"
+    ],
+    "sealeo": [
+     "pearl"
+    ],
+    "seel": [
+     "diamond"
+    ],
+    "shaymin-sky": [],
+    "shelgon": [
+     "pearl"
+    ],
+    "shieldon": [
+     "pearl"
+    ],
+    "skuntank": [
+     "diamond"
+    ],
+    "slowbro": [
+     "pearl"
+    ],
+    "slowking": [
+     "pearl"
+    ],
+    "slowpoke": [
+     "pearl"
+    ],
+    "spheal": [
+     "pearl"
+    ],
+    "squirtle": [],
+    "stantler": [
+     "pearl"
+    ],
+    "stunky": [
+     "diamond"
+    ],
+    "suicune": [],
+    "swampert": [],
+    "tangela": [],
+    "tangrowth": [],
+    "torchic": [],
+    "totodile": [],
+    "treecko": [],
+    "tropius": [],
+    "typhlosion": [],
+    "tyranitar": [
+     "diamond"
+    ],
+    "venusaur": [],
+    "walrein": [
+     "pearl"
+    ],
+    "wartortle": [],
+    "zapdos": []
+   }
+  },
+  "platinum": {
+   "versions": [
+    "platinum"
+   ],
+   "avail": {
+    "bayleef": [],
+    "blastoise": [],
+    "blaziken": [],
+    "bulbasaur": [],
+    "celebi": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chikorita": [],
+    "clamperl": [],
+    "combusken": [],
+    "croconaw": [],
+    "cyndaquil": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "entei": [],
+    "feraligatr": [],
+    "flygon": [],
+    "glameow": [],
+    "gorebyss": [],
+    "groudon": [],
+    "grovyle": [],
+    "ho-oh": [],
+    "honchkrow": [],
+    "huntail": [],
+    "ivysaur": [],
+    "jirachi": [],
+    "kyogre": [],
+    "latias": [],
+    "latios": [],
+    "lugia": [],
+    "marshtomp": [],
+    "meganium": [],
+    "mew": [],
+    "mewtwo": [],
+    "misdreavus": [],
+    "mismagius": [],
+    "mudkip": [],
+    "murkrow": [],
+    "palkia": [],
+    "pinsir": [],
+    "purugly": [],
+    "quilava": [],
+    "raikou": [],
+    "sceptile": [],
+    "skuntank": [],
+    "slowbro": [],
+    "slowking": [],
+    "slowpoke": [],
+    "squirtle": [],
+    "stunky": [],
+    "suicune": [],
+    "swampert": [],
+    "torchic": [],
+    "totodile": [],
+    "trapinch": [],
+    "treecko": [],
+    "typhlosion": [],
+    "venusaur": [],
+    "vibrava": [],
+    "wartortle": []
+   }
+  },
+  "hgss": {
+   "versions": [
+    "heartgold",
+    "soulsilver"
+   ],
+   "avail": {
+    "anorith": [
+     "heartgold"
+    ],
+    "arcanine": [
+     "heartgold"
+    ],
+    "arceus": [],
+    "ariados": [
+     "heartgold"
+    ],
+    "armaldo": [
+     "heartgold"
+    ],
+    "azelf": [],
+    "baltoy": [
+     "heartgold"
+    ],
+    "bastiodon": [],
+    "celebi": [],
+    "chimchar": [],
+    "claydol": [
+     "heartgold"
+    ],
+    "cradily": [
+     "soulsilver"
+    ],
+    "cranidos": [],
+    "cresselia": [],
+    "darkrai": [],
+    "delibird": [
+     "soulsilver"
+    ],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "donphan": [
+     "heartgold"
+    ],
+    "drifblim": [],
+    "drifloon": [],
+    "empoleon": [],
+    "glaceon": [],
+    "glameow": [],
+    "gligar": [
+     "heartgold"
+    ],
+    "gliscor": [
+     "heartgold"
+    ],
+    "grotle": [],
+    "groudon": [
+     "soulsilver"
+    ],
+    "growlithe": [
+     "heartgold"
+    ],
+    "gulpin": [
+     "soulsilver"
+    ],
+    "heatran": [],
+    "infernape": [],
+    "jirachi": [],
+    "kabuto": [
+     "soulsilver"
+    ],
+    "kabutops": [
+     "soulsilver"
+    ],
+    "kyogre": [
+     "heartgold"
+    ],
+    "leafeon": [],
+    "ledian": [
+     "soulsilver"
+    ],
+    "ledyba": [
+     "soulsilver"
+    ],
+    "lileep": [
+     "soulsilver"
+    ],
+    "magnezone": [],
+    "manaphy": [],
+    "mankey": [
+     "heartgold"
+    ],
+    "mantine": [
+     "heartgold"
+    ],
+    "mantyke": [
+     "heartgold"
+    ],
+    "mawile": [
+     "soulsilver"
+    ],
+    "meowth": [
+     "soulsilver"
+    ],
+    "mesprit": [],
+    "mew": [],
+    "monferno": [],
+    "ninetales": [
+     "soulsilver"
+    ],
+    "omanyte": [
+     "heartgold"
+    ],
+    "omastar": [
+     "heartgold"
+    ],
+    "persian": [
+     "soulsilver"
+    ],
+    "phanpy": [
+     "heartgold"
+    ],
+    "phione": [],
+    "piplup": [],
+    "primeape": [
+     "heartgold"
+    ],
+    "prinplup": [],
+    "probopass": [],
+    "purugly": [],
+    "rampardos": [],
+    "regice": [],
+    "regigigas": [],
+    "regirock": [],
+    "registeel": [],
+    "rotom": [],
+    "rotom-fan": [],
+    "rotom-frost": [],
+    "rotom-heat": [],
+    "rotom-mow": [],
+    "rotom-wash": [],
+    "sableye": [
+     "heartgold"
+    ],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shieldon": [],
+    "skarmory": [
+     "soulsilver"
+    ],
+    "skuntank": [],
+    "spinarak": [
+     "heartgold"
+    ],
+    "stunky": [],
+    "swalot": [
+     "soulsilver"
+    ],
+    "teddiursa": [
+     "soulsilver"
+    ],
+    "torterra": [],
+    "turtwig": [],
+    "ursaring": [
+     "soulsilver"
+    ],
+    "uxie": [],
+    "vulpix": [
+     "soulsilver"
+    ]
+   }
+  },
+  "bw": {
+   "versions": [
+    "black",
+    "white"
+   ],
+   "avail": {
+    "abomasnow": [],
+    "abra": [
+     "white"
+    ],
+    "aggron": [
+     "white"
+    ],
+    "aipom": [],
+    "alakazam": [
+     "white"
+    ],
+    "ambipom": [],
+    "ampharos": [
+     "white"
+    ],
+    "arbok": [],
+    "arcanine": [],
+    "arceus": [],
+    "aron": [
+     "white"
+    ],
+    "articuno": [],
+    "azelf": [],
+    "azumarill": [
+     "white"
+    ],
+    "azurill": [
+     "white"
+    ],
+    "bagon": [
+     "white"
+    ],
+    "bayleef": [],
+    "beautifly": [
+     "white"
+    ],
+    "beedrill": [
+     "black"
+    ],
+    "bellossom": [
+     "white"
+    ],
+    "bellsprout": [
+     "white"
+    ],
+    "blastoise": [],
+    "blaziken": [],
+    "blissey": [
+     "white"
+    ],
+    "bonsly": [],
+    "braviary": [
+     "white"
+    ],
+    "breloom": [
+     "black"
+    ],
+    "budew": [
+     "white"
+    ],
+    "bulbasaur": [],
+    "buneary": [],
+    "burmy": [],
+    "butterfree": [
+     "white"
+    ],
+    "cacnea": [],
+    "cacturne": [],
+    "camerupt": [],
+    "carnivine": [],
+    "cascoon": [
+     "white"
+    ],
+    "castform": [],
+    "castform-rainy": [],
+    "castform-snowy": [],
+    "castform-sunny": [],
+    "caterpie": [
+     "white"
+    ],
+    "celebi": [],
+    "chansey": [
+     "white"
+    ],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chatot": [],
+    "chikorita": [],
+    "chimchar": [],
+    "combusken": [],
+    "corphish": [
+     "white"
+    ],
+    "cottonee": [
+     "black"
+    ],
+    "crawdaunt": [
+     "white"
+    ],
+    "cresselia": [],
+    "croconaw": [],
+    "cyndaquil": [],
+    "darkrai": [],
+    "delcatty": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dialga": [],
+    "diglett": [],
+    "donphan": [],
+    "drapion": [],
+    "drowzee": [],
+    "dugtrio": [],
+    "duosion": [
+     "white"
+    ],
+    "dusclops": [],
+    "dusknoir": [],
+    "duskull": [],
+    "dustox": [
+     "white"
+    ],
+    "eevee": [],
+    "ekans": [],
+    "electabuzz": [
+     "white"
+    ],
+    "electivire": [
+     "white"
+    ],
+    "electrike": [],
+    "electrode": [],
+    "elekid": [
+     "white"
+    ],
+    "empoleon": [],
+    "entei": [],
+    "espeon": [],
+    "exploud": [
+     "white"
+    ],
+    "feraligatr": [],
+    "flaaffy": [
+     "white"
+    ],
+    "flareon": [],
+    "flygon": [
+     "white"
+    ],
+    "froslass": [],
+    "gabite": [],
+    "gallade": [
+     "white"
+    ],
+    "garchomp": [],
+    "gardevoir": [
+     "white"
+    ],
+    "gastly": [
+     "white"
+    ],
+    "gastrodon": [],
+    "genesect": [],
+    "gengar": [
+     "white"
+    ],
+    "gible": [],
+    "girafarig": [],
+    "giratina-altered": [],
+    "giratina-origin": [],
+    "glaceon": [],
+    "glalie": [],
+    "glameow": [],
+    "gloom": [
+     "white"
+    ],
+    "gothita": [
+     "black"
+    ],
+    "gothitelle": [
+     "black"
+    ],
+    "gothorita": [
+     "black"
+    ],
+    "granbull": [],
+    "grimer": [],
+    "grotle": [],
+    "groudon": [],
+    "grovyle": [],
+    "growlithe": [],
+    "grumpig": [],
+    "gulpin": [],
+    "happiny": [
+     "white"
+    ],
+    "hariyama": [],
+    "haunter": [
+     "white"
+    ],
+    "heatran": [],
+    "ho-oh": [],
+    "honchkrow": [
+     "black"
+    ],
+    "hoppip": [
+     "white"
+    ],
+    "houndoom": [
+     "black"
+    ],
+    "houndour": [
+     "black"
+    ],
+    "hypno": [],
+    "infernape": [],
+    "ivysaur": [],
+    "jirachi": [],
+    "jolteon": [],
+    "jumpluff": [
+     "white"
+    ],
+    "kadabra": [
+     "white"
+    ],
+    "kakuna": [
+     "black"
+    ],
+    "kecleon": [],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kirlia": [
+     "white"
+    ],
+    "koffing": [],
+    "kyogre": [],
+    "lairon": [
+     "white"
+    ],
+    "latias": [],
+    "latios": [],
+    "leafeon": [],
+    "lilligant": [
+     "white"
+    ],
+    "linoone": [],
+    "lombre": [
+     "white"
+    ],
+    "lopunny": [],
+    "lotad": [
+     "white"
+    ],
+    "loudred": [
+     "white"
+    ],
+    "ludicolo": [
+     "white"
+    ],
+    "lugia": [],
+    "luxio": [
+     "white"
+    ],
+    "luxray": [
+     "white"
+    ],
+    "machamp": [
+     "white"
+    ],
+    "machoke": [
+     "white"
+    ],
+    "machop": [
+     "white"
+    ],
+    "magby": [
+     "white"
+    ],
+    "magcargo": [],
+    "magmar": [
+     "white"
+    ],
+    "magmortar": [
+     "white"
+    ],
+    "magnemite": [
+     "white"
+    ],
+    "magneton": [
+     "white"
+    ],
+    "magnezone": [
+     "white"
+    ],
+    "makuhita": [],
+    "manaphy": [],
+    "mandibuzz": [
+     "black"
+    ],
+    "manectric": [],
+    "mareep": [
+     "white"
+    ],
+    "marill": [
+     "white"
+    ],
+    "marshtomp": [],
+    "masquerain": [
+     "white"
+    ],
+    "medicham": [],
+    "meditite": [],
+    "meganium": [],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "meowth": [],
+    "mesprit": [],
+    "metapod": [
+     "white"
+    ],
+    "mew": [],
+    "mewtwo": [],
+    "mightyena": [
+     "white"
+    ],
+    "miltank": [],
+    "mime-jr": [],
+    "minun": [
+     "white"
+    ],
+    "misdreavus": [
+     "white"
+    ],
+    "mismagius": [
+     "white"
+    ],
+    "moltres": [],
+    "monferno": [],
+    "mothim": [],
+    "mr-mime": [],
+    "mudkip": [],
+    "muk": [],
+    "murkrow": [
+     "black"
+    ],
+    "natu": [],
+    "nidoking": [
+     "white"
+    ],
+    "nidoqueen": [
+     "white"
+    ],
+    "nidoran-f": [
+     "white"
+    ],
+    "nidoran-m": [
+     "white"
+    ],
+    "nidorina": [
+     "white"
+    ],
+    "nidorino": [
+     "white"
+    ],
+    "nincada": [],
+    "ninjask": [],
+    "nosepass": [],
+    "numel": [],
+    "nuzleaf": [
+     "white"
+    ],
+    "oddish": [
+     "white"
+    ],
+    "pachirisu": [],
+    "palkia": [],
+    "paras": [
+     "white"
+    ],
+    "parasect": [
+     "white"
+    ],
+    "persian": [],
+    "petilil": [
+     "white"
+    ],
+    "phanpy": [],
+    "phione": [],
+    "pichu": [],
+    "pidgeot": [
+     "white"
+    ],
+    "pidgeotto": [
+     "white"
+    ],
+    "pidgey": [
+     "white"
+    ],
+    "pikachu": [],
+    "piplup": [],
+    "plusle": [
+     "black"
+    ],
+    "poochyena": [
+     "white"
+    ],
+    "porygon": [
+     "white"
+    ],
+    "porygon-z": [
+     "white"
+    ],
+    "porygon2": [
+     "white"
+    ],
+    "prinplup": [],
+    "probopass": [],
+    "purugly": [],
+    "quagsire": [
+     "white"
+    ],
+    "quilava": [],
+    "raichu": [],
+    "raikou": [],
+    "ralts": [
+     "white"
+    ],
+    "rayquaza": [],
+    "regice": [],
+    "regigigas": [],
+    "regirock": [],
+    "registeel": [],
+    "reshiram": [
+     "black"
+    ],
+    "reuniclus": [
+     "white"
+    ],
+    "rhydon": [
+     "white"
+    ],
+    "rhyhorn": [
+     "white"
+    ],
+    "rhyperior": [
+     "white"
+    ],
+    "roselia": [
+     "white"
+    ],
+    "roserade": [
+     "white"
+    ],
+    "rufflet": [
+     "white"
+    ],
+    "salamence": [
+     "white"
+    ],
+    "sceptile": [],
+    "scizor": [],
+    "scyther": [],
+    "seedot": [
+     "white"
+    ],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shedinja": [],
+    "shelgon": [
+     "white"
+    ],
+    "shellos": [],
+    "shiftry": [
+     "white"
+    ],
+    "shinx": [
+     "white"
+    ],
+    "shroomish": [
+     "black"
+    ],
+    "silcoon": [
+     "white"
+    ],
+    "skarmory": [],
+    "skiploom": [
+     "white"
+    ],
+    "skitty": [],
+    "skorupi": [],
+    "skuntank": [],
+    "slaking": [
+     "white"
+    ],
+    "slakoth": [
+     "white"
+    ],
+    "slugma": [],
+    "snorunt": [],
+    "snover": [],
+    "snubbull": [],
+    "solosis": [
+     "white"
+    ],
+    "spinda": [],
+    "spiritomb": [],
+    "spoink": [],
+    "squirtle": [],
+    "staraptor": [
+     "white"
+    ],
+    "staravia": [
+     "white"
+    ],
+    "starly": [
+     "white"
+    ],
+    "stunky": [],
+    "sudowoodo": [],
+    "suicune": [],
+    "surskit": [
+     "white"
+    ],
+    "swalot": [],
+    "swampert": [],
+    "tauros": [],
+    "teddiursa": [],
+    "tentacool": [],
+    "tentacruel": [],
+    "thundurus-incarnate": [
+     "white"
+    ],
+    "togekiss": [
+     "white"
+    ],
+    "togepi": [
+     "white"
+    ],
+    "togetic": [
+     "white"
+    ],
+    "torchic": [],
+    "torkoal": [],
+    "tornadus-incarnate": [
+     "black"
+    ],
+    "torterra": [],
+    "totodile": [],
+    "trapinch": [
+     "white"
+    ],
+    "treecko": [],
+    "turtwig": [],
+    "typhlosion": [],
+    "umbreon": [],
+    "unown": [],
+    "ursaring": [],
+    "uxie": [],
+    "vaporeon": [],
+    "venusaur": [],
+    "vibrava": [
+     "white"
+    ],
+    "victreebel": [
+     "white"
+    ],
+    "vigoroth": [
+     "white"
+    ],
+    "vileplume": [
+     "white"
+    ],
+    "voltorb": [],
+    "vullaby": [
+     "black"
+    ],
+    "wartortle": [],
+    "weedle": [
+     "black"
+    ],
+    "weepinbell": [
+     "white"
+    ],
+    "weezing": [],
+    "whimsicott": [
+     "black"
+    ],
+    "whismur": [
+     "white"
+    ],
+    "wooper": [
+     "white"
+    ],
+    "wormadam-plant": [],
+    "wormadam-sandy": [],
+    "wormadam-trash": [],
+    "wurmple": [
+     "white"
+    ],
+    "xatu": [],
+    "zapdos": [],
+    "zekrom": [
+     "white"
+    ],
+    "zigzagoon": []
+   }
+  },
+  "b2w2": {
+   "versions": [
+    "black-2",
+    "white-2"
+   ],
+   "avail": {
+    "abomasnow": [],
+    "arbok": [],
+    "arceus": [],
+    "articuno": [],
+    "bayleef": [],
+    "beautifly": [],
+    "bellossom": [],
+    "bellsprout": [],
+    "blastoise": [],
+    "blaziken": [],
+    "braviary": [
+     "white-2"
+    ],
+    "bulbasaur": [],
+    "buneary": [
+     "black-2"
+    ],
+    "burmy": [],
+    "camerupt": [
+     "white-2"
+    ],
+    "cascoon": [],
+    "celebi": [],
+    "charizard": [],
+    "charmander": [],
+    "charmeleon": [],
+    "cherrim": [],
+    "cherubi": [],
+    "chikorita": [],
+    "chimchar": [],
+    "chimecho": [],
+    "chingling": [],
+    "combusken": [],
+    "croconaw": [],
+    "cubone": [],
+    "cyndaquil": [],
+    "darkrai": [],
+    "delcatty": [
+     "white-2"
+    ],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dialga": [],
+    "diglett": [],
+    "dugtrio": [],
+    "duosion": [
+     "white-2"
+    ],
+    "dusclops": [],
+    "dusknoir": [],
+    "duskull": [],
+    "dustox": [],
+    "ekans": [],
+    "electabuzz": [
+     "white-2"
+    ],
+    "electivire": [
+     "white-2"
+    ],
+    "electrode": [],
+    "elekid": [
+     "white-2"
+    ],
+    "empoleon": [],
+    "entei": [],
+    "exeggcute": [],
+    "exeggutor": [],
+    "exploud": [],
+    "feraligatr": [],
+    "froslass": [],
+    "gabite": [
+     "black-2"
+    ],
+    "garchomp": [
+     "black-2"
+    ],
+    "gastly": [],
+    "genesect": [],
+    "gengar": [],
+    "geodude": [],
+    "gible": [
+     "black-2"
+    ],
+    "giratina-altered": [],
+    "giratina-origin": [],
+    "glalie": [],
+    "glameow": [
+     "white-2"
+    ],
+    "gloom": [],
+    "golem": [],
+    "gothita": [
+     "black-2"
+    ],
+    "gothitelle": [
+     "black-2"
+    ],
+    "gothorita": [
+     "black-2"
+    ],
+    "graveler": [],
+    "grotle": [],
+    "groudon": [],
+    "grovyle": [],
+    "grumpig": [
+     "black-2"
+    ],
+    "haunter": [],
+    "hitmonchan": [],
+    "hitmonlee": [],
+    "hitmontop": [],
+    "ho-oh": [],
+    "houndoom": [],
+    "houndour": [],
+    "infernape": [],
+    "ivysaur": [],
+    "jirachi": [],
+    "jynx": [],
+    "kangaskhan": [],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kricketot": [],
+    "kricketune": [],
+    "kyogre": [],
+    "kyurem-black": [
+     "black-2"
+    ],
+    "kyurem-white": [
+     "white-2"
+    ],
+    "landorus-incarnate": [],
+    "landorus-therian": [],
+    "latias": [
+     "white-2"
+    ],
+    "latios": [
+     "black-2"
+    ],
+    "linoone": [],
+    "lopunny": [
+     "black-2"
+    ],
+    "loudred": [],
+    "lugia": [],
+    "luxio": [],
+    "luxray": [],
+    "machamp": [],
+    "machoke": [],
+    "machop": [],
+    "magby": [
+     "black-2"
+    ],
+    "magcargo": [],
+    "magmar": [
+     "black-2"
+    ],
+    "magmortar": [
+     "black-2"
+    ],
+    "manaphy": [],
+    "mandibuzz": [
+     "black-2"
+    ],
+    "marowak": [],
+    "marshtomp": [],
+    "meganium": [],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "mew": [],
+    "mewtwo": [],
+    "mightyena": [],
+    "miltank": [],
+    "misdreavus": [],
+    "mismagius": [],
+    "moltres": [],
+    "monferno": [],
+    "mothim": [],
+    "mudkip": [],
+    "nincada": [],
+    "ninjask": [],
+    "numel": [
+     "white-2"
+    ],
+    "oddish": [],
+    "palkia": [],
+    "paras": [],
+    "parasect": [],
+    "phione": [],
+    "pichu": [],
+    "pidgeot": [],
+    "pidgeotto": [],
+    "pidgey": [],
+    "pikachu": [],
+    "piplup": [],
+    "ponyta": [],
+    "poochyena": [],
+    "porygon": [],
+    "porygon-z": [],
+    "porygon2": [],
+    "prinplup": [],
+    "purugly": [
+     "white-2"
+    ],
+    "quilava": [],
+    "raichu": [],
+    "raikou": [],
+    "rapidash": [],
+    "rayquaza": [],
+    "regice": [
+     "white-2"
+    ],
+    "registeel": [
+     "black-2"
+    ],
+    "reshiram": [
+     "white-2"
+    ],
+    "reuniclus": [
+     "white-2"
+    ],
+    "rufflet": [
+     "white-2"
+    ],
+    "sceptile": [],
+    "scizor": [],
+    "scyther": [],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shedinja": [],
+    "shinx": [],
+    "silcoon": [],
+    "skitty": [
+     "white-2"
+    ],
+    "skuntank": [
+     "black-2"
+    ],
+    "slugma": [],
+    "smeargle": [],
+    "smoochum": [],
+    "snorunt": [],
+    "snover": [],
+    "solosis": [
+     "white-2"
+    ],
+    "spoink": [
+     "black-2"
+    ],
+    "squirtle": [],
+    "stantler": [],
+    "staraptor": [],
+    "staravia": [],
+    "starly": [],
+    "stunky": [
+     "black-2"
+    ],
+    "suicune": [],
+    "swampert": [],
+    "tauros": [],
+    "tentacool": [],
+    "tentacruel": [],
+    "thundurus-incarnate": [],
+    "thundurus-therian": [],
+    "torchic": [],
+    "torkoal": [],
+    "tornadus-incarnate": [],
+    "tornadus-therian": [],
+    "torterra": [],
+    "totodile": [],
+    "treecko": [],
+    "turtwig": [],
+    "typhlosion": [],
+    "tyrogue": [],
+    "unown": [],
+    "venusaur": [],
+    "victini": [],
+    "victreebel": [],
+    "vileplume": [],
+    "voltorb": [],
+    "vullaby": [
+     "black-2"
+    ],
+    "wartortle": [],
+    "weepinbell": [],
+    "whismur": [],
+    "wormadam-plant": [],
+    "wormadam-sandy": [],
+    "wormadam-trash": [],
+    "wurmple": [],
+    "zapdos": [],
+    "zekrom": [
+     "black-2"
+    ],
+    "zigzagoon": []
+   }
+  },
+  "xy": {
+   "versions": [
+    "x",
+    "y"
+   ],
+   "avail": {
+    "aggron": [
+     "x"
+    ],
+    "aggron-mega": [
+     "x"
+    ],
+    "anorith": [
+     "x"
+    ],
+    "arceus": [],
+    "armaldo": [
+     "x"
+    ],
+    "aromatisse": [
+     "y"
+    ],
+    "aron": [
+     "x"
+    ],
+    "azelf": [],
+    "baltoy": [],
+    "bayleef": [],
+    "beheeyem": [],
+    "blaziken": [],
+    "blaziken-mega": [],
+    "bouffalant": [],
+    "buneary": [],
+    "castform": [],
+    "castform-rainy": [],
+    "castform-snowy": [],
+    "castform-sunny": [],
+    "celebi": [],
+    "charizard-mega-x": [
+     "x"
+    ],
+    "charizard-mega-y": [
+     "y"
+    ],
+    "cherrim": [],
+    "cherubi": [],
+    "chikorita": [],
+    "chimchar": [],
+    "clauncher": [
+     "x"
+    ],
+    "clawitzer": [
+     "x"
+    ],
+    "claydol": [],
+    "cloyster": [
+     "y"
+    ],
+    "cobalion": [],
+    "cofagrigus": [],
+    "combusken": [],
+    "cottonee": [],
+    "cradily": [
+     "x"
+    ],
+    "cresselia": [],
+    "croconaw": [],
+    "cyndaquil": [],
+    "darkrai": [],
+    "darmanitan-standard": [],
+    "darmanitan-zen": [],
+    "darumaka": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dewott": [],
+    "dialga": [],
+    "dragalge": [
+     "y"
+    ],
+    "eelektrik": [],
+    "eelektross": [],
+    "electrike": [
+     "y"
+    ],
+    "elgyem": [],
+    "emboar": [],
+    "empoleon": [],
+    "entei": [],
+    "feebas": [],
+    "feraligatr": [],
+    "finneon": [],
+    "frillish-male": [],
+    "genesect": [],
+    "giratina-altered": [],
+    "giratina-origin": [],
+    "glameow": [],
+    "grotle": [],
+    "groudon": [],
+    "grovyle": [],
+    "heatran": [],
+    "heracross": [
+     "y"
+    ],
+    "heracross-mega": [
+     "y"
+    ],
+    "ho-oh": [],
+    "houndoom": [
+     "x"
+    ],
+    "houndoom-mega": [
+     "x"
+    ],
+    "houndour": [
+     "x"
+    ],
+    "infernape": [],
+    "jellicent-male": [],
+    "jirachi": [],
+    "kabuto": [
+     "y"
+    ],
+    "kabutops": [
+     "y"
+    ],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "koffing": [],
+    "kricketot": [],
+    "kricketune": [],
+    "kyogre": [],
+    "kyurem": [],
+    "kyurem-black": [],
+    "kyurem-white": [],
+    "lairon": [
+     "x"
+    ],
+    "landorus-incarnate": [],
+    "landorus-therian": [],
+    "larvitar": [
+     "y"
+    ],
+    "latias": [],
+    "latias-mega": [],
+    "latios": [],
+    "latios-mega": [],
+    "liepard": [
+     "y"
+    ],
+    "lileep": [
+     "x"
+    ],
+    "lopunny": [],
+    "lugia": [],
+    "lumineon": [],
+    "manaphy": [],
+    "manectric": [
+     "y"
+    ],
+    "manectric-mega": [
+     "y"
+    ],
+    "marshtomp": [],
+    "meganium": [],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "meowth": [],
+    "mesprit": [],
+    "mew": [],
+    "mewtwo-mega-x": [
+     "x"
+    ],
+    "mewtwo-mega-y": [
+     "y"
+    ],
+    "mightyena": [
+     "x"
+    ],
+    "milotic": [],
+    "misdreavus": [],
+    "mismagius": [],
+    "monferno": [],
+    "mudkip": [],
+    "omanyte": [
+     "y"
+    ],
+    "omastar": [
+     "y"
+    ],
+    "oshawott": [],
+    "palkia": [],
+    "persian": [],
+    "phione": [],
+    "pignite": [],
+    "pinsir": [
+     "x"
+    ],
+    "pinsir-mega": [
+     "x"
+    ],
+    "piplup": [],
+    "poochyena": [
+     "x"
+    ],
+    "porygon": [],
+    "porygon-z": [],
+    "porygon2": [],
+    "prinplup": [],
+    "pupitar": [
+     "y"
+    ],
+    "purrloin": [
+     "y"
+    ],
+    "purugly": [],
+    "quilava": [],
+    "raikou": [],
+    "raticate": [],
+    "rattata": [],
+    "rayquaza": [],
+    "regice": [],
+    "regigigas": [],
+    "regirock": [],
+    "registeel": [],
+    "reshiram": [],
+    "samurott": [],
+    "sawk": [
+     "x"
+    ],
+    "sceptile": [],
+    "serperior": [],
+    "servine": [],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shellder": [
+     "y"
+    ],
+    "skrelp": [
+     "y"
+    ],
+    "slaking": [],
+    "slakoth": [],
+    "slurpuff": [
+     "x"
+    ],
+    "snivy": [],
+    "spritzee": [
+     "y"
+    ],
+    "stantler": [],
+    "starmie": [
+     "x"
+    ],
+    "staryu": [
+     "x"
+    ],
+    "suicune": [],
+    "swampert": [],
+    "swirlix": [
+     "x"
+    ],
+    "tepig": [],
+    "terrakion": [],
+    "throh": [
+     "y"
+    ],
+    "thundurus-incarnate": [],
+    "thundurus-therian": [],
+    "torchic": [],
+    "tornadus-incarnate": [],
+    "tornadus-therian": [],
+    "torterra": [],
+    "totodile": [],
+    "treecko": [],
+    "turtwig": [],
+    "tynamo": [],
+    "typhlosion": [],
+    "tyranitar": [
+     "y"
+    ],
+    "tyranitar-mega": [
+     "y"
+    ],
+    "unown": [],
+    "uxie": [],
+    "victini": [],
+    "vigoroth": [],
+    "virizion": [],
+    "weezing": [],
+    "whimsicott": [],
+    "xerneas": [
+     "x"
+    ],
+    "yamask": [],
+    "yveltal": [
+     "y"
+    ],
+    "zekrom": []
+   }
+  },
+  "oras": {
+   "versions": [
+    "omega-ruby",
+    "alpha-sapphire"
+   ],
+   "avail": {
+    "abomasnow": [],
+    "abomasnow-mega": [],
+    "accelgor": [],
+    "aegislash-blade": [],
+    "aegislash-shield": [],
+    "amaura": [],
+    "amoonguss": [],
+    "ampharos": [],
+    "ampharos-mega": [],
+    "arbok": [],
+    "arceus": [],
+    "archen": [
+     "omega-ruby"
+    ],
+    "archeops": [
+     "omega-ruby"
+    ],
+    "aromatisse": [],
+    "articuno": [],
+    "aurorus": [],
+    "avalugg": [],
+    "basculin-blue-striped": [],
+    "basculin-red-striped": [],
+    "bastiodon": [
+     "omega-ruby"
+    ],
+    "bellsprout": [],
+    "bergmite": [],
+    "bibarel": [],
+    "bidoof": [],
+    "bisharp": [],
+    "blastoise": [],
+    "blastoise-mega": [],
+    "bonsly": [],
+    "braixen": [],
+    "buizel": [],
+    "bulbasaur": [],
+    "bunnelby": [],
+    "burmy": [],
+    "butterfree": [],
+    "carbink": [],
+    "carnivine": [],
+    "carracosta": [
+     "alpha-sapphire"
+    ],
+    "caterpie": [],
+    "celebi": [],
+    "chandelure": [],
+    "charizard": [],
+    "charizard-mega-x": [],
+    "charizard-mega-y": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chesnaught": [],
+    "chespin": [],
+    "clauncher": [
+     "alpha-sapphire"
+    ],
+    "clawitzer": [
+     "alpha-sapphire"
+    ],
+    "cloyster": [],
+    "combee": [],
+    "cranidos": [
+     "alpha-sapphire"
+    ],
+    "croagunk": [],
+    "cryogonal": [],
+    "cubone": [],
+    "darkrai": [],
+    "dedenne": [],
+    "delphox": [],
+    "dialga": [
+     "alpha-sapphire"
+    ],
+    "diancie": [],
+    "diancie-mega": [],
+    "diggersby": [],
+    "doublade": [],
+    "dragalge": [
+     "omega-ruby"
+    ],
+    "dragonair": [],
+    "dragonite": [],
+    "dratini": [],
+    "ducklett": [],
+    "dunsparce": [],
+    "duosion": [],
+    "durant": [],
+    "ekans": [],
+    "emolga": [],
+    "escavalier": [],
+    "espurr": [],
+    "exeggcute": [],
+    "exeggutor": [],
+    "farfetchd": [],
+    "fearow": [],
+    "fennekin": [],
+    "ferroseed": [],
+    "ferrothorn": [],
+    "flaaffy": [],
+    "flabebe": [],
+    "fletchinder": [],
+    "fletchling": [],
+    "floatzel": [],
+    "floette": [],
+    "florges": [],
+    "foongus": [],
+    "froakie": [],
+    "frogadier": [],
+    "furfrou": [],
+    "furret": [],
+    "gastly": [],
+    "genesect": [],
+    "gengar": [],
+    "gengar-mega": [],
+    "gligar": [],
+    "gliscor": [],
+    "gogoat": [],
+    "golett": [],
+    "golurk": [],
+    "goodra": [],
+    "goomy": [],
+    "gourgeist-average": [],
+    "gourgeist-large": [],
+    "gourgeist-small": [],
+    "gourgeist-super": [],
+    "granbull": [],
+    "greninja": [],
+    "groudon": [
+     "omega-ruby"
+    ],
+    "groudon-primal": [
+     "omega-ruby"
+    ],
+    "haunter": [],
+    "hawlucha": [],
+    "heatmor": [],
+    "heliolisk": [],
+    "helioptile": [],
+    "hippopotas": [],
+    "hippowdon": [],
+    "ho-oh": [
+     "omega-ruby"
+    ],
+    "honedge": [],
+    "hoothoot": [],
+    "hoppip": [],
+    "houndoom": [],
+    "houndoom-mega": [],
+    "houndour": [],
+    "inkay": [],
+    "ivysaur": [],
+    "jirachi": [],
+    "jumpluff": [],
+    "jynx": [],
+    "kabuto": [
+     "omega-ruby"
+    ],
+    "kabutops": [
+     "omega-ruby"
+    ],
+    "kangaskhan": [],
+    "kangaskhan-mega": [],
+    "karrablast": [],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kyogre": [
+     "alpha-sapphire"
+    ],
+    "kyogre-primal": [
+     "alpha-sapphire"
+    ],
+    "lampent": [],
+    "lapras": [],
+    "larvitar": [],
+    "latias": [
+     "alpha-sapphire"
+    ],
+    "latias-mega": [
+     "alpha-sapphire"
+    ],
+    "latios": [
+     "omega-ruby"
+    ],
+    "latios-mega": [
+     "omega-ruby"
+    ],
+    "ledian": [],
+    "ledyba": [],
+    "lickilicky": [],
+    "lickitung": [],
+    "liepard": [],
+    "litleo": [],
+    "litwick": [],
+    "lombre": [
+     "alpha-sapphire"
+    ],
+    "lotad": [
+     "alpha-sapphire"
+    ],
+    "lucario": [],
+    "lucario-mega": [],
+    "ludicolo": [
+     "alpha-sapphire"
+    ],
+    "lugia": [
+     "alpha-sapphire"
+    ],
+    "lunatone": [
+     "alpha-sapphire"
+    ],
+    "malamar": [],
+    "mamoswine": [],
+    "manaphy": [],
+    "mareep": [],
+    "marowak": [],
+    "mawile": [
+     "omega-ruby"
+    ],
+    "mawile-mega": [
+     "omega-ruby"
+    ],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "meowstic-female": [],
+    "meowstic-male": [],
+    "metapod": [],
+    "mew": [],
+    "mewtwo": [],
+    "mewtwo-mega-x": [],
+    "mewtwo-mega-y": [],
+    "mienfoo": [],
+    "mienshao": [],
+    "miltank": [],
+    "mime-jr": [],
+    "moltres": [],
+    "mothim": [],
+    "mr-mime": [],
+    "munchlax": [],
+    "nidoking": [],
+    "nidoqueen": [],
+    "nidoran-f": [],
+    "nidoran-m": [],
+    "nidorina": [],
+    "nidorino": [],
+    "noctowl": [],
+    "noibat": [],
+    "noivern": [],
+    "nuzleaf": [
+     "omega-ruby"
+    ],
+    "omanyte": [
+     "alpha-sapphire"
+    ],
+    "omastar": [
+     "alpha-sapphire"
+    ],
+    "pachirisu": [],
+    "palkia": [
+     "omega-ruby"
+    ],
+    "pancham": [],
+    "pangoro": [],
+    "panpour": [],
+    "pansage": [],
+    "pansear": [],
+    "patrat": [],
+    "pawniard": [],
+    "phione": [],
+    "piloswine": [],
+    "politoed": [],
+    "poliwag": [],
+    "poliwhirl": [],
+    "poliwrath": [],
+    "pumpkaboo-average": [],
+    "pumpkaboo-large": [],
+    "pumpkaboo-small": [],
+    "pumpkaboo-super": [],
+    "pupitar": [],
+    "purrloin": [],
+    "pyroar-male": [],
+    "quagsire": [],
+    "quilladin": [],
+    "qwilfish": [],
+    "rampardos": [
+     "alpha-sapphire"
+    ],
+    "reshiram": [
+     "omega-ruby"
+    ],
+    "reuniclus": [],
+    "riolu": [],
+    "rotom": [],
+    "rotom-fan": [],
+    "rotom-frost": [],
+    "rotom-heat": [],
+    "rotom-mow": [],
+    "rotom-wash": [],
+    "sableye": [
+     "alpha-sapphire"
+    ],
+    "sableye-mega": [
+     "alpha-sapphire"
+    ],
+    "sawk": [
+     "alpha-sapphire"
+    ],
+    "scatterbug": [],
+    "scizor": [],
+    "scizor-mega": [],
+    "scolipede": [],
+    "scyther": [],
+    "seedot": [
+     "omega-ruby"
+    ],
+    "sentret": [],
+    "seviper": [
+     "alpha-sapphire"
+    ],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shellder": [],
+    "shelmet": [],
+    "shieldon": [
+     "omega-ruby"
+    ],
+    "shiftry": [
+     "omega-ruby"
+    ],
+    "shuckle": [],
+    "sigilyph": [],
+    "simipour": [],
+    "simisage": [],
+    "simisear": [],
+    "skiddo": [],
+    "skiploom": [],
+    "skrelp": [
+     "omega-ruby"
+    ],
+    "skuntank": [],
+    "sliggoo": [],
+    "slurpuff": [],
+    "smeargle": [],
+    "smoochum": [],
+    "sneasel": [],
+    "snorlax": [],
+    "snover": [],
+    "snubbull": [],
+    "solosis": [],
+    "solrock": [
+     "omega-ruby"
+    ],
+    "spearow": [],
+    "spewpa": [],
+    "spritzee": [],
+    "squirtle": [],
+    "staraptor": [],
+    "staravia": [],
+    "starly": [],
+    "stunfisk": [],
+    "stunky": [],
+    "sudowoodo": [],
+    "swanna": [],
+    "swinub": [],
+    "swirlix": [],
+    "swoobat": [],
+    "talonflame": [],
+    "tauros": [],
+    "teddiursa": [],
+    "throh": [
+     "omega-ruby"
+    ],
+    "thundurus-incarnate": [
+     "alpha-sapphire"
+    ],
+    "thundurus-therian": [
+     "alpha-sapphire"
+    ],
+    "tirtouga": [
+     "alpha-sapphire"
+    ],
+    "tornadus-incarnate": [
+     "omega-ruby"
+    ],
+    "tornadus-therian": [
+     "omega-ruby"
+    ],
+    "toxicroak": [],
+    "tyranitar": [],
+    "tyranitar-mega": [],
+    "tyrantrum": [],
+    "tyrunt": [],
+    "ursaring": [],
+    "vanillish": [],
+    "vanillite": [],
+    "vanilluxe": [],
+    "venipede": [],
+    "venusaur": [],
+    "venusaur-mega": [],
+    "vespiquen": [],
+    "victini": [],
+    "victreebel": [],
+    "vivillon": [],
+    "wartortle": [],
+    "watchog": [],
+    "weavile": [],
+    "weepinbell": [],
+    "whirlipede": [],
+    "woobat": [],
+    "wooper": [],
+    "wormadam-plant": [],
+    "wormadam-sandy": [],
+    "wormadam-trash": [],
+    "xerneas": [],
+    "yanma": [],
+    "yanmega": [],
+    "yveltal": [],
+    "zangoose": [
+     "omega-ruby"
+    ],
+    "zapdos": [],
+    "zekrom": [
+     "alpha-sapphire"
+    ],
+    "zygarde-50": []
+   }
+  },
+  "sm": {
+   "versions": [
+    "sun",
+    "moon"
+   ],
+   "avail": {
+    "abomasnow": [],
+    "abomasnow-mega": [],
+    "accelgor": [],
+    "aggron": [],
+    "aggron-mega": [],
+    "aipom": [],
+    "altaria": [],
+    "altaria-mega": [],
+    "amaura": [],
+    "ambipom": [],
+    "amoonguss": [],
+    "ampharos": [],
+    "ampharos-mega": [],
+    "anorith": [],
+    "arbok": [],
+    "arceus": [],
+    "archen": [
+     "moon"
+    ],
+    "archeops": [
+     "moon"
+    ],
+    "armaldo": [],
+    "aromatisse": [],
+    "aron": [],
+    "articuno": [],
+    "audino": [],
+    "audino-mega": [],
+    "aurorus": [],
+    "avalugg": [],
+    "azelf": [],
+    "baltoy": [],
+    "banette": [],
+    "banette-mega": [],
+    "barbaracle": [],
+    "basculin-blue-striped": [],
+    "basculin-red-striped": [],
+    "bastiodon": [
+     "moon"
+    ],
+    "beartic": [],
+    "beautifly": [],
+    "beedrill": [],
+    "beedrill-mega": [],
+    "beheeyem": [],
+    "bellossom": [],
+    "bergmite": [],
+    "bibarel": [],
+    "bidoof": [],
+    "binacle": [],
+    "bisharp": [],
+    "blastoise": [],
+    "blastoise-mega": [],
+    "blaziken": [],
+    "blaziken-mega": [],
+    "blitzle": [],
+    "bouffalant": [],
+    "braixen": [],
+    "braviary": [
+     "sun"
+    ],
+    "breloom": [],
+    "bronzong": [],
+    "bronzor": [],
+    "buizel": [],
+    "bulbasaur": [],
+    "buneary": [],
+    "bunnelby": [],
+    "burmy": [],
+    "buzzwole": [
+     "sun"
+    ],
+    "cacnea": [],
+    "cacturne": [],
+    "camerupt": [],
+    "camerupt-mega": [],
+    "carnivine": [],
+    "carracosta": [
+     "sun"
+    ],
+    "cascoon": [],
+    "celebi": [],
+    "celesteela": [
+     "moon"
+    ],
+    "charizard": [],
+    "charizard-mega-x": [],
+    "charizard-mega-y": [],
+    "charmander": [],
+    "charmeleon": [],
+    "chatot": [],
+    "cherrim": [],
+    "cherubi": [],
+    "chesnaught": [],
+    "chespin": [],
+    "chimchar": [],
+    "chimecho": [],
+    "chingling": [],
+    "cinccino": [],
+    "clamperl": [],
+    "clauncher": [],
+    "clawitzer": [],
+    "claydol": [],
+    "cobalion": [],
+    "cofagrigus": [],
+    "combee": [],
+    "combusken": [],
+    "corphish": [],
+    "cottonee": [
+     "sun"
+    ],
+    "cradily": [],
+    "cranidos": [
+     "sun"
+    ],
+    "crawdaunt": [],
+    "cresselia": [],
+    "croagunk": [],
+    "crustle": [],
+    "cryogonal": [],
+    "cubchoo": [],
+    "darkrai": [],
+    "darmanitan-standard": [],
+    "darmanitan-zen": [],
+    "darumaka": [],
+    "dedenne": [],
+    "deerling": [],
+    "delcatty": [],
+    "delphox": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dewgong": [],
+    "dialga": [],
+    "diancie": [],
+    "diancie-mega": [],
+    "diggersby": [],
+    "diglett": [],
+    "dodrio": [],
+    "doduo": [],
+    "donphan": [],
+    "dragalge": [],
+    "drampa": [
+     "moon"
+    ],
+    "drapion": [],
+    "drilbur": [],
+    "druddigon": [],
+    "ducklett": [],
+    "dugtrio": [],
+    "dunsparce": [],
+    "durant": [],
+    "dusclops": [],
+    "dusknoir": [],
+    "duskull": [],
+    "dustox": [],
+    "dwebble": [],
+    "ekans": [],
+    "electrike": [],
+    "electrode": [],
+    "elgyem": [],
+    "empoleon": [],
+    "entei": [],
+    "escavalier": [],
+    "espurr": [],
+    "excadrill": [],
+    "exeggutor": [],
+    "exploud": [],
+    "farfetchd": [],
+    "fennekin": [],
+    "ferroseed": [],
+    "ferrothorn": [],
+    "flaaffy": [],
+    "flabebe": [],
+    "floatzel": [],
+    "floette": [],
+    "florges": [],
+    "foongus": [],
+    "forretress": [],
+    "frillish-male": [],
+    "froakie": [],
+    "frogadier": [],
+    "furfrou": [],
+    "furret": [],
+    "gallade": [],
+    "gallade-mega": [],
+    "galvantula": [],
+    "gardevoir": [],
+    "gardevoir-mega": [],
+    "genesect": [],
+    "geodude": [],
+    "girafarig": [],
+    "giratina-altered": [],
+    "giratina-origin": [],
+    "glameow": [],
+    "gligar": [],
+    "gliscor": [],
+    "gloom": [],
+    "gogoat": [],
+    "golem": [],
+    "golett": [],
+    "golurk": [],
+    "gorebyss": [],
+    "gourgeist-average": [],
+    "gourgeist-large": [],
+    "gourgeist-small": [],
+    "gourgeist-super": [],
+    "graveler": [],
+    "greninja": [],
+    "greninja-ash": [],
+    "grimer": [],
+    "grotle": [],
+    "groudon": [],
+    "groudon-primal": [],
+    "grovyle": [],
+    "grumpig": [],
+    "gulpin": [],
+    "hawlucha": [],
+    "heatmor": [],
+    "heatran": [],
+    "heliolisk": [],
+    "helioptile": [],
+    "heracross": [],
+    "heracross-mega": [],
+    "hippopotas": [],
+    "hippowdon": [],
+    "hitmonchan": [],
+    "hitmonlee": [],
+    "hitmontop": [],
+    "ho-oh": [],
+    "hoopa": [],
+    "hoopa-unbound": [],
+    "hoothoot": [],
+    "hoppip": [],
+    "houndoom": [],
+    "houndoom-mega": [],
+    "houndour": [],
+    "huntail": [],
+    "illumise": [],
+    "infernape": [],
+    "inkay": [],
+    "ivysaur": [],
+    "jellicent-male": [],
+    "jirachi": [],
+    "joltik": [],
+    "jumpluff": [],
+    "jynx": [],
+    "kabuto": [],
+    "kabutops": [],
+    "kakuna": [],
+    "karrablast": [],
+    "kartana": [
+     "sun"
+    ],
+    "kecleon": [],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kingler": [],
+    "kirlia": [],
+    "koffing": [],
+    "krabby": [],
+    "kricketot": [],
+    "kricketune": [],
+    "kyogre": [],
+    "kyogre-primal": [],
+    "kyurem": [],
+    "kyurem-black": [],
+    "kyurem-white": [],
+    "lairon": [],
+    "landorus-incarnate": [],
+    "landorus-therian": [],
+    "larvesta": [],
+    "larvitar": [],
+    "latias": [],
+    "latias-mega": [],
+    "latios": [],
+    "latios-mega": [],
+    "lickilicky": [],
+    "lickitung": [],
+    "liepard": [],
+    "lileep": [],
+    "lilligant": [
+     "moon"
+    ],
+    "linoone": [],
+    "litleo": [],
+    "lombre": [],
+    "lopunny": [],
+    "lopunny-mega": [],
+    "lotad": [],
+    "loudred": [],
+    "ludicolo": [],
+    "lugia": [],
+    "lunala": [
+     "moon"
+    ],
+    "lunatone": [],
+    "magcargo": [],
+    "malamar": [],
+    "manaphy": [],
+    "mandibuzz": [
+     "moon"
+    ],
+    "manectric": [],
+    "manectric-mega": [],
+    "mantine": [],
+    "mantyke": [],
+    "maractus": [],
+    "mareep": [],
+    "marowak": [],
+    "marshtomp": [],
+    "mawile": [],
+    "mawile-mega": [],
+    "medicham": [],
+    "medicham-mega": [],
+    "meditite": [],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "meowstic-female": [],
+    "meowstic-male": [],
+    "meowth": [],
+    "mesprit": [],
+    "mew": [],
+    "mewtwo": [],
+    "mewtwo-mega-x": [],
+    "mewtwo-mega-y": [],
+    "mienfoo": [],
+    "mienshao": [],
+    "mightyena": [],
+    "mime-jr": [],
+    "minccino": [],
+    "minun": [],
+    "moltres": [],
+    "monferno": [],
+    "mothim": [],
+    "mr-mime": [],
+    "mudkip": [],
+    "muk": [],
+    "munna": [],
+    "musharna": [],
+    "natu": [],
+    "nidoking": [],
+    "nidoqueen": [],
+    "nidoran-f": [],
+    "nidoran-m": [],
+    "nidorina": [],
+    "nidorino": [],
+    "nincada": [],
+    "ninetales": [],
+    "ninetales-alola": [
+     "sun"
+    ],
+    "ninjask": [],
+    "noctowl": [],
+    "noibat": [],
+    "noivern": [],
+    "numel": [],
+    "nuzleaf": [],
+    "octillery": [],
+    "oddish": [],
+    "omanyte": [],
+    "omastar": [],
+    "onix": [],
+    "oranguru": [
+     "moon"
+    ],
+    "pachirisu": [],
+    "palkia": [],
+    "palpitoad": [],
+    "panpour": [],
+    "pansage": [],
+    "pansear": [],
+    "passimian": [
+     "sun"
+    ],
+    "patrat": [],
+    "pawniard": [],
+    "persian": [],
+    "petilil": [
+     "moon"
+    ],
+    "phanpy": [],
+    "pheromosa": [
+     "moon"
+    ],
+    "phione": [],
+    "pidgeot": [],
+    "pidgeot-mega": [],
+    "pidgeotto": [],
+    "pidgey": [],
+    "pidove": [],
+    "pineco": [],
+    "piplup": [],
+    "plusle": [],
+    "ponyta": [],
+    "poochyena": [],
+    "prinplup": [],
+    "pumpkaboo-average": [],
+    "pumpkaboo-large": [],
+    "pumpkaboo-small": [],
+    "pumpkaboo-super": [],
+    "pupitar": [],
+    "purrloin": [],
+    "purugly": [],
+    "pyroar-male": [],
+    "quagsire": [],
+    "quilladin": [],
+    "qwilfish": [],
+    "raichu": [],
+    "raikou": [],
+    "ralts": [],
+    "rampardos": [
+     "sun"
+    ],
+    "rapidash": [],
+    "raticate": [],
+    "rattata": [],
+    "rayquaza": [],
+    "rayquaza-mega": [],
+    "regice": [],
+    "regigigas": [],
+    "regirock": [],
+    "registeel": [],
+    "remoraid": [],
+    "reshiram": [],
+    "rotom": [],
+    "rotom-fan": [],
+    "rotom-frost": [],
+    "rotom-heat": [],
+    "rotom-mow": [],
+    "rotom-wash": [],
+    "rufflet": [
+     "sun"
+    ],
+    "sandshrew": [],
+    "sandshrew-alola": [
+     "moon"
+    ],
+    "sandslash": [],
+    "sandslash-alola": [
+     "moon"
+    ],
+    "sawk": [],
+    "sawsbuck": [],
+    "scatterbug": [],
+    "sceptile": [],
+    "sceptile-mega": [],
+    "scrafty": [],
+    "scraggy": [],
+    "seedot": [],
+    "seel": [],
+    "seismitoad": [],
+    "sentret": [],
+    "seviper": [],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shedinja": [],
+    "shelmet": [],
+    "shieldon": [
+     "moon"
+    ],
+    "shiftry": [],
+    "shroomish": [],
+    "shuckle": [],
+    "shuppet": [],
+    "sigilyph": [],
+    "silcoon": [],
+    "simipour": [],
+    "simisage": [],
+    "simisear": [],
+    "skiddo": [],
+    "skiploom": [],
+    "skitty": [],
+    "skorupi": [],
+    "skrelp": [],
+    "skuntank": [],
+    "slugma": [],
+    "slurpuff": [],
+    "smoochum": [],
+    "snover": [],
+    "solgaleo": [
+     "sun"
+    ],
+    "solrock": [],
+    "spewpa": [],
+    "spiritomb": [],
+    "spoink": [],
+    "spritzee": [],
+    "squirtle": [],
+    "stantler": [],
+    "steelix": [],
+    "steelix-mega": [],
+    "stunfisk": [],
+    "stunky": [],
+    "suicune": [],
+    "sunflora": [],
+    "sunkern": [],
+    "swablu": [],
+    "swalot": [],
+    "swampert": [],
+    "swampert-mega": [],
+    "swanna": [],
+    "swellow": [],
+    "swirlix": [],
+    "swoobat": [],
+    "taillow": [],
+    "tangela": [],
+    "tangrowth": [],
+    "teddiursa": [],
+    "terrakion": [],
+    "throh": [],
+    "thundurus-incarnate": [],
+    "thundurus-therian": [],
+    "tirtouga": [
+     "sun"
+    ],
+    "torchic": [],
+    "tornadus-incarnate": [],
+    "tornadus-therian": [],
+    "torterra": [],
+    "toxicroak": [],
+    "tranquill": [],
+    "treecko": [],
+    "tropius": [],
+    "turtonator": [
+     "sun"
+    ],
+    "turtwig": [],
+    "tympole": [],
+    "tyranitar": [],
+    "tyranitar-mega": [],
+    "tyrantrum": [],
+    "tyrogue": [],
+    "tyrunt": [],
+    "unfezant": [],
+    "unown": [],
+    "ursaring": [],
+    "uxie": [],
+    "venomoth": [],
+    "venonat": [],
+    "venusaur": [],
+    "venusaur-mega": [],
+    "vespiquen": [],
+    "victini": [],
+    "vileplume": [],
+    "virizion": [],
+    "vivillon": [],
+    "volbeat": [],
+    "volcanion": [],
+    "volcarona": [],
+    "voltorb": [],
+    "vullaby": [
+     "moon"
+    ],
+    "vulpix": [],
+    "vulpix-alola": [
+     "sun"
+    ],
+    "wartortle": [],
+    "watchog": [],
+    "weedle": [],
+    "weezing": [],
+    "whimsicott": [
+     "sun"
+    ],
+    "whismur": [],
+    "wobbuffet": [],
+    "woobat": [],
+    "wooper": [],
+    "wormadam-plant": [],
+    "wormadam-sandy": [],
+    "wormadam-trash": [],
+    "wurmple": [],
+    "wynaut": [],
+    "xatu": [],
+    "xerneas": [],
+    "yamask": [],
+    "yanma": [],
+    "yanmega": [],
+    "yveltal": [],
+    "zangoose": [],
+    "zapdos": [],
+    "zebstrika": [],
+    "zekrom": [],
+    "zigzagoon": [],
+    "zoroark": [],
+    "zorua": []
+   }
+  },
+  "usum": {
+   "versions": [
+    "ultra-sun",
+    "ultra-moon"
+   ],
+   "avail": {
+    "accelgor": [],
+    "amoonguss": [],
+    "arceus": [],
+    "aromatisse": [],
+    "avalugg": [],
+    "azumarill": [],
+    "azurill": [],
+    "baltoy": [
+     "ultra-moon"
+    ],
+    "basculin-blue-striped": [
+     "ultra-moon"
+    ],
+    "basculin-red-striped": [
+     "ultra-sun"
+    ],
+    "bayleef": [],
+    "beartic": [],
+    "beautifly": [],
+    "bellossom": [],
+    "bellsprout": [],
+    "bergmite": [],
+    "bibarel": [],
+    "bidoof": [],
+    "blacephalon": [
+     "ultra-sun"
+    ],
+    "blitzle": [],
+    "bouffalant": [],
+    "braviary": [
+     "ultra-sun"
+    ],
+    "breloom": [],
+    "bronzong": [],
+    "bronzor": [],
+    "budew": [],
+    "bunnelby": [],
+    "burmy": [],
+    "buzzwole": [
+     "ultra-sun"
+    ],
+    "cacnea": [],
+    "cacturne": [],
+    "camerupt": [],
+    "carnivine": [],
+    "cascoon": [],
+    "celebi": [],
+    "celesteela": [
+     "ultra-moon"
+    ],
+    "chatot": [],
+    "cherrim": [],
+    "cherubi": [],
+    "chikorita": [],
+    "chimecho": [],
+    "chingling": [],
+    "clauncher": [
+     "ultra-sun"
+    ],
+    "clawitzer": [
+     "ultra-sun"
+    ],
+    "claydol": [
+     "ultra-moon"
+    ],
+    "cofagrigus": [],
+    "combee": [],
+    "conkeldurr": [],
+    "cottonee": [
+     "ultra-sun"
+    ],
+    "croagunk": [],
+    "croconaw": [],
+    "cryogonal": [],
+    "cubchoo": [],
+    "cyndaquil": [],
+    "darkrai": [],
+    "darmanitan-standard": [],
+    "darmanitan-zen": [],
+    "darumaka": [],
+    "deerling": [],
+    "deino": [],
+    "delcatty": [],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dewott": [],
+    "dialga": [
+     "ultra-sun"
+    ],
+    "diancie": [],
+    "diggersby": [],
+    "diglett": [],
+    "dodrio": [],
+    "doduo": [],
+    "donphan": [],
+    "dragalge": [
+     "ultra-moon"
+    ],
+    "drampa": [
+     "ultra-moon"
+    ],
+    "drilbur": [],
+    "dugtrio": [],
+    "duosion": [],
+    "durant": [],
+    "dusclops": [],
+    "dusknoir": [],
+    "duskull": [],
+    "dustox": [],
+    "electrike": [
+     "ultra-moon"
+    ],
+    "emboar": [],
+    "entei": [
+     "ultra-moon"
+    ],
+    "escavalier": [],
+    "espurr": [],
+    "excadrill": [],
+    "exploud": [],
+    "farfetchd": [],
+    "feraligatr": [],
+    "ferroseed": [],
+    "ferrothorn": [],
+    "foongus": [],
+    "furret": [],
+    "galvantula": [],
+    "genesect": [],
+    "geodude": [],
+    "girafarig": [],
+    "glameow": [],
+    "gligar": [],
+    "gliscor": [],
+    "gloom": [],
+    "gogoat": [],
+    "golem": [],
+    "golett": [
+     "ultra-sun"
+    ],
+    "golurk": [
+     "ultra-sun"
+    ],
+    "gothita": [],
+    "gothitelle": [],
+    "gothorita": [],
+    "gourgeist-average": [],
+    "gourgeist-large": [],
+    "gourgeist-small": [],
+    "gourgeist-super": [],
+    "graveler": [],
+    "grimer": [],
+    "groudon": [
+     "ultra-sun"
+    ],
+    "groudon-primal": [
+     "ultra-sun"
+    ],
+    "gulpin": [],
+    "gurdurr": [],
+    "heatmor": [],
+    "heatran": [
+     "ultra-sun"
+    ],
+    "hitmonchan": [],
+    "hitmonlee": [],
+    "hitmontop": [],
+    "ho-oh": [
+     "ultra-sun"
+    ],
+    "hoopa": [],
+    "hoppip": [],
+    "houndoom": [
+     "ultra-sun"
+    ],
+    "houndoom-mega": [
+     "ultra-sun"
+    ],
+    "houndour": [
+     "ultra-sun"
+    ],
+    "hydreigon": [],
+    "illumise": [],
+    "jirachi": [],
+    "joltik": [],
+    "jumpluff": [],
+    "karrablast": [],
+    "kartana": [
+     "ultra-sun"
+    ],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kingler": [],
+    "klang": [],
+    "klink": [],
+    "klinklang": [],
+    "koffing": [],
+    "krabby": [],
+    "kricketot": [],
+    "kricketune": [],
+    "kyogre": [
+     "ultra-moon"
+    ],
+    "kyogre-primal": [
+     "ultra-moon"
+    ],
+    "latias": [
+     "ultra-moon"
+    ],
+    "latias-mega": [
+     "ultra-moon"
+    ],
+    "latios": [
+     "ultra-sun"
+    ],
+    "latios-mega": [
+     "ultra-sun"
+    ],
+    "liepard": [],
+    "lilligant": [
+     "ultra-moon"
+    ],
+    "linoone": [],
+    "loudred": [],
+    "lugia": [
+     "ultra-moon"
+    ],
+    "lunala": [
+     "ultra-moon"
+    ],
+    "lunatone": [],
+    "luxio": [],
+    "luxray": [],
+    "manaphy": [],
+    "mandibuzz": [
+     "ultra-moon"
+    ],
+    "manectric": [
+     "ultra-moon"
+    ],
+    "manectric-mega": [
+     "ultra-moon"
+    ],
+    "maractus": [],
+    "marill": [],
+    "marshadow": [],
+    "meganium": [],
+    "meloetta-aria": [],
+    "meloetta-pirouette": [],
+    "meowstic-female": [],
+    "meowstic-male": [],
+    "meowth": [],
+    "mew": [],
+    "mightyena": [],
+    "minun": [],
+    "mothim": [],
+    "muk": [],
+    "munna": [],
+    "musharna": [],
+    "nidoking": [],
+    "nidoqueen": [],
+    "nidoran-f": [],
+    "nidoran-m": [],
+    "nidorina": [],
+    "nidorino": [],
+    "nincada": [],
+    "ninetales": [],
+    "ninetales-alola": [
+     "ultra-sun"
+    ],
+    "ninjask": [],
+    "numel": [],
+    "oddish": [],
+    "oranguru": [
+     "ultra-moon"
+    ],
+    "oshawott": [],
+    "pachirisu": [],
+    "palkia": [
+     "ultra-moon"
+    ],
+    "palpitoad": [],
+    "panpour": [],
+    "pansage": [],
+    "pansear": [],
+    "passimian": [
+     "ultra-sun"
+    ],
+    "patrat": [],
+    "persian": [],
+    "petilil": [
+     "ultra-moon"
+    ],
+    "phanpy": [],
+    "pheromosa": [
+     "ultra-moon"
+    ],
+    "phione": [],
+    "pidove": [],
+    "pignite": [],
+    "plusle": [],
+    "ponyta": [],
+    "poochyena": [],
+    "pumpkaboo-average": [],
+    "pumpkaboo-large": [],
+    "pumpkaboo-small": [],
+    "pumpkaboo-super": [],
+    "purrloin": [],
+    "purugly": [],
+    "quilava": [],
+    "qwilfish": [],
+    "raikou": [
+     "ultra-sun"
+    ],
+    "rapidash": [],
+    "raticate": [],
+    "rattata": [],
+    "regigigas": [
+     "ultra-moon"
+    ],
+    "reshiram": [
+     "ultra-sun"
+    ],
+    "reuniclus": [],
+    "roselia": [],
+    "roserade": [],
+    "rufflet": [
+     "ultra-sun"
+    ],
+    "samurott": [],
+    "sandshrew": [],
+    "sandshrew-alola": [
+     "ultra-moon"
+    ],
+    "sandslash": [],
+    "sandslash-alola": [
+     "ultra-moon"
+    ],
+    "sawk": [],
+    "sawsbuck": [],
+    "scolipede": [],
+    "seismitoad": [],
+    "sentret": [],
+    "serperior": [],
+    "servine": [],
+    "seviper": [],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shedinja": [],
+    "shelmet": [],
+    "shinx": [],
+    "shroomish": [],
+    "shuckle": [],
+    "silcoon": [],
+    "simipour": [],
+    "simisage": [],
+    "simisear": [],
+    "skiddo": [],
+    "skiploom": [],
+    "skitty": [],
+    "skrelp": [
+     "ultra-moon"
+    ],
+    "skuntank": [],
+    "slaking": [],
+    "slakoth": [],
+    "slurpuff": [],
+    "snivy": [],
+    "solgaleo": [
+     "ultra-sun"
+    ],
+    "solosis": [],
+    "solrock": [],
+    "spiritomb": [],
+    "spritzee": [],
+    "stakataka": [
+     "ultra-moon"
+    ],
+    "stantler": [],
+    "staraptor": [],
+    "staravia": [],
+    "starly": [],
+    "stunky": [],
+    "sunflora": [],
+    "sunkern": [],
+    "swalot": [],
+    "swirlix": [],
+    "swoobat": [],
+    "tangela": [],
+    "tangrowth": [],
+    "teddiursa": [],
+    "tepig": [],
+    "throh": [],
+    "thundurus-incarnate": [
+     "ultra-moon"
+    ],
+    "thundurus-therian": [
+     "ultra-moon"
+    ],
+    "timburr": [],
+    "togekiss": [],
+    "togepi": [],
+    "togetic": [],
+    "tornadus-incarnate": [
+     "ultra-sun"
+    ],
+    "tornadus-therian": [
+     "ultra-sun"
+    ],
+    "totodile": [],
+    "toxicroak": [],
+    "tranquill": [],
+    "turtonator": [
+     "ultra-sun"
+    ],
+    "tympole": [],
+    "typhlosion": [],
+    "tyrogue": [],
+    "unfezant": [],
+    "unown": [],
+    "ursaring": [],
+    "venipede": [],
+    "venomoth": [],
+    "venonat": [],
+    "vespiquen": [],
+    "victini": [],
+    "victreebel": [],
+    "vigoroth": [],
+    "vileplume": [],
+    "volbeat": [],
+    "volcanion": [],
+    "vullaby": [
+     "ultra-moon"
+    ],
+    "vulpix": [],
+    "vulpix-alola": [
+     "ultra-sun"
+    ],
+    "watchog": [],
+    "weepinbell": [],
+    "weezing": [],
+    "whimsicott": [
+     "ultra-sun"
+    ],
+    "whirlipede": [],
+    "whismur": [],
+    "wobbuffet": [],
+    "woobat": [],
+    "wormadam-plant": [],
+    "wormadam-sandy": [],
+    "wormadam-trash": [],
+    "wurmple": [],
+    "wynaut": [],
+    "xerneas": [
+     "ultra-sun"
+    ],
+    "yamask": [],
+    "yveltal": [
+     "ultra-moon"
+    ],
+    "zangoose": [],
+    "zebstrika": [],
+    "zekrom": [
+     "ultra-moon"
+    ],
+    "zeraora": [],
+    "zigzagoon": [],
+    "zweilous": []
+   }
+  },
+  "lgpe": {
+   "versions": [
+    "lets-go-pikachu",
+    "lets-go-eevee"
+   ],
+   "avail": {
+    "arbok": [
+     "lets-go-eevee"
+    ],
+    "bellsprout": [
+     "lets-go-eevee"
+    ],
+    "ekans": [
+     "lets-go-eevee"
+    ],
+    "gloom": [
+     "lets-go-pikachu"
+    ],
+    "grimer": [
+     "lets-go-pikachu"
+    ],
+    "grimer-alola": [
+     "lets-go-pikachu"
+    ],
+    "growlithe": [
+     "lets-go-pikachu"
+    ],
+    "koffing": [
+     "lets-go-eevee"
+    ],
+    "mankey": [
+     "lets-go-pikachu"
+    ],
+    "meowth": [
+     "lets-go-eevee"
+    ],
+    "meowth-alola": [
+     "lets-go-eevee"
+    ],
+    "muk": [
+     "lets-go-pikachu"
+    ],
+    "muk-alola": [
+     "lets-go-pikachu"
+    ],
+    "ninetales": [
+     "lets-go-eevee"
+    ],
+    "ninetales-alola": [
+     "lets-go-eevee"
+    ],
+    "oddish": [
+     "lets-go-pikachu"
+    ],
+    "persian": [
+     "lets-go-eevee"
+    ],
+    "persian-alola": [
+     "lets-go-eevee"
+    ],
+    "pinsir": [
+     "lets-go-eevee"
+    ],
+    "pinsir-mega": [
+     "lets-go-eevee"
+    ],
+    "primeape": [
+     "lets-go-pikachu"
+    ],
+    "sandshrew": [
+     "lets-go-pikachu"
+    ],
+    "sandshrew-alola": [
+     "lets-go-pikachu"
+    ],
+    "sandslash": [
+     "lets-go-pikachu"
+    ],
+    "sandslash-alola": [
+     "lets-go-pikachu"
+    ],
+    "scyther": [
+     "lets-go-pikachu"
+    ],
+    "victreebel": [
+     "lets-go-eevee"
+    ],
+    "vileplume": [
+     "lets-go-pikachu"
+    ],
+    "vulpix": [
+     "lets-go-eevee"
+    ],
+    "vulpix-alola": [
+     "lets-go-eevee"
+    ],
+    "weepinbell": [
+     "lets-go-eevee"
+    ],
+    "weezing": [
+     "lets-go-eevee"
+    ]
+   }
+  },
+  "swsh": {
+   "versions": [
+    "sword",
+    "shield"
+   ],
+   "avail": {
+    "appletun": [
+     "shield"
+    ],
+    "aromatisse": [
+     "shield"
+    ],
+    "bagon": [
+     "sword"
+    ],
+    "basculin-blue-striped": [
+     "shield"
+    ],
+    "basculin-red-striped": [
+     "sword"
+    ],
+    "braviary": [
+     "sword"
+    ],
+    "celebi": [],
+    "clauncher": [
+     "sword"
+    ],
+    "clawitzer": [
+     "sword"
+    ],
+    "corsola": [
+     "shield"
+    ],
+    "corsola-galar": [
+     "shield"
+    ],
+    "croagunk": [
+     "shield"
+    ],
+    "cursola": [
+     "shield"
+    ],
+    "darmanitan-galar-standard": [
+     "sword"
+    ],
+    "darmanitan-galar-zen": [
+     "sword"
+    ],
+    "darmanitan-standard": [
+     "sword"
+    ],
+    "darmanitan-zen": [
+     "sword"
+    ],
+    "darumaka": [
+     "sword"
+    ],
+    "darumaka-galar": [
+     "sword"
+    ],
+    "deino": [
+     "sword"
+    ],
+    "dialga": [
+     "sword"
+    ],
+    "diancie": [],
+    "dragalge": [
+     "shield"
+    ],
+    "drampa": [
+     "shield"
+    ],
+    "duosion": [
+     "shield"
+    ],
+    "eiscue-ice": [
+     "shield"
+    ],
+    "eiscue-noice": [
+     "shield"
+    ],
+    "farfetchd": [
+     "sword"
+    ],
+    "farfetchd-galar": [
+     "sword"
+    ],
+    "flapple": [
+     "sword"
+    ],
+    "gabite": [
+     "shield"
+    ],
+    "garchomp": [
+     "shield"
+    ],
+    "genesect": [],
+    "gible": [
+     "shield"
+    ],
+    "goodra": [
+     "shield"
+    ],
+    "goomy": [
+     "shield"
+    ],
+    "gothita": [
+     "sword"
+    ],
+    "gothitelle": [
+     "sword"
+    ],
+    "gothorita": [
+     "sword"
+    ],
+    "groudon": [
+     "sword"
+    ],
+    "hakamo-o": [
+     "sword"
+    ],
+    "heracross": [
+     "shield"
+    ],
+    "ho-oh": [
+     "sword"
+    ],
+    "hydreigon": [
+     "sword"
+    ],
+    "jangmo-o": [
+     "sword"
+    ],
+    "jirachi": [],
+    "kabuto": [
+     "shield"
+    ],
+    "kabutops": [
+     "shield"
+    ],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "kommo-o": [
+     "sword"
+    ],
+    "kyogre": [
+     "shield"
+    ],
+    "larvitar": [
+     "shield"
+    ],
+    "latias": [
+     "shield"
+    ],
+    "latios": [
+     "sword"
+    ],
+    "lombre": [
+     "shield"
+    ],
+    "lotad": [
+     "shield"
+    ],
+    "ludicolo": [
+     "shield"
+    ],
+    "lugia": [
+     "shield"
+    ],
+    "lunala": [
+     "shield"
+    ],
+    "lunatone": [
+     "shield"
+    ],
+    "magearna": [],
+    "magearna-original": [],
+    "mandibuzz": [
+     "shield"
+    ],
+    "marshadow": [],
+    "mawile": [
+     "sword"
+    ],
+    "melmetal": [],
+    "meltan": [],
+    "mew": [],
+    "nuzleaf": [
+     "sword"
+    ],
+    "omanyte": [
+     "sword"
+    ],
+    "omastar": [
+     "sword"
+    ],
+    "oranguru": [
+     "shield"
+    ],
+    "palkia": [
+     "shield"
+    ],
+    "passimian": [
+     "sword"
+    ],
+    "pinsir": [
+     "sword"
+    ],
+    "ponyta": [
+     "shield"
+    ],
+    "ponyta-galar": [
+     "shield"
+    ],
+    "pupitar": [
+     "shield"
+    ],
+    "rapidash": [
+     "shield"
+    ],
+    "rapidash-galar": [
+     "shield"
+    ],
+    "reshiram": [
+     "sword"
+    ],
+    "reuniclus": [
+     "shield"
+    ],
+    "rufflet": [
+     "sword"
+    ],
+    "sableye": [
+     "shield"
+    ],
+    "salamence": [
+     "sword"
+    ],
+    "scrafty": [
+     "sword"
+    ],
+    "scraggy": [
+     "sword"
+    ],
+    "seedot": [
+     "sword"
+    ],
+    "shelgon": [
+     "sword"
+    ],
+    "shiftry": [
+     "sword"
+    ],
+    "sirfetchd": [
+     "sword"
+    ],
+    "skrelp": [
+     "shield"
+    ],
+    "sliggoo": [
+     "shield"
+    ],
+    "slurpuff": [
+     "sword"
+    ],
+    "solgaleo": [
+     "sword"
+    ],
+    "solosis": [
+     "shield"
+    ],
+    "solrock": [
+     "sword"
+    ],
+    "spritzee": [
+     "shield"
+    ],
+    "stonjourner": [
+     "sword"
+    ],
+    "swirlix": [
+     "sword"
+    ],
+    "thundurus-incarnate": [
+     "shield"
+    ],
+    "thundurus-therian": [
+     "shield"
+    ],
+    "tornadus-incarnate": [
+     "sword"
+    ],
+    "tornadus-therian": [
+     "sword"
+    ],
+    "toxicroak": [
+     "shield"
+    ],
+    "turtonator": [
+     "sword"
+    ],
+    "tyranitar": [
+     "shield"
+    ],
+    "victini": [],
+    "volcanion": [],
+    "vullaby": [
+     "shield"
+    ],
+    "xerneas": [
+     "sword"
+    ],
+    "yveltal": [
+     "shield"
+    ],
+    "zacian": [
+     "sword"
+    ],
+    "zacian-crowned": [
+     "sword"
+    ],
+    "zamazenta": [
+     "shield"
+    ],
+    "zamazenta-crowned": [
+     "shield"
+    ],
+    "zekrom": [
+     "shield"
+    ],
+    "zeraora": [],
+    "zweilous": [
+     "sword"
+    ]
+   }
+  },
+  "bdsp": {
+   "versions": [
+    "brilliant-diamond",
+    "shining-pearl"
+   ],
+   "avail": {
+    "arbok": [
+     "brilliant-diamond"
+    ],
+    "arcanine": [
+     "brilliant-diamond"
+    ],
+    "articuno": [
+     "shining-pearl"
+    ],
+    "bagon": [
+     "shining-pearl"
+    ],
+    "bastiodon": [
+     "shining-pearl"
+    ],
+    "beedrill": [
+     "shining-pearl"
+    ],
+    "butterfree": [
+     "brilliant-diamond"
+    ],
+    "caterpie": [
+     "brilliant-diamond"
+    ],
+    "celebi": [],
+    "cranidos": [
+     "brilliant-diamond"
+    ],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dewgong": [
+     "brilliant-diamond"
+    ],
+    "dialga": [
+     "brilliant-diamond"
+    ],
+    "ekans": [
+     "brilliant-diamond"
+    ],
+    "electabuzz": [
+     "brilliant-diamond"
+    ],
+    "electivire": [
+     "brilliant-diamond"
+    ],
+    "elekid": [
+     "brilliant-diamond"
+    ],
+    "entei": [
+     "brilliant-diamond"
+    ],
+    "glameow": [
+     "shining-pearl"
+    ],
+    "gligar": [
+     "brilliant-diamond"
+    ],
+    "gliscor": [
+     "brilliant-diamond"
+    ],
+    "growlithe": [
+     "brilliant-diamond"
+    ],
+    "ho-oh": [
+     "brilliant-diamond"
+    ],
+    "honchkrow": [
+     "brilliant-diamond"
+    ],
+    "kakuna": [
+     "shining-pearl"
+    ],
+    "kecleon": [
+     "brilliant-diamond"
+    ],
+    "larvitar": [
+     "brilliant-diamond"
+    ],
+    "lombre": [
+     "shining-pearl"
+    ],
+    "lotad": [
+     "shining-pearl"
+    ],
+    "ludicolo": [
+     "shining-pearl"
+    ],
+    "lugia": [
+     "shining-pearl"
+    ],
+    "lunatone": [
+     "shining-pearl"
+    ],
+    "magby": [
+     "shining-pearl"
+    ],
+    "magmar": [
+     "shining-pearl"
+    ],
+    "magmortar": [
+     "shining-pearl"
+    ],
+    "manaphy": [],
+    "mawile": [
+     "brilliant-diamond"
+    ],
+    "metapod": [
+     "brilliant-diamond"
+    ],
+    "misdreavus": [
+     "shining-pearl"
+    ],
+    "mismagius": [
+     "shining-pearl"
+    ],
+    "moltres": [
+     "shining-pearl"
+    ],
+    "murkrow": [
+     "brilliant-diamond"
+    ],
+    "ninetales": [
+     "shining-pearl"
+    ],
+    "nuzleaf": [
+     "brilliant-diamond"
+    ],
+    "palkia": [
+     "shining-pearl"
+    ],
+    "phione": [],
+    "pinsir": [
+     "shining-pearl"
+    ],
+    "pupitar": [
+     "brilliant-diamond"
+    ],
+    "purugly": [
+     "shining-pearl"
+    ],
+    "raikou": [
+     "brilliant-diamond"
+    ],
+    "rampardos": [
+     "brilliant-diamond"
+    ],
+    "sableye": [
+     "shining-pearl"
+    ],
+    "salamence": [
+     "shining-pearl"
+    ],
+    "sandshrew": [
+     "shining-pearl"
+    ],
+    "sandslash": [
+     "shining-pearl"
+    ],
+    "scizor": [
+     "brilliant-diamond"
+    ],
+    "scyther": [
+     "brilliant-diamond"
+    ],
+    "seedot": [
+     "brilliant-diamond"
+    ],
+    "seel": [
+     "brilliant-diamond"
+    ],
+    "seviper": [
+     "shining-pearl"
+    ],
+    "shelgon": [
+     "shining-pearl"
+    ],
+    "shieldon": [
+     "shining-pearl"
+    ],
+    "shiftry": [
+     "brilliant-diamond"
+    ],
+    "skuntank": [
+     "brilliant-diamond"
+    ],
+    "slowbro": [
+     "shining-pearl"
+    ],
+    "slowking": [
+     "shining-pearl"
+    ],
+    "slowpoke": [
+     "shining-pearl"
+    ],
+    "solrock": [
+     "brilliant-diamond"
+    ],
+    "stantler": [
+     "shining-pearl"
+    ],
+    "stunky": [
+     "brilliant-diamond"
+    ],
+    "suicune": [
+     "brilliant-diamond"
+    ],
+    "teddiursa": [
+     "shining-pearl"
+    ],
+    "tyranitar": [
+     "brilliant-diamond"
+    ],
+    "ursaring": [
+     "shining-pearl"
+    ],
+    "vulpix": [
+     "shining-pearl"
+    ],
+    "weedle": [
+     "shining-pearl"
+    ],
+    "zangoose": [
+     "brilliant-diamond"
+    ],
+    "zapdos": [
+     "shining-pearl"
+    ]
+   }
+  },
+  "sv": {
+   "versions": [
+    "scarlet",
+    "violet"
+   ],
+   "avail": {
+    "aipom": [
+     "violet"
+    ],
+    "ambipom": [
+     "violet"
+    ],
+    "arceus": [],
+    "armarouge": [
+     "scarlet"
+    ],
+    "articuno-galar": [],
+    "avalugg-hisui": [],
+    "azelf": [],
+    "bagon": [
+     "violet"
+    ],
+    "bastiodon": [
+     "violet"
+    ],
+    "braviary-hisui": [],
+    "brute-bonnet": [
+     "scarlet"
+    ],
+    "calyrex": [],
+    "calyrex-ice": [],
+    "calyrex-shadow": [],
+    "ceruledge": [
+     "violet"
+    ],
+    "clauncher": [
+     "violet"
+    ],
+    "clawitzer": [
+     "violet"
+    ],
+    "cobalion": [
+     "violet"
+    ],
+    "cosmoem": [],
+    "cosmog": [],
+    "cramorant": [
+     "scarlet"
+    ],
+    "cranidos": [
+     "scarlet"
+    ],
+    "cresselia": [],
+    "darkrai": [],
+    "decidueye-hisui": [],
+    "deino": [
+     "scarlet"
+    ],
+    "deoxys-attack": [],
+    "deoxys-defense": [],
+    "deoxys-normal": [],
+    "deoxys-speed": [],
+    "dialga": [],
+    "dialga-origin": [],
+    "diancie": [],
+    "dragalge": [
+     "scarlet"
+    ],
+    "dragapult": [
+     "violet"
+    ],
+    "drakloak": [
+     "violet"
+    ],
+    "dreepy": [
+     "violet"
+    ],
+    "drifblim": [
+     "scarlet"
+    ],
+    "drifloon": [
+     "scarlet"
+    ],
+    "eiscue-ice": [
+     "violet"
+    ],
+    "eiscue-noice": [
+     "violet"
+    ],
+    "electrode-hisui": [],
+    "enamorus-incarnate": [],
+    "enamorus-therian": [],
+    "entei": [
+     "scarlet"
+    ],
+    "eternatus": [],
+    "flutter-mane": [
+     "scarlet"
+    ],
+    "giratina-altered": [],
+    "giratina-origin": [],
+    "glastrier": [
+     "scarlet"
+    ],
+    "gligar": [
+     "scarlet"
+    ],
+    "gliscor": [
+     "scarlet"
+    ],
+    "goodra-hisui": [],
+    "gouging-fire": [
+     "scarlet"
+    ],
+    "great-tusk": [
+     "scarlet"
+    ],
+    "groudon": [
+     "scarlet"
+    ],
+    "gulpin": [
+     "violet"
+    ],
+    "heatran": [],
+    "ho-oh": [
+     "scarlet"
+    ],
+    "hoopa": [],
+    "hoopa-unbound": [],
+    "hydreigon": [
+     "scarlet"
+    ],
+    "iron-boulder": [
+     "violet"
+    ],
+    "iron-bundle": [
+     "violet"
+    ],
+    "iron-crown": [
+     "violet"
+    ],
+    "iron-hands": [
+     "violet"
+    ],
+    "iron-jugulis": [
+     "violet"
+    ],
+    "iron-leaves": [],
+    "iron-moth": [
+     "violet"
+    ],
+    "iron-thorns": [
+     "violet"
+    ],
+    "iron-treads": [
+     "violet"
+    ],
+    "iron-valiant": [
+     "violet"
+    ],
+    "jirachi": [],
+    "keldeo-ordinary": [],
+    "keldeo-resolute": [],
+    "koraidon": [
+     "scarlet"
+    ],
+    "kyogre": [
+     "violet"
+    ],
+    "landorus-incarnate": [],
+    "landorus-therian": [],
+    "larvitar": [
+     "scarlet"
+    ],
+    "latias": [
+     "violet"
+    ],
+    "latios": [
+     "scarlet"
+    ],
+    "lilligant-hisui": [],
+    "lugia": [
+     "violet"
+    ],
+    "lunala": [
+     "violet"
+    ],
+    "magearna": [],
+    "magearna-original": [],
+    "manaphy": [],
+    "meowth-alola": [],
+    "mesprit": [],
+    "mew": [],
+    "mewtwo": [],
+    "miraidon": [
+     "violet"
+    ],
+    "misdreavus": [
+     "violet"
+    ],
+    "mismagius": [
+     "violet"
+    ],
+    "moltres-galar": [],
+    "morpeko-full-belly": [
+     "violet"
+    ],
+    "morpeko-hangry": [
+     "violet"
+    ],
+    "ninetales-alola": [
+     "scarlet"
+    ],
+    "oranguru": [
+     "scarlet"
+    ],
+    "palkia": [],
+    "palkia-origin": [],
+    "passimian": [
+     "violet"
+    ],
+    "pecharunt": [],
+    "persian-alola": [],
+    "phione": [],
+    "pupitar": [
+     "scarlet"
+    ],
+    "raging-bolt": [
+     "scarlet"
+    ],
+    "raichu-alola": [],
+    "raikou": [
+     "scarlet"
+    ],
+    "rampardos": [
+     "scarlet"
+    ],
+    "regice": [],
+    "regidrago": [],
+    "regieleki": [],
+    "regigigas": [],
+    "regirock": [],
+    "registeel": [],
+    "reshiram": [
+     "scarlet"
+    ],
+    "roaring-moon": [
+     "scarlet"
+    ],
+    "salamence": [
+     "violet"
+    ],
+    "samurott-hisui": [],
+    "sandshrew-alola": [
+     "violet"
+    ],
+    "sandslash-alola": [
+     "violet"
+    ],
+    "sandy-shocks": [
+     "scarlet"
+    ],
+    "scream-tail": [
+     "scarlet"
+    ],
+    "shaymin-land": [],
+    "shaymin-sky": [],
+    "shelgon": [
+     "violet"
+    ],
+    "shieldon": [
+     "violet"
+    ],
+    "skrelp": [
+     "scarlet"
+    ],
+    "skuntank": [
+     "scarlet"
+    ],
+    "sliggoo-hisui": [],
+    "slither-wing": [
+     "scarlet"
+    ],
+    "sneasel-hisui": [],
+    "sneasler": [],
+    "solgaleo": [
+     "scarlet"
+    ],
+    "spectrier": [
+     "violet"
+    ],
+    "stonjourner": [
+     "scarlet"
+    ],
+    "stunky": [
+     "scarlet"
+    ],
+    "suicune": [
+     "scarlet"
+    ],
+    "swalot": [
+     "violet"
+    ],
+    "tauros-paldea-aqua-breed": [
+     "violet"
+    ],
+    "tauros-paldea-blaze-breed": [
+     "scarlet"
+    ],
+    "terrakion": [
+     "violet"
+    ],
+    "thundurus-incarnate": [],
+    "thundurus-therian": [],
+    "tornadus-incarnate": [],
+    "tornadus-therian": [],
+    "typhlosion-hisui": [],
+    "tyranitar": [
+     "scarlet"
+    ],
+    "ursaluna": [],
+    "uxie": [],
+    "virizion": [
+     "violet"
+    ],
+    "volcanion": [],
+    "voltorb-hisui": [],
+    "vulpix-alola": [
+     "scarlet"
+    ],
+    "walking-wake": [],
+    "weezing-galar": [],
+    "wyrdeer": [],
+    "zacian": [],
+    "zacian-crowned": [],
+    "zamazenta": [],
+    "zamazenta-crowned": [],
+    "zapdos-galar": [],
+    "zarude": [],
+    "zekrom": [
+     "violet"
+    ],
+    "zoroark-hisui": [],
+    "zorua-hisui": [],
+    "zweilous": [
+     "scarlet"
+    ]
+   }
+  }
+ }
+}

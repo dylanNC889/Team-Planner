@@ -48,6 +48,8 @@ TERA_GAMES = {"sv"}
 # Games without abilities: Let's Go, and both Legends games.
 NO_ABILITY_GAMES = {"lgpe", "pla", "za"}
 STAT_ORDER = ["1", "2", "3", "4", "5", "6"]  # hp atk def spa spd spe
+# Which versions of each game a Pokémon can be caught in (convert_versions.py).
+VERSIONS_FILE = os.path.join(ROOT, "tools", "versions.json")
 
 
 def fetch():
@@ -115,6 +117,12 @@ def main():
     for r in rows("versions"):
         versions_of[r["version_group_id"]].append(vname.get(r["id"],
                                                               r["identifier"]))
+    version_name = {r["identifier"]: vname.get(r["id"], r["identifier"])
+                    for r in rows("versions")}
+    version_data = {}
+    if os.path.exists(VERSIONS_FILE):
+        with open(VERSIONS_FILE, encoding="utf-8") as f:
+            version_data = json.load(f)["games"]
     dex_ident = {r["id"]: r["identifier"] for r in rows("pokedexes")}
     dexes_of = defaultdict(list)
     for r in rows("pokedex_version_groups"):
@@ -316,6 +324,27 @@ def main():
             if mid not in moves:
                 continue
             game["moves"][mid] = move_at(mid, mvg)
+        vdata = version_data.get(key)
+        if vdata:
+            vkeys = vdata["versions"]
+            game["versions"] = [{"key": v, "name": version_name[v]} for v in vkeys]
+            pid_of = {pokemon[p]["identifier"]: p for p in kept}
+            avail = {}
+            for ident, vs in vdata["avail"].items():
+                if ident in pid_of:
+                    avail[pid_of[ident]] = [vkeys.index(v) for v in vs]
+            # Megas and battle-only forms follow their species' default form
+            # unless they are listed themselves.
+            base = {pokemon[p]["species_id"]: p for p in kept
+                    if pokemon[p]["is_default"] == "1"}
+            for p in kept:
+                f = default_form.get(p, {})
+                special = (f.get("is_mega") == "1" or f.get("is_battle_only") == "1"
+                           or pokemon[p]["identifier"].endswith("-primal"))
+                b = base.get(pokemon[p]["species_id"])
+                if special and p not in avail and b in avail:
+                    avail[p] = avail[b]
+            game["avail"] = {p: avail[p] for p in kept if p in avail}
         names = versions_of[vg] if not national else []
         return game, {
             "key": key, "gen": gen,

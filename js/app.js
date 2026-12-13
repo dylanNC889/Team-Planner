@@ -1,5 +1,5 @@
 import { makeGame, teamDefense, teamCoverage, teamStats, summarize, encodeTeam,
-  decodeTeam, newMember, fitTeam, multLabel, isDamaging, STAT_NAMES } from "./logic.js?v=1";
+  decodeTeam, newMember, fitTeam, multLabel, isDamaging, inVersions, STAT_NAMES } from "./logic.js?v=2";
 
 const SPRITES = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
 const STORE_TEAMS = "ptp.teams";
@@ -389,11 +389,15 @@ function setupFilters() {
     });
     tf.append(b);
   }
-  const gen = $("#gen-filter");
-  const keep = gen.value;
-  gen.innerHTML = `<option value="">All</option>` + Array.from({ length: g.meta.gen }, (_, k) =>
-    `<option value="${k + 1}">Gen ${k + 1}</option>`).join("");
-  gen.value = Number(keep) <= g.meta.gen ? keep : "";
+  const keepGens = multiValues($("#gen-filter"));
+  fillMulti($("#gen-filter"), Array.from({ length: g.meta.gen }, (_, k) =>
+    ({ value: String(k + 1), label: `Gen ${k + 1}` })), keepGens);
+  // Versions differ per game, so the version filter starts empty each time.
+  fillMulti($("#version-filter"), [
+    ...g.versions.map((v, i) => ({ value: String(i), label: v.name })),
+    { value: "trade", label: "Trade or transfer only" },
+  ], new Set());
+  $("#version-filter").hidden = !g.versions.length;
   const all = [...g.pokemon.values()];
   $("#regional-wrap").hidden = !(g.meta.dexes.length && all.some(p => !p.regional));
   $("#mega-wrap").hidden = !all.some(p => p.flags.includes("mega"));
@@ -419,13 +423,83 @@ function buildGrid() {
     b.dataset.id = p.id;
     b.append(spriteImg(p.id, "front", "", ""));
     const form = p.form && !p.name.includes(p.form) ? p.form : "";
+    const ver = versionTag(p);
     b.insertAdjacentHTML("beforeend", `<span class="nm">${esc(p.name)}</span>${form ? `<span class="fm">${esc(form)}</span>` : ""}
-      <span class="types">${p.types.map(t => typeBadge(t, true)).join("")}</span>`);
+      <span class="types">${p.types.map(t => typeBadge(t, true)).join("")}</span>${ver ? `<span class="ver">${esc(ver)}</span>` : ""}`);
     b.addEventListener("click", () => addMember(p));
     li.append(b);
     state.gridItems.set(p.id, { li, button: b, p, text: fold(p.name + " " + p.form) });
   }
   filterGrid();
+}
+
+// ---- dropdowns with checkboxes (generation, version) ---------------------------
+function multiValues(el) {
+  return new Set($$("input:checked", el).map(i => i.value));
+}
+
+function fillMulti(el, options, keep) {
+  $(".multi-menu", el).innerHTML = options.map(o =>
+    `<label><input type="checkbox" value="${esc(o.value)}"${keep.has(o.value) ? " checked" : ""}> ${esc(o.label)}</label>`
+  ).join("") + `<button type="button" class="link multi-clear">Clear</button>`;
+  updateMulti(el);
+}
+
+function updateMulti(el) {
+  const picked = $$("input:checked", el).map(i => i.parentElement.textContent.trim());
+  const text = !picked.length ? "All"
+    : el.id === "gen-filter" ? picked.map(t => t.replace("Gen ", "")).join(", ") : picked.join(", ");
+  $(".multi-btn", el).innerHTML = `${esc(el.dataset.label)}: <b>${esc(text)}</b>`;
+  el.classList.toggle("active", picked.length > 0);
+}
+
+function clearMulti(el) {
+  $$("input", el).forEach(i => { i.checked = false; });
+  updateMulti(el);
+}
+
+function openMulti(el, open) {
+  $(".multi-menu", el).hidden = !open;
+  $(".multi-btn", el).setAttribute("aria-expanded", String(open));
+}
+
+function setupMultis() {
+  for (const el of $$(".multi")) {
+    $(".multi-btn", el).addEventListener("click", () => {
+      const open = $(".multi-menu", el).hidden;
+      for (const other of $$(".multi")) openMulti(other, false);
+      openMulti(el, open);
+    });
+    el.addEventListener("change", () => { updateMulti(el); filterGrid(); });
+    el.addEventListener("click", e => {
+      if (e.target.closest(".multi-clear")) { clearMulti(el); filterGrid(); }
+    });
+  }
+  document.addEventListener("click", e => {
+    for (const el of $$(".multi")) if (!el.contains(e.target)) openMulti(el, false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    for (const el of $$(".multi")) {
+      if (!$(".multi-menu", el).hidden) { openMulti(el, false); $(".multi-btn", el).focus(); }
+    }
+  });
+}
+
+// Small note on a Pokémon's card when it isn't in every version of the game.
+function versionTag(p) {
+  const vs = state.game.versions;
+  if (!vs.length || p.ver === null) return "";
+  return p.ver.length ? p.ver.map(i => vs[i].name).join(" & ") + " only" : "Trade or transfer only";
+}
+
+// The Pokémon list sits under the sticky header on wide screens.
+function trackHeaderHeight() {
+  const top = $(".top");
+  const set = () => document.documentElement.style.setProperty("--top-h", top.offsetHeight + "px");
+  set();
+  if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(top);
+  else window.addEventListener("resize", set);
 }
 
 function findByName(map, text) {
@@ -439,7 +513,8 @@ function findByName(map, text) {
 function filterGrid() {
   const g = state.game;
   const q = fold($("#search").value).trim();
-  const gen = Number($("#gen-filter").value) || 0;
+  const gens = new Set([...multiValues($("#gen-filter"))].map(Number));
+  const versions = new Set([...multiValues($("#version-filter"))].map(v => v === "trade" ? v : Number(v)));
   const regional = !$("#regional-wrap").hidden && $("#regional").checked;
   const final = $("#final").checked, noLegend = $("#no-legend").checked;
   const megas = $("#megas").checked, battle = $("#battle").checked;
@@ -454,7 +529,7 @@ function filterGrid() {
     const p = it.p;
     const ok = (!q || it.text.includes(q)) &&
       [...state.typeFilter].every(t => p.types.includes(t)) &&
-      (!gen || p.gen === gen) && (!regional || p.regional) &&
+      (!gens.size || gens.has(p.gen)) && inVersions(p, versions) && (!regional || p.regional) &&
       (!final || p.flags.includes("final")) &&
       (!noLegend || !(p.flags.includes("legendary") || p.flags.includes("mythical"))) &&
       (megas || !p.flags.includes("mega")) && (battle || !p.flags.includes("battle")) &&
@@ -485,7 +560,8 @@ function markGrid() {
 }
 
 function resetFilters() {
-  $("#search").value = ""; $("#gen-filter").value = ""; $("#sort").value = "dex";
+  $("#search").value = ""; $("#sort").value = "dex";
+  for (const el of $$(".multi")) clearMulti(el);
   $("#learns").value = ""; $("#has-ability").value = "";
   $("#regional").checked = true; $("#final").checked = false; $("#no-legend").checked = false;
   $("#megas").checked = true; $("#battle").checked = false;
@@ -718,8 +794,10 @@ async function init() {
   });
   $$(".tabs button").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; renderAnalysis(); }));
   for (const id of ["search", "learns", "has-ability"]) $("#" + id).addEventListener("input", filterGrid);
-  for (const id of ["gen-filter", "sort", "regional", "final", "no-legend", "megas", "battle"])
+  for (const id of ["sort", "regional", "final", "no-legend", "megas", "battle"])
     $("#" + id).addEventListener("change", filterGrid);
+  setupMultis();
+  trackHeaderHeight();
   $("#reset-filters").addEventListener("click", resetFilters);
   $("#editor").addEventListener("close", () => { state.editing = null; });
   window.addEventListener("hashchange", () => { fromHash(); });

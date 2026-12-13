@@ -69,6 +69,8 @@ ok("starts on National Dex", $(w, "#game").value === "national");
 ok("count line", /Showing \d+ of \d+ Pokémon in National Dex/.test($(w, "#count").textContent), $(w, "#count").textContent);
 ok("battle-only forms hidden by default", !visible(w).some(li => li.firstChild.querySelector(".nm").textContent === "Aegislash" && li.firstChild.querySelector(".fm")?.textContent.includes("Blade")));
 ok("empty analysis note", $(w, "#panel").textContent.includes("Add Pokémon"));
+ok("no version filter on National Dex", $(w, "#version-filter").hidden);
+ok("generation dropdown has 9 gens", $$(w, "#gen-filter input").length === 9);
 
 setValue(w, "#search", "chariz");
 ok("search finds Charizard and its megas", visible(w).length === 3, String(visible(w).length));
@@ -173,6 +175,48 @@ const speeds = visible(w).slice(0, 12).map(li => core.pokemon[li.firstChild.data
 ok("sort by speed", speeds.every((s, i) => i === 0 || speeds[i - 1] >= s) && speeds[0] >= 140, speeds.join(","));
 $(w, "#reset-filters").click();
 
+// Generation and version dropdowns.
+const tick = (sel, label) => {
+  const box = $$(w, `${sel} label`).find(l => l.textContent.trim() === label).querySelector("input");
+  box.checked = !box.checked;
+  box.dispatchEvent(new w.Event("change", { bubbles: true }));
+};
+const shown = slug => {
+  const id = Object.keys(core.pokemon).find(k => core.pokemon[k].slug === slug);
+  const li = $(w, `#grid button[data-id="${id}"]`)?.parentElement;
+  return !!li && !li.hidden;
+};
+const all = visible(w).length;
+$(w, "#gen-filter .multi-btn").click();
+ok("generation menu opens", !$(w, "#gen-filter .multi-menu").hidden && $(w, "#gen-filter .multi-btn").getAttribute("aria-expanded") === "true");
+tick("#gen-filter", "Gen 1");
+tick("#gen-filter", "Gen 3");
+const gens = new Set(visible(w).map(li => core.pokemon[li.firstChild.dataset.id].gen));
+ok("two generations picked", gens.size === 2 && gens.has(1) && gens.has(3), [...gens].join(","));
+ok("generation button shows picks", $(w, "#gen-filter .multi-btn").textContent === "Generation: 1, 3", $(w, "#gen-filter .multi-btn").textContent);
+$(w, "#version-filter .multi-btn").click();
+ok("opening one menu closes the other", $(w, "#gen-filter .multi-menu").hidden && !$(w, "#version-filter .multi-menu").hidden);
+w.document.body.click();
+ok("clicking elsewhere closes the menu", $(w, "#version-filter .multi-menu").hidden);
+$(w, "#gen-filter .multi-clear").click();
+ok("Clear empties the generation filter", visible(w).length === all && $(w, "#gen-filter .multi-btn").textContent === "Generation: All");
+ok("version filter shown in SV", !$(w, "#version-filter").hidden);
+ok("version options", $$(w, "#version-filter label").map(l => l.textContent.trim()).join("|") === "Scarlet|Violet|Trade or transfer only",
+  $$(w, "#version-filter label").map(l => l.textContent.trim()).join("|"));
+ok("card says Violet only", $(w, `#grid button[data-id="${Object.keys(core.pokemon).find(k => core.pokemon[k].slug === "miraidon")}"] .ver`)?.textContent === "Violet only");
+tick("#version-filter", "Scarlet");
+ok("Scarlet: Koraidon and Pikachu shown", shown("koraidon") && shown("pikachu"));
+ok("Scarlet: Miraidon, Iron Bundle and Hisuian Zorua hidden", !shown("miraidon") && !shown("iron-bundle") && !shown("zorua-hisui"));
+ok("version button shows pick", $(w, "#version-filter .multi-btn").textContent === "Version: Scarlet");
+tick("#version-filter", "Trade or transfer only");
+ok("trade or transfer adds Hisuian Zorua", shown("zorua-hisui") && !shown("miraidon"));
+$(w, "#random").click();
+const vids = $$(w, ".slot:not(.empty) .slot-main").length;
+ok("random respects the version filter", vids === 6 && !w.location.hash.includes("miraidon"));
+$(w, "#clear").click();
+$(w, "#reset-filters").click();
+ok("reset clears the version filter", visible(w).length === all && $(w, "#version-filter .multi-btn").textContent === "Version: All");
+
 // Tera in SV.
 setValue(w, "#search", "charizard");
 gridButton(w, "Charizard").click();
@@ -187,12 +231,20 @@ ok("Tera shown on slot", $(w, ".tera-mark")?.textContent.includes("Steel"));
 ok("hash has Tera", w.location.hash.endsWith("~steel"), w.location.hash);
 
 // Gen 1.
+tick("#gen-filter", "Gen 9");
 setValue(w, "#game", "rb", "change");
 await until(() => $(w, "#count").textContent.includes("Red & Blue"));
 ok("Gen 1 has 15 type chips", $$(w, "#type-filter button").length === 15);
 ok("Gen 1 hides the ability filter", $(w, ".has-ability").hidden);
 setValue(w, "#search", "clefairy");
 ok("Clefairy is Normal in Red & Blue", gridButton(w, "Clefairy")?.querySelector(".type").textContent === "Normal");
+setValue(w, "#search", "");
+ok("a generation the new game doesn't have is dropped", $(w, "#gen-filter .multi-btn").textContent === "Generation: All" &&
+  $$(w, "#gen-filter input").length === 1, $(w, "#gen-filter .multi-btn").textContent);
+ok("version options follow the game", $$(w, "#version-filter label").map(l => l.textContent.trim()).join("|") === "Red|Blue|Trade or transfer only");
+tick("#version-filter", "Red");
+ok("Red: Ekans shown, Sandshrew hidden", shown("ekans") && !shown("sandshrew"));
+$(w, "#reset-filters").click();
 
 // Import, including a hostile name.
 const n = w.importTeams(JSON.stringify({ teams: [
